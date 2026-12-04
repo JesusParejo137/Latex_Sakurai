@@ -1,0 +1,8 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {chapter}{Tema 2. Dinámica cuántica}{1}{chapter*.2}%
+\contentsline {section}{\numberline {2.1}Ejemplos}{1}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Ecuación de ondas de Schrödinger}{11}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Aproximación WKB (Semiclásica)}{20}{subsection.2.2.1}%
+\contentsline {section}{\numberline {2.3}Propagador e integral de camino de Feynman}{26}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Propagador en mecánica ondulatoria}{26}{subsection.2.3.1}%
+\contentsline {section}{\numberline {2.4}Problemas}{33}{section.2.4}%

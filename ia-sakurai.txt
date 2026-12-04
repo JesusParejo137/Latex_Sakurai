@@ -1,0 +1,57 @@
+Claude: Elabora el código mathematica para generar unos diagramas que ayuden a visualizar los conceptos clave del problema adjunto.
+Indicaciones de estilo:
+1- Estilo sencillo, no quiero desarrollos de fórmulas físicas en el diagrama, son solo un apoyo visual.
+2- Voy a imprimir los apuntes, puedes utilizar colores porque lo estoy viendo en digital, pero cuando lo imprima será en blanco y negro así que tenlo en cuenta para que toda la información sea legible sin distinguir colores
+Indicaciones de contenido:
+2- Añade al final un código de exportación con el tamaño de imagen que tenga cada diagrama, sino se ven mal
+3- Escribe el código aquí, no generes un archivo a parte
+
+Elabora el código latex de la resolución del problema. Te adjunto una imagen con la solución del libro y escribo un esbozo de mi solución. Tú debes completarla y hacer la versión definitiva.
+Indicaciones de contenido:
+1- Quiero soluciones concisas, directas y sencillas, pero muy bien explicadas y desarrolladas
+2- Sé riguroso con las matemáticas
+Indicaciones de estilo
+3- No utilices ** (para negrita usa \textbf{}), ni escribas [cite:]
+4- Utiliza los entornos enunciado y resolucion.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

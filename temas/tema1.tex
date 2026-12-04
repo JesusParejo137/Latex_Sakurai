@@ -1,4 +1,5 @@
 \chapter*{Tema 1. Conceptos fundamentales}
+\markboth{Tema 1. Conceptos fundamentales}{Tema 1. Conceptos fundamentales}
 \setcounter{chapter}{1}
 \addcontentsline{toc}{chapter}{Tema 1. Conceptos fundamentales}
 % ------------------------------------------------------------
@@ -139,6 +140,96 @@ Para el estado de espín $\frac{1}{2}$ dado por $\ket{S_x; +}$, evalúe ambos la
 \]
 para los operadores $A = S_x$ y $B = S_y$, y demuestre que la desigualdad se satisface. Repita el procedimiento para los operadores $A = S_z$ y $B = S_y$.
 \end{enunciado}
+
+\begin{resolucion}
+\textbf{1. Valores esperados y varianzas en el estado $\ket{S_x; +}$}
+
+En la base ortonormal $\{\ket{+}, \ket{-}\}$ de autoestados de $S_z$, los autoestados de $S_x$ se expresan como:
+\[
+\ket{S_x; \pm} = \frac{1}{\sqrt{2}} \bigl( \ket{+} \pm \ket{-} \bigr).
+\]
+
+Para un sistema de espín $\frac{1}{2}$, cada componente del operador de espín cumple $S_i^2 = \frac{\hbar^2}{4} I$ ($i = x, y, z$), por lo que los valores esperados cuadráticos en el estado normalizado $\ket{S_x; +}$ valen:
+\[
+\ev{S_x^2} = \ev{S_y^2} = \ev{S_z^2} = \frac{\hbar^2}{4}.
+\]
+
+Calculamos ahora los valores esperados lineales $\ev{S_i} \equiv \mel{S_x; +}{S_i}{S_x; +}$:
+\begin{itemize}
+  \item \textbf{Para $S_x$:} Dado que $\ket{S_x; +}$ es autoestado propio de $S_x$ con autovalor $+\hbar/2$:
+  \[
+  S_x \ket{S_x; +} = \frac{\hbar}{2} \ket{S_x; +} \implies \ev{S_x} = \frac{\hbar}{2} \braket{S_x; +}{S_x; +} = \frac{\hbar}{2}.
+  \]
+
+  \item \textbf{Para $S_y$:} Utilizando $S_y = \frac{\hbar}{2\ii} \bigl( \ket{+}\bra{-} - \ket{-}\bra{+} \bigr)$:
+  \[
+  S_y \ket{S_x; +} = \frac{\hbar}{2\ii\sqrt{2}} \bigl( \ket{+} - \ket{-} \bigr) = -\frac{\ii\hbar}{2} \ket{S_x; -}.
+  \]
+  Por ortogonalidad entre $\ket{S_x; +}$ y $\ket{S_x; -}$ ($\braket{S_x; +}{S_x; -} = 0$), resulta:
+  \[
+  \ev{S_y} = -\frac{\ii\hbar}{2} \braket{S_x; +}{S_x; -} = 0.
+  \]
+
+  \item \textbf{Para $S_z$:} Utilizando $S_z = \frac{\hbar}{2} \bigl( \ket{+}\bra{+} - \ket{-}\bra{-} \bigr)$:
+  \[
+  S_z \ket{S_x; +} = \frac{\hbar}{2\sqrt{2}} \bigl( \ket{+} - \ket{-} \bigr) = \frac{\hbar}{2} \ket{S_x; -}.
+  \]
+  Nuevamente por ortogonalidad, se obtiene:
+  \[
+  \ev{S_z} = \frac{\hbar}{2} \braket{S_x; +}{S_x; -} = 0.
+  \]
+\end{itemize}
+
+A partir de la definición de varianza $\ev{(\Delta S_i)^2} = \ev{S_i^2} - \ev{S_i}^2$, determinamos las dispersiones de las tres componentes:
+\begin{align*}
+\ev{(\Delta S_x)^2} &= \frac{\hbar^2}{4} - \left(\frac{\hbar}{2}\right)^2 = 0, \\
+\ev{(\Delta S_y)^2} &= \frac{\hbar^2}{4} - 0^2 = \frac{\hbar^2}{4}, \\
+\ev{(\Delta S_z)^2} &= \frac{\hbar^2}{4} - 0^2 = \frac{\hbar^2}{4}.
+\end{align*}
+
+\textbf{2. Evaluación para $A = S_x$ y $B = S_y$}
+
+\begin{itemize}
+  \item \textbf{Miembro izquierdo (producto de varianzas):}
+  \[
+  \ev{(\Delta S_x)^2} \ev{(\Delta S_y)^2} = 0 \cdot \frac{\hbar^2}{4} = 0.
+  \]
+
+  \item \textbf{Miembro derecho (cota del conmutador):}
+  Empleando la relación de conmutación $\comm{S_x}{S_y} = \ii\hbar S_z$:
+  \[
+  \ev{\comm{S_x}{S_y}} = \ii\hbar \ev{S_z} = \ii\hbar (0) = 0 \implies \frac{1}{4}\abs{\ev{\comm{S_x}{S_y}}}^2 = 0.
+  \]
+\end{itemize}
+
+Comparando ambos miembros se verifica que $0 \ge 0$, por lo que la desigualdad de incertidumbre se satisface (saturándose en el límite trivial nulo).
+
+\textbf{3. Evaluación para $A = S_z$ y $B = S_y$}
+
+\begin{itemize}
+  \item \textbf{Miembro izquierdo (producto de varianzas):}
+  \[
+  \ev{(\Delta S_z)^2} \ev{(\Delta S_y)^2} = \left(\frac{\hbar^2}{4}\right)\left(\frac{\hbar^2}{4}\right) = \frac{\hbar^4}{16}.
+  \]
+
+  \item \textbf{Miembro derecho (cota del conmutador):}
+  Empleando la relación de conmutación $\comm{S_z}{S_y} = -\ii\hbar S_x$:
+  \[
+  \ev{\comm{S_z}{S_y}} = -\ii\hbar \ev{S_x} = -\ii\hbar \left(\frac{\hbar}{2}\right) = -\frac{\ii\hbar^2}{2}.
+  \]
+  Tomando el módulo al cuadrado y dividiendo entre $4$:
+  \[
+  \frac{1}{4}\abs{\ev{\comm{S_z}{S_y}}}^2 = \frac{1}{4}\abs{-\frac{\ii\hbar^2}{2}}^2 = \frac{1}{4}\left(\frac{\hbar^4}{4}\right) = \frac{\hbar^4}{16}.
+  \]
+\end{itemize}
+
+Comparando ambos resultados se obtiene $\frac{\hbar^4}{16} \ge \frac{\hbar^4}{16}$, demostrando que la desigualdad de incertidumbre se satisface como una igualdad exacta.
+
+\begin{nota}
+En el segundo caso ($A = S_z$, $B = S_y$), $\ket{S_x; +}$ constituye un \textbf{estado de mínima incertidumbre} no trivial. En efecto, dado que $\ev{S_z} = \ev{S_y} = 0$, se cumple $\Delta S_z \ket{S_x; +} = \frac{\hbar}{2}\ket{S_x; -}$ y $\Delta S_y \ket{S_x; +} = -\frac{\ii\hbar}{2}\ket{S_x; -}$, de modo que $\Delta S_z \ket{S_x; +} = \ii \, \Delta S_y \ket{S_x; +}$, verificándose el criterio de igualdad con constante imaginaria pura $\lambda = \ii$.
+\end{nota}
+\end{resolucion}
+
 % ------------------------------------------------------------
 %  Problema 1.4
 % ------------------------------------------------------------
@@ -318,9 +409,10 @@ Utilizando las reglas del álgebra de bras y kets, pruebe o evalúe las siguient
   \]
   Puesto que $\mel{a}{X}{b}$ y $\mel{b}{Y}{a}$ son números complejos (escalares), conmutan entre sí. Reordenando los factores y conmutando el orden de las sumatorias finitas:
   
-  \[
-  \Tr(XY) = \sum_b \sum_a \mel{b}{Y}{a} \mel{a}{X}{b} = \sum_b \mel{b}{Y \left( \sum_a \ket{a}\bra{a} \right) X}{b} = \sum_b \mel{b}{YX}{b} = \Tr(YX).
-  \]
+  \begin{align*}
+    \Tr(XY) & = \sum_b \sum_a \mel{b}{Y}{a} \mel{a}{X}{b} = \sum_b \mel{b}{Y \left( \sum_a \ket{a}\bra{a} \right) X}{b} = \\[12pt]
+    & = \sum_b \mel{b}{YX}{b} = \Tr(YX).
+  \end{align*}
 
   \item \textbf{Adjunto del producto de operadores:}
 
@@ -378,6 +470,55 @@ Utilizando las reglas del álgebra de bras y kets, pruebe o evalúe las siguient
   \item Considere ahora un sistema de espín $\frac{1}{2}$ y sean $\ket{\alpha}$ y $\ket{\beta}$ los estados $\ket{S_z; +}$ y $\ket{S_x; +}$, respectivamente. Escriba explícitamente la matriz cuadrada que corresponde al operador $\ket{\alpha}\bra{\beta}$ en la base usual (base donde $S_z$ es diagonal).
 \end{enumerate}
 \end{enunciado}
+
+\begin{resolucion}
+\begin{enumerate}
+  \item \textbf{Representación matricial general del operador $\ket{\alpha}\bra{\beta}$:}
+
+  Dado un conjunto completo de kets de base $\{\ket{a_i}\}$, el elemento de matriz $X_{ij}$ de un operador arbitrario $X \equiv \ket{\alpha}\bra{\beta}$ se define como:
+  \[
+  X_{ij} = \mel{a_i}{X}{a_j} = \mel{a_i}{\left(\ket{\alpha}\bra{\beta}\right)}{a_j} = \braket{a_i}{\alpha} \braket{\beta}{a_j}.
+  \]
+  Aplicando la propiedad de conjugación compleja del producto escalar, $\braket{\beta}{a_j} = \braket{a_j}{\beta}^*$, los elementos de matriz se expresan como:
+  \[
+  X_{ij} = \braket{a_i}{\alpha} \braket{a_j}{\beta}^*.
+  \]
+  En consecuencia, la representación matricial del operador equivale al producto del vector columna que representa al ket $\ket{\alpha}$ por el vector fila (complejo conjugado y traspuesto) que representa al bra $\bra{\beta}$:
+  \[
+  \ket{\alpha}\bra{\beta} \doteq \begin{pmatrix} \braket{a_1}{\alpha} \\ \braket{a_2}{\alpha} \\ \vdots \end{pmatrix} \begin{pmatrix} \braket{a_1}{\beta}^* & \braket{a_2}{\beta}^* & \dots \end{pmatrix} = \begin{pmatrix} \braket{a_1}{\alpha}\braket{a_1}{\beta}^* & \braket{a_1}{\alpha}\braket{a_2}{\beta}^* & \dots \\ \braket{a_2}{\alpha}\braket{a_1}{\beta}^* & \braket{a_2}{\alpha}\braket{a_2}{\beta}^* & \dots \\ \vdots & \vdots & \ddots \end{pmatrix}.
+  \]
+
+  \item \textbf{Matriz para un sistema de espín $\frac{1}{2}$ en la base de $S_z$:}
+
+  La base usual en la que $S_z$ es diagonal viene dada por el conjunto de autovectores $\{\ket{+}, \ket{-}\}$, donde $\ket{+} \equiv \ket{S_z; +}$ y $\ket{-} \equiv \ket{S_z; -}$.
+
+  Evaluamos las componentes de los kets $\ket{\alpha}$ y $\ket{\beta}$ en esta base:
+  \begin{itemize}
+    \item Para $\ket{\alpha} = \ket{S_z; +} = \ket{+}$:
+    \[
+    \braket{+}{\alpha} = \braket{+}{+} = 1, \qquad \braket{-}{\alpha} = \braket{-}{+} = 0.
+    \]
+    \item Para $\ket{\beta} = \ket{S_x; +} = \frac{1}{\sqrt{2}} (\ket{+} + \ket{-})$:
+    \[
+    \braket{+}{\beta} = \braket{+}{S_x; +} = \frac{1}{\sqrt{2}}, \qquad \braket{-}{\beta} = \braket{-}{S_x; +} = \frac{1}{\sqrt{2}}.
+    \]
+    Tomando conjugados complejos (son reales): $\braket{+}{\beta}^* = \frac{1}{\sqrt{2}}$ y $\braket{-}{\beta}^* = \frac{1}{\sqrt{2}}$.
+  \end{itemize}
+
+  Sustituyendo en la fórmula $X_{ij} = \braket{a_i}{\alpha} \braket{a_j}{\beta}^*$ para $i, j \in \{+, -\}$:
+  \begin{align*}
+  X_{++} &= \braket{+}{\alpha} \braket{+}{\beta}^* = 1 \cdot \frac{1}{\sqrt{2}} = \frac{1}{\sqrt{2}}, \\
+  X_{+-} &= \braket{+}{\alpha} \braket{-}{\beta}^* = 1 \cdot \frac{1}{\sqrt{2}} = \frac{1}{\sqrt{2}}, \\
+  X_{-+} &= \braket{-}{\alpha} \braket{+}{\beta}^* = 0 \cdot \frac{1}{\sqrt{2}} = 0, \\
+  X_{--} &= \braket{-}{\alpha} \braket{-}{\beta}^* = 0 \cdot \frac{1}{\sqrt{2}} = 0.
+  \end{align*}
+
+  Así pues, la matriz $2 \times 2$ asociada al operador $\ket{S_z; +}\bra{S_x; +}$ en la base de $S_z$ es:
+  \[
+  \ket{S_z; +}\bra{S_x; +} \doteq \frac{1}{\sqrt{2}} \begin{pmatrix} 1 & 1 \\ 0 & 0 \end{pmatrix}.
+  \]
+\end{enumerate}
+\end{resolucion}
 
 % ------------------------------------------------------------
 %  Problema 1.8
@@ -443,6 +584,120 @@ Considere un espacio de kets generado por los autovectores $\{\ket{a'}\}$ de un 
 \end{enumerate}
 \end{enunciado}
 
+\begin{resolucion}
+\begin{enumerate}
+  \item \textbf{Demostración del operador nulo:}
+
+  \textbf{Caso discreto:}
+  Consideramos primero un espectro discreto no degenerado con base ortonormal de autovectores $\{\ket{a_i}\}$ tal que $A\ket{a_i} = a_i\ket{a_i}$. Definimos el operador:
+  \[
+  \Omega \equiv \prod_i (A - a_i)\qquad\text{(nótese que aquí }a_i\dot{=}a_iI\text{)}.
+  \]
+  Evaluamos la acción de $\Omega$ sobre un autovector arbitrario $\ket{a_j}$ de la base:
+  \[
+  \Omega \ket{a_j} = \left[ \prod_i (A - a_i) \right] \ket{a_j} = \left[ \prod_i (a_j - a_i) \right] \ket{a_j}.
+  \]
+  Como el índice $i$ recorre todos los elementos del espectro, existe un término en la productoria para el cual $i = j$. En dicho término se obtiene el factor $(a_j - a_j) = 0$, de modo que el producto escalar se anula por completo:
+  \[
+  \Omega \ket{a_j} = 0 \quad \forall j.
+  \]
+  Dado que cualquier estado $\ket{\alpha}$ admite una expansión en la base discreta, $\ket{\alpha} = \sum_j \ket{a_j} \braket{a_j}{\alpha}$, se deduce que:
+  \[
+  \Omega \ket{\alpha} = \Omega \sum_j \ket{a_j} \braket{a_j}{\alpha} = \sum_j (\Omega \ket{a_j}) \braket{a_j}{\alpha} = \sum_j 0 = 0 \implies \Omega = 0.
+  \]
+
+  \textbf{Caso continuo:}
+  Pasando a un espectro continuo no degenerado $\{\ket{a'}\}$ con autovalores continuos $a'$ tales que $A\ket{a'} = a'\ket{a'}$ y $\braket{a'}{a''} = \delta(a' - a'')$, el operador adopta la forma de una productoria en el continuo:
+  \[
+  \Omega \equiv \prod_{a'} (A - a').
+  \]
+  Aplicando $\Omega$ sobre un ket de la base continua $\ket{a''}$:
+  \[
+  \Omega \ket{a''} = \left[ \prod_{a'} (A - a') \right] \ket{a''} = \left[ \prod_{a'} (a'' - a') \right] \ket{a''} = 0,
+  \]
+  ya que al barrer la variable continua $a'$, el término $a' = a''$ produce la diferencia anulatoria $(a'' - a'') = 0$.
+
+  Para un ket arbitrario $\ket{\alpha} = \int \dd a'' \, \ket{a''} \braket{a''}{\alpha}$ del espacio de Hilbert:
+  \[
+  \Omega \ket{\alpha} = \int \dd a'' \, (\Omega \ket{a''}) \braket{a''}{\alpha} = \int \dd a'' \, 0 \cdot \braket{a''}{\alpha} = 0 \implies \Omega = 0.
+  \]
+
+  \item \textbf{Significado del operador de proyección (polinomio de Lagrange):}
+
+  \textbf{Caso discreto:}
+  Definimos el operador para un autovalor $a_k$:
+  \[
+  \Lambda_k \equiv \prod_{i \neq k} \frac{A - a_i}{a_k - a_i}.
+  \]
+  Al actuar sobre un vector de la base discreta $\ket{a_j}$:
+  \[
+  \Lambda_k \ket{a_j} = \left[ \prod_{i \neq k} \frac{a_j - a_i}{a_k - a_i} \right] \ket{a_j}.
+  \]
+  Analizando según los valores del índice $j$:
+  \begin{itemize}
+    \item Si $j = k$: Todos los factores valen $\frac{a_k - a_i}{a_k - a_i} = 1$, por lo que $\Lambda_k \ket{a_k} = 1 \cdot \ket{a_k} = \ket{a_k}$.
+    \item Si $j \neq k$: Como $i$ recorre todos los índices excepto $k$, necesariamente alcanzará el valor $i = j$. El numerador de dicho factor es $(a_j - a_j) = 0$, por lo que $\Lambda_k \ket{a_j} = 0$.
+  \end{itemize}
+  Combinando ambos casos mediante la delta de Kronecker:
+  \[
+  \Lambda_k \ket{a_j} = \delta_{kj} \ket{a_j}.
+  \]
+  Aplicando $\Lambda_k$ sobre un estado general $\ket{\alpha}$:
+  \[
+  \Lambda_k \ket{\alpha} = \sum_j (\Lambda_k \ket{a_j}) \braket{a_j}{\alpha} = \sum_j \delta_{kj} \ket{a_j} \braket{a_j}{\alpha} = \ket{a_k} \braket{a_k}{\alpha} = \left( \ket{a_k}\bra{a_k} \right) \ket{\alpha}.
+  \]
+  Por lo tanto, $\Lambda_k = \ket{a_k}\bra{a_k}$ es el \textbf{proyector} sobre el autoestado discreto $\ket{a_k}$.
+
+  \textbf{Caso continuo:}
+  En la base continua definimos:
+  \[
+  \Lambda_{a'} \equiv \prod_{a'' \neq a'} \frac{A - a''}{a' - a''}.
+  \]
+  Al actuar sobre un autovector del continuo $\ket{\tilde{a}}$:
+  \[
+  \Lambda_{a'} \ket{\tilde{a}} = \left[ \prod_{a'' \neq a'} \frac{\tilde{a} - a''}{a' - a''} \right] \ket{\tilde{a}}.
+  \]
+  \begin{itemize}
+    \item Si $\tilde{a} = a'$: La fracción vale $\frac{a' - a''}{a' - a''} = 1$ para todo $a''$, luego $\Lambda_{a'} \ket{a'} = \ket{a'}$.
+    \item Si $\tilde{a} \neq a'$: La productoria continua en $a'' \neq a'$ incluye el valor $a'' = \tilde{a}$, produciendo un factor $(\tilde{a} - \tilde{a}) = 0$, por lo que $\Lambda_{a'} \ket{\tilde{a}} = 0$.
+  \end{itemize}
+  La acción sobre la base del continuo se representa operacionalmente mediante la distribución delta, $\Lambda_{a'} \ket{\tilde{a}} = \delta(a' - \tilde{a}) \ket{a'}$. Al actuar sobre un estado continuo general $\ket{\alpha} = \int \dd \tilde{a} \, \ket{\tilde{a}} \braket{\tilde{a}}{\alpha}$:
+  \[
+  \Lambda_{a'} \ket{\alpha} = \int \dd \tilde{a} \, (\Lambda_{a'} \ket{\tilde{a}}) \braket{\tilde{a}}{\alpha} = \int \dd \tilde{a} \, \delta(a' - \tilde{a}) \ket{a'} \braket{\tilde{a}}{\alpha} = \ket{a'} \braket{a'}{\alpha} = \left( \ket{a'}\bra{a'} \right) \ket{\alpha}.
+  \]
+  Por consiguiente, el operador continuo $\Lambda_{a'}$ representa el \textbf{operador densidad de proyección} $\ket{a'}\bra{a'}$ sobre el autoestado del continuo $\ket{a'}$.
+
+  \item \textbf{Ilustración para un sistema de espín $\frac{1}{2}$ ($A = S_z$):}
+
+  Este caso corresponde al marco discreto con dos niveles $a_i \in \left\{ +\frac{\hbar}{2}, -\frac{\hbar}{2} \right\}$ y base $\{\ket{+}, \ket{-}\}$.
+
+  \begin{itemize}
+    \item \textbf{Apartado (a):}
+    \[
+    \prod_{a'} (S_z - a') = \left( S_z - \frac{\hbar}{2} \right) \left( S_z + \frac{\hbar}{2} \right).
+    \]
+    Sustituyendo $S_z = \frac{\hbar}{2} (\ket{+}\bra{+} - \ket{-}\bra{-})$:
+    \[
+    S_z - \frac{\hbar}{2} = -\hbar \ket{-}\bra{-}, \qquad S_z + \frac{\hbar}{2} = \hbar \ket{+}\bra{+}.
+    \]
+    El producto de ambos da:
+    \[
+    \left( S_z - \frac{\hbar}{2} \right) \left( S_z + \frac{\hbar}{2} \right) = (-\hbar \ket{-}\bra{-}) (\hbar \ket{+}\bra{+}) = -\hbar^2 \ket{-} \braket{-}{+} \bra{+} = 0.
+    \]
+
+    \item \textbf{Apartado (b):}
+    Para $a' = +\frac{\hbar}{2}$, el único término en la productoria corresponde a $a'' = -\frac{\hbar}{2}$:
+    \[
+    \Lambda_{+} = \frac{S_z - (-\hbar/2)}{\hbar/2 - (-\hbar/2)} = \frac{S_z + \frac{\hbar}{2}}{\hbar} = \frac{1}{\hbar} (\hbar \ket{+}\bra{+}) = \ket{+}\bra{+}.
+    \]
+    Análogamente, para $a' = -\frac{\hbar}{2}$:
+    \[
+    \Lambda_{-} = \frac{S_z - (\hbar/2)}{-\hbar/2 - \hbar/2} = \frac{S_z - \frac{\hbar}{2}}{-\hbar} = \frac{1}{-\hbar} (-\hbar \ket{-}\bra{-}) = \ket{-}\bra{-}.
+    \]
+  \end{itemize}
+\end{enumerate}
+\end{resolucion}
+
 % ------------------------------------------------------------
 %  Problema 1.10
 % ------------------------------------------------------------
@@ -459,6 +714,88 @@ S_z = \frac{\hbar}{2} (\ket{+}\bra{+} - \ket{-}\bra{-}).
 \]
 \end{enunciado}
 
+\begin{resolucion}
+Hacemos uso de las condiciones de ortonormalidad de la base de espín:
+\[
+\braket{+}{+} = \braket{-}{-} = 1, \qquad \braket{+}{-} = \braket{-}{+} = 0.
+\]
+
+\textbf{1. Productos de componentes iguales ($i = j$)}
+
+Calculamos el cuadrado de cada componente aplicando la ortonormalidad al multiplicar los términos ket-bra:
+\begin{align*}
+S_x^2 &= \frac{\hbar^2}{4} (\ket{+}\bra{-} + \ket{-}\bra{+})(\ket{+}\bra{-} + \ket{-}\bra{+}) \\
+&= \frac{\hbar^2}{4} (\ket{+}\braket{-}{+}\bra{-} + \ket{+}\braket{-}{-}\bra{+} + \ket{-}\braket{+}{+}\bra{-} + \ket{-}\braket{+}{-}\bra{+}) \\
+&= \frac{\hbar^2}{4} (\ket{+}\bra{+} + \ket{-}\bra{-}) = \frac{\hbar^2}{4} I, \\[1.5ex]
+S_y^2 &= -\frac{\hbar^2}{4} (-\ket{+}\bra{-} + \ket{-}\bra{+})(-\ket{+}\bra{-} + \ket{-}\bra{+}) \\
+&= -\frac{\hbar^2}{4} (-\ket{+}\braket{-}{-}\bra{+} - \ket{-}\braket{+}{+}\bra{-}) = \frac{\hbar^2}{4} (\ket{+}\bra{+} + \ket{-}\bra{-}) = \frac{\hbar^2}{4} I, \\[1.5ex]
+S_z^2 &= \frac{\hbar^2}{4} (\ket{+}\bra{+} - \ket{-}\bra{-})(\ket{+}\bra{+} - \ket{-}\bra{-}) \\
+&= \frac{\hbar^2}{4} (\ket{+}\braket{+}{+}\bra{+} + \ket{-}\braket{-}{-}\bra{-}) = \frac{\hbar^2}{4} (\ket{+}\bra{+} + \ket{-}\bra{-}) = \frac{\hbar^2}{4} I.
+\end{align*}
+
+De aquí se deducen directamente los casos $i = j$:
+\[
+\comm{S_i}{S_i} = S_i^2 - S_i^2 = 0 = \ii \epsilon_{iik} \hbar S_k,
+\]
+\[
+\acomm{S_i}{S_i} = 2 S_i^2 = 2 \left( \frac{\hbar^2}{4} I \right) = \frac{\hbar^2}{2} I = \frac{\hbar^2}{2} \delta_{ii} I.
+\]
+
+\textbf{2. Productos cruzados entre componentes distintas ($i \neq j$)}
+
+Calculamos los productos de las componentes en distintas combinaciones:
+
+\begin{itemize}
+  \item \textbf{Para $S_x$ y $S_y$:}
+  \begin{align*}
+  S_x S_y &= \frac{\ii\hbar^2}{4} (\ket{+}\bra{-} + \ket{-}\bra{+})(-\ket{+}\bra{-} + \ket{-}\bra{+}) = \frac{\ii\hbar^2}{4} (\ket{+}\bra{+} - \ket{-}\bra{-}) = \frac{\ii\hbar}{2} S_z, \\
+  S_y S_x &= \frac{\ii\hbar^2}{4} (-\ket{+}\bra{-} + \ket{-}\bra{+})(\ket{+}\bra{-} + \ket{-}\bra{+}) = -\frac{\ii\hbar^2}{4} (\ket{+}\bra{+} - \ket{-}\bra{-}) = -\frac{\ii\hbar}{2} S_z.
+  \end{align*}
+  Por consiguiente:
+  \[
+  \comm{S_x}{S_y} = S_x S_y - S_y S_x = \frac{\ii\hbar}{2} S_z - \left(-\frac{\ii\hbar}{2} S_z\right) = \ii\hbar S_z,
+  \]
+  \[
+  \acomm{S_x}{S_y} = S_x S_y + S_y S_x = \frac{\ii\hbar}{2} S_z + \left(-\frac{\ii\hbar}{2} S_z\right) = 0.
+  \]
+
+  \item \textbf{Para $S_y$ y $S_z$:}
+  \begin{align*}
+  S_y S_z &= \frac{\ii\hbar^2}{4} (-\ket{+}\bra{-} + \ket{-}\bra{+})(\ket{+}\bra{+} - \ket{-}\bra{-}) = \frac{\ii\hbar^2}{4} (\ket{+}\bra{-} + \ket{-}\bra{+}) = \frac{\ii\hbar}{2} S_x, \\
+  S_z S_y &= \frac{\ii\hbar^2}{4} (\ket{+}\bra{+} - \ket{-}\bra{-})(-\ket{+}\bra{-} + \ket{-}\bra{+}) = -\frac{\ii\hbar^2}{4} (\ket{+}\bra{-} + \ket{-}\bra{+}) = -\frac{\ii\hbar}{2} S_x.
+  \end{align*}
+  Por consiguiente:
+  \[
+  \comm{S_y}{S_z} = \ii\hbar S_x, \qquad \acomm{S_y}{S_z} = 0.
+  \]
+
+  \item \textbf{Para $S_z$ y $S_x$:}
+  \begin{align*}
+  S_z S_x &= \frac{\hbar^2}{4} (\ket{+}\bra{+} - \ket{-}\bra{-})(\ket{+}\bra{-} + \ket{-}\bra{+}) = \frac{\hbar^2}{4} (\ket{+}\bra{-} - \ket{-}\bra{+}) = \frac{\ii\hbar}{2} S_y, \\
+  S_x S_z &= \frac{\hbar^2}{4} (\ket{+}\bra{-} + \ket{-}\bra{+})(\ket{+}\bra{+} - \ket{-}\bra{-}) = -\frac{\hbar^2}{4} (\ket{+}\bra{-} - \ket{-}\bra{+}) = -\frac{\ii\hbar}{2} S_y.
+  \end{align*}
+  Por consiguiente:
+  \[
+  \comm{S_z}{S_x} = \ii\hbar S_y, \qquad \acomm{S_z}{S_x} = 0.
+  \]
+\end{itemize}
+
+\textbf{3. Conclusión unificada}
+
+En general, las relaciones de producto se pueden condensar en la identidad fundamental:
+\[
+S_i S_j = \frac{\hbar^2}{4} \delta_{ij} I + \frac{\ii\hbar}{2} \epsilon_{ijk} S_k.
+\]
+
+Restando y sumando las permutaciones de los índices, obtenemos respectivamente el conmutador y el anticonmutador para cualesquiera $i, j \in \{x, y, z\}$:
+\[
+\comm{S_i}{S_j} = S_i S_j - S_j S_i = \ii \epsilon_{ijk} \hbar S_k,
+\]
+\[
+\acomm{S_i}{S_j} = S_i S_j + S_j S_i = \frac{\hbar^2}{2} \delta_{ij} I.
+\]
+\end{resolucion}
+
 % ------------------------------------------------------------
 %  Problema 1.11
 % ------------------------------------------------------------
@@ -472,7 +809,76 @@ donde el vector unitario $\hat{\vect{n}}$ viene determinado por los ángulos pol
 \begin{nota}
 La solución es $\cos(\beta/2)\ket{+} + \sin(\beta/2)\ee^{\ii\alpha}\ket{-}$. Sin embargo, no se limite a comprobar que satisface la ecuación anterior; resuelva el problema de autovalores desde cero y sin hacer uso de los operadores de rotación.
 \end{nota}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\textwidth]{tema1/T1_P11.PNG}
+    \label{fig:T1_P11}
+\end{figure}
+
 \end{enunciado}
+
+\begin{resolucion}
+\textbf{1. Representación matricial del operador $\vect{S} \cdot \hat{\vect{n}}$}
+
+El vector unitario $\hat{\vect{n}}$ en coordenadas esféricas se escribe como:
+\[
+\hat{\vect{n}} = (\sin\beta \cos\alpha, \, \sin\beta \sin\alpha, \, \cos\beta).
+\]
+Expresamos el operador proyectado $\vect{S} \cdot \hat{\vect{n}} = S_x \sin\beta \cos\alpha + S_y \sin\beta \sin\alpha + S_z \cos\beta$ en la base de autovectores de $S_z$, $\{\ket{+}, \ket{-}\}$:
+\begin{align*}
+\vect{S} \cdot \hat{\vect{n}} &\doteq \frac{\hbar}{2} \left[ \sin\beta \cos\alpha \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} + \sin\beta \sin\alpha \begin{pmatrix} 0 & -\ii \\ \ii & 0 \end{pmatrix} + \cos\beta \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} \right] \\
+&= \frac{\hbar}{2} \begin{pmatrix} \cos\beta & \sin\beta (\cos\alpha - \ii \sin\alpha) \\ \sin\beta (\cos\alpha + \ii \sin\alpha) & -\cos\beta \end{pmatrix} \\
+&= \frac{\hbar}{2} \begin{pmatrix} \cos\beta & \ee^{-\ii\alpha} \sin\beta \\ \ee^{\ii\alpha} \sin\beta & -\cos\beta \end{pmatrix}.
+\end{align*}
+
+\textbf{2. Resolución del problema de autovalores}
+
+Buscamos el autovector $\ket{\vect{S} \cdot \hat{\vect{n}}; +} \doteq \begin{pmatrix} a \\ b \end{pmatrix}$ correspondiente al autovalor $+\hbar/2$:
+\[
+\frac{\hbar}{2} \begin{pmatrix} \cos\beta & \ee^{-\ii\alpha} \sin\beta \\ \ee^{\ii\alpha} \sin\beta & -\cos\beta \end{pmatrix} \begin{pmatrix} a \\ b \end{pmatrix} = \frac{\hbar}{2} \begin{pmatrix} a \\ b \end{pmatrix}.
+\]
+Cancelando el factor $\hbar/2$, obtenemos el sistema de ecuaciones:
+\begin{align}
+a \cos\beta + b \ee^{-\ii\alpha} \sin\beta &= a, \label{eq:p111_1} \\
+a \ee^{\ii\alpha} \sin\beta - b \cos\beta &= b. \label{eq:p111_2}
+\end{align}
+
+De la primera ecuación \eqref{eq:p111_1}, aislamos la relación entre $b$ y $a$:
+\[
+b \ee^{-\ii\alpha} \sin\beta = a (1 - \cos\beta).
+\]
+Utilizando las identidades trigonométricas del ángulo mitad $\sin\beta = 2 \sin\left(\frac{\beta}{2}\right) \cos\left(\frac{\beta}{2}\right)$ y $1 - \cos\beta = 2 \sin^2\left(\frac{\beta}{2}\right)$:
+\[
+b \ee^{-\ii\alpha} \left[ 2 \sin\left(\frac{\beta}{2}\right) \cos\left(\frac{\beta}{2}\right) \right] = a \left[ 2 \sin^2\left(\frac{\beta}{2}\right) \right].
+\]
+Dividiendo entre $2 \sin\left(\frac{\beta}{2}\right)$:
+\[
+b \ee^{-\ii\alpha} \cos\left(\frac{\beta}{2}\right) = a \sin\left(\frac{\beta}{2}\right) \implies b = a \ee^{\ii\alpha} \tan\left(\frac{\beta}{2}\right).
+\]
+
+\textbf{3. Normalización y elección de fase}
+
+Exigimos la condición de normalización $|a|^2 + |b|^2 = 1$:
+\[
+|a|^2 + |a|^2 \tan^2\left(\frac{\beta}{2}\right) = |a|^2 \left[ 1 + \tan^2\left(\frac{\beta}{2}\right) \right] = \frac{|a|^2}{\cos^2\left(\frac{\beta}{2}\right)} = 1 \implies |a| = \cos\left(\frac{\beta}{2}\right).
+\]
+Fijando la convención habitual de fase según la cual el coeficiente $a$ es real y positivo:
+\[
+a = \cos\left(\frac{\beta}{2}\right).
+\]
+Sustituyendo $a$ en la expresión para $b$:
+\[
+b = \cos\left(\frac{\beta}{2}\right) \ee^{\ii\alpha} \frac{\sin(\beta/2)}{\cos(\beta/2)} = \sin\left(\frac{\beta}{2}\right) \ee^{\ii\alpha}.
+\]
+
+\textbf{4. Resultado final}
+
+Reconstruyendo el ket en términos de la base $\{\ket{+}, \ket{-}\}$:
+\[
+\ket{\vect{S} \cdot \hat{\vect{n}}; +} = a \ket{+} + b \ket{-} = \cos\left(\frac{\beta}{2}\right) \ket{+} + \sin\left(\frac{\beta}{2}\right) \ee^{\ii\alpha} \ket{-}.
+\]
+\end{resolucion}
 
 % ------------------------------------------------------------
 %  Problema 1.12
@@ -485,6 +891,122 @@ H = a \bigl( \ket{1}\bra{1} - \ket{2}\bra{2} + \ket{1}\bra{2} + \ket{2}\bra{1} \
 donde $a$ es una constante con dimensiones de energía. Halle los autovalores de la energía y los autovectores correspondientes expresados como combinaciones lineales de la base $\{\ket{1}, \ket{2}\}$.
 \end{enunciado}
 
+\begin{resolucion}
+\subsubsection*{Método 1: Diagonalización matricial directa}
+\textbf{1. Representación matricial del hamiltoniano $H$}
+
+Tomando los elementos de matriz $H_{ij} = \mel{i}{H}{j}$ en la base ortonormal $\{\ket{1}, \ket{2}\}$:
+\[
+H_{11} = a, \qquad H_{22} = -a, \qquad H_{12} = H_{21} = a.
+\]
+La representación matricial del hamiltoniano resulta:
+\[
+H \doteq a \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}.
+\]
+
+\textbf{2. Cálculo de los autovalores de la energía}
+
+Resolvemos el determinante de la ecuación característica $\det(H - E I) = 0$:
+\[
+\begin{vmatrix} a - E & a \\ a & -a - E \end{vmatrix} = (a - E)(-a - E) - a^2 = E^2 - 2a^2 = 0.
+\]
+Por lo tanto, obtenemos los autovalores de la energía:
+\[
+E_\pm = \pm \sqrt{2} a.
+\]
+
+\textbf{3. Determinación de los autovectores}
+
+Sea $\ket{E_\pm} \doteq \begin{pmatrix} x_1^\pm \\ x_2^\pm \end{pmatrix}$ la representación matricial del autovector asociado al autovalor $E_\pm$. De la ecuación de autovalores se obtiene la relación entre componentes:
+\begin{align*}
+  H \ket{E_\pm} = E_\pm \ket{E_\pm} & \implies\: a \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} \begin{pmatrix} x_1^\pm \\ x_2^\pm \end{pmatrix} = \pm \sqrt{2}a \begin{pmatrix} x_1^\pm \\ x_2^\pm \end{pmatrix} \\[16pt]
+  & \implies\: x_1^\pm + x_2^\pm = \pm \sqrt{2} x_1^\pm \implies x_2^\pm = (\pm \sqrt{2} - 1) x_1^\pm.
+\end{align*}
+
+\begin{itemize}
+  \item \textbf{Autovalor $\mathbf{E_+ = +\sqrt{2}a}$:} Tomando $x_1^+ = 1$, el autovector se escribe como:
+  \[
+  \ket{E_+} = N_+ \bigl[ \ket{1} + (\sqrt{2} - 1)\ket{2} \bigr].
+  \]
+  Imponiendo la condición de normalización $\braket{E_+}{E_+} = 1$:
+  \[
+  |N_+|^2 \Bigl( 1^2 + (\sqrt{2} - 1)^2 \Bigr) = |N_+|^2 (1 + 2 - 2\sqrt{2} + 1) = |N_+|^2 (4 - 2\sqrt{2}) = 1.
+  \]
+  Por lo tanto, la constante de normalización es:
+  \[
+  N_+ = \frac{1}{\sqrt{4 - 2\sqrt{2}}}.
+  \]
+
+  \item \textbf{Autovalor $\mathbf{E_- = -\sqrt{2}a}$:} Tomando $x_1^- = 1$, el autovector se escribe como:
+  \[
+  \ket{E_-} = N_- \bigl[ \ket{1} - (\sqrt{2} + 1)\ket{2} \bigr].
+  \]
+  Imponiendo la condición de normalización $\braket{E_-}{E_-} = 1$:
+  \[
+  |N_-|^2 \Bigl( 1^2 + (\sqrt{2} + 1)^2 \Bigr) = |N_-|^2 (1 + 2 + 2\sqrt{2} + 1) = |N_-|^2 (4 + 2\sqrt{2}) = 1.
+  \]
+  Por lo tanto, la constante de normalización es:
+  \[
+  N_- = \frac{1}{\sqrt{4 + 2\sqrt{2}}}.
+  \]
+\end{itemize}
+
+\textbf{4. Expresión final de los autoestados}
+
+Los autovectores normalizados en la base $\{\ket{1}, \ket{2}\}$ son:
+\[
+\ket{E_+} = \frac{1}{\sqrt{4 - 2\sqrt{2}}} \ket{1} + \frac{\sqrt{2} - 1}{\sqrt{4 - 2\sqrt{2}}} \ket{2},
+\]
+\[
+\ket{E_-} = \frac{1}{\sqrt{4 + 2\sqrt{2}}} \ket{1} - \frac{\sqrt{2} + 1}{\sqrt{4 + 2\sqrt{2}}} \ket{2}.
+\]
+
+\subsubsection*{Método 2: Álgebra de Pauli y rotación de ejes de espín}
+
+Identificando la base $\{\ket{1}, \ket{2}\}$ con la base habitual de espín $\frac{1}{2}$, $\{\ket{+}, \ket{-}\}$, expresamos los operadores ket-bra en términos de las matrices de Pauli $\sigma_z$ y $\sigma_x$:
+\[
+\ket{1}\bra{1} - \ket{2}\bra{2} = \sigma_z, \qquad \ket{1}\bra{2} + \ket{2}\bra{1} = \sigma_x.
+\]
+Sustituyendo estas relaciones en la definición de $H$:
+\[
+H = a (\sigma_z + \sigma_x).
+\]
+
+Reescribimos esta combinación vectorial identificando la dirección del unitario $\hat{\vect{n}}$:
+\[
+H = \sqrt{2}a \left( \frac{1}{\sqrt{2}} \sigma_z + \frac{1}{\sqrt{2}} \sigma_x \right) = \sqrt{2}a \, (\vect{\sigma} \cdot \hat{\vect{n}}),
+\]
+donde $\hat{\vect{n}} = (\sin\theta, 0, \cos\theta)$ es un vector unitario en el plano $xz$ inclinado un ángulo polar $\theta = \frac{\pi}{4}$ respecto al eje $z$ ($\cos\theta = \sin\theta = 1/\sqrt{2}$).
+
+Puesto que la componente de espín en cualquier dirección $\vect{\sigma} \cdot \hat{\vect{n}}$ tiene por autovalores universales $\pm 1$, los autovalores del hamiltoniano resultan de forma directa:
+\[
+E_\pm = \pm \sqrt{2}a.
+\]
+
+Los autoestados de un operador de espín orientado en la dirección $\hat{\vect{n}}$ (con ángulo azimutal $\alpha = 0$ y ángulo polar $\beta = \theta = \pi/4$) vienen dados por la solución general del Problema 1.11:
+\begin{align*}
+  \ket{E_+} & = \cos\left(\frac{\theta}{2}\right) \ket{1} + \sin\left(\frac{\theta}{2}\right) \ket{2},\\
+  \ket{E_-} & = -\sin\left(\frac{\theta}{2}\right) \ket{1} + \cos\left(\frac{\theta}{2}\right) \ket{2}.
+\end{align*}
+
+Evaluando para $\frac{\theta}{2} = \frac{\pi}{8}$:
+\begin{align*}
+  \ket{E_+} & = \cos\left(\frac{\pi}{8}\right) \ket{1} + \sin\left(\frac{\pi}{8}\right) \ket{2},\\
+  \ket{E_-} & = -\sin\left(\frac{\pi}{8}\right) \ket{1} + \cos\left(\frac{\pi}{8}\right) \ket{2}.
+\end{align*}
+
+\textbf{Demostración de la equivalencia entre ambos métodos:}
+
+Utilizando las identidades trigonométricas del ángulo mitad para $\theta/2 = \pi/8$:
+\[
+\cos\left(\frac{\pi}{8}\right) = \sqrt{\frac{1 + \cos(\pi/4)}{2}} = \sqrt{\frac{1 + 1/\sqrt{2}}{2}} = \frac{\sqrt{2+\sqrt{2}}}{2} = \frac{1}{\sqrt{4-2\sqrt{2}}},
+\]
+\[
+\sin\left(\frac{\pi}{8}\right) = \sqrt{\frac{1 - \cos(\pi/4)}{2}} = \sqrt{\frac{1 - 1/\sqrt{2}}{2}} = \frac{\sqrt{2-\sqrt{2}}}{2} = \frac{\sqrt{2}-1}{\sqrt{4-2\sqrt{2}}}.
+\]
+Queda así demostrada la coincidencia exacta de ambos resultados.
+\end{resolucion}
+
 % ------------------------------------------------------------
 %  Problema 1.13
 % ------------------------------------------------------------
@@ -495,6 +1017,114 @@ H = H_{11} \ket{1}\bra{1} + H_{22} \ket{2}\bra{2} + H_{12} \bigl( \ket{1}\bra{2}
 \]
 donde $H_{11}$, $H_{22}$ y $H_{12}$ son números reales con dimensiones de energía, y $\{\ket{1}, \ket{2}\}$ son los autovectores de algún observable ($\neq H$). Halle los autovectores y los autovalores correspondientes de la energía. Verifique que su respuesta es consistente en el límite $H_{12} = 0$.
 \end{enunciado}
+
+\begin{resolucion}
+\subsubsection*{Método 1: Diagonalización directa}
+
+En la base ortonormal $\{\ket{1}, \ket{2}\}$, la representación matricial del hamiltoniano $H$ es:
+\[
+H \doteq \begin{pmatrix} H_{11} & H_{12} \\ H_{12} & H_{22} \end{pmatrix}.
+\]
+
+Escribimos la ecuación característica $\det(H - E I) = 0$:
+\[
+\begin{vmatrix} H_{11} - E & H_{12} \\ H_{12} & H_{22} - E \end{vmatrix} = E^2 - (H_{11} + H_{22})E + H_{11}H_{22} - H_{12}^2 = 0.
+\]
+
+Resolviendo la ecuación polinómica de segundo grado, obtenemos los autovalores de la energía:
+\[
+E_\pm = \frac{H_{11} + H_{22}}{2} \pm \sqrt{ \left( \frac{H_{11} - H_{22}}{2} \right)^2 + H_{12}^2 }.
+\]
+
+\begin{nota}
+Obtener los autovectores mediante la resolución algebraica directa sobre el sistema matricial resulta engorroso e innecesariamente complejo. Por ello, resulta mucho más elegante e instructivo recurrir a las técnicas de álgebra de Pauli desarrolladas en el Método 2.
+\end{nota}
+
+\subsubsection*{Método 2: Álgebra de Pauli y mapeo a un sistema de espín}
+
+Observamos que en la base de dos estados $\{\ket{1}, \ket{2}\} \equiv \{\ket{+}, \ket{-}\}$, los operadores se identifican con la matriz identidad $I$ y las matrices de Pauli $\sigma_z$, $\sigma_x$:
+\[
+I = \ket{1}\bra{1} + \ket{2}\bra{2}, \qquad \sigma_z = \ket{1}\bra{1} - \ket{2}\bra{2}, \qquad \sigma_x = \ket{1}\bra{2} + \ket{2}\bra{1}.
+\]
+De este modo, podemos expresar el hamiltoniano como una combinación lineal:
+\[
+H = A I + B \sigma_z + C \sigma_x.
+\]
+
+Los coeficientes $A$, $B$ y $C$ se determinan igualando término a término con el hamiltoniano original:
+\[
+\begin{cases}
+  A + B = H_{11} \\
+  A - B = H_{22}
+\end{cases} \implies
+\begin{cases}
+  A = \dfrac{H_{11} + H_{22}}{2} \\[2ex]
+  B = \dfrac{H_{11} - H_{22}}{2}
+\end{cases}
+\qquad
+C = H_{12}.
+\]
+
+La suma de las componentes de Pauli se puede reescribir en términos del producto escalar con un vector unitario $\hat{\vect{n}}$:
+\[
+B \sigma_z + C \sigma_x = \sqrt{B^2 + C^2} \left( \frac{B}{\sqrt{B^2 + C^2}} \sigma_z + \frac{C}{\sqrt{B^2 + C^2}} \sigma_x \right) = \sqrt{B^2 + C^2} \, (\vect{\sigma} \cdot \hat{\vect{n}}),
+\]
+donde $\hat{\vect{n}} = (\sin\theta, 0, \cos\theta) = \frac{(C, 0, B)}{\sqrt{B^2 + C^2}}$ es un vector unitario en el plano $xz$ orientado según el ángulo polar $\theta$, caracterizado por:
+\[
+\cos\theta = \frac{B}{\sqrt{B^2 + C^2}} = \frac{H_{11} - H_{22}}{2\sqrt{\left(\frac{H_{11} - H_{22}}{2}\right)^2 + H_{12}^2}}, \qquad \sin\theta = \frac{C}{\sqrt{B^2 + C^2}} = \frac{H_{12}}{\sqrt{\left(\frac{H_{11} - H_{22}}{2}\right)^2 + H_{12}^2}},
+\]
+\[
+\tan\theta = \frac{C}{B} = \frac{2 H_{12}}{H_{11} - H_{22}}.
+\]
+
+\textbf{1. Cálculo de los autovalores de la energía}
+\begin{itemize}
+  \item El término escalar $A I$ aporta el autovalor constante $A$ a todos los estados del espacio.
+  \item El operador de espín proyectado $(\vect{\sigma} \cdot \hat{\vect{n}})$ posee autovalores universales $\pm 1$, de modo que el término $\sqrt{B^2 + C^2} \, (\vect{\sigma} \cdot \hat{\vect{n}})$ aporta los autovalores $\pm \sqrt{B^2 + C^2}$.
+\end{itemize}
+Por consiguiente, los autovalores del hamiltoniano $H$ vienen dados por:
+\[
+E_\pm = A \pm \sqrt{B^2 + C^2} = \frac{H_{11} + H_{22}}{2} \pm \sqrt{ \left( \frac{H_{11} - H_{22}}{2} \right)^2 + H_{12}^2 }.
+\]
+
+\textbf{2. Cálculo de los autovectores de la energía}
+
+Utilizando el resultado general obtenido en el Problema 1.11 para los autoestados de un operador de espín $\vect{\sigma} \cdot \hat{\vect{n}}$ dirigido según el ángulo polar $\theta$ (con ángulo azimutal $\alpha = 0$), los autovectores $\ket{E_+}$ y $\ket{E_-}$ expresados en la base $\{\ket{1}, \ket{2}\}$ son:
+\begin{align*}
+  \ket{E_+} & = \cos\left(\frac{\theta}{2}\right) \ket{1} + \sin\left(\frac{\theta}{2}\right) \ket{2},\\
+  \ket{E_-} & = -\sin\left(\frac{\theta}{2}\right) \ket{1} + \cos\left(\frac{\theta}{2}\right) \ket{2}.
+\end{align*}
+
+Las amplitudes trigonométricas del ángulo mitad $\theta/2$ se obtienen explícitamente a partir de las identidades del ángulo mitad:
+\[
+\cos\left(\frac{\theta}{2}\right) = \sqrt{\frac{1 + \cos\theta}{2}} = \sqrt{\frac{1}{2} \left( 1 + \frac{H_{11} - H_{22}}{2\sqrt{\left(\frac{H_{11} - H_{22}}{2}\right)^2 + H_{12}^2}} \right)},
+\]
+\[
+\sin\left(\frac{\theta}{2}\right) = \sqrt{\frac{1 - \cos\theta}{2}} \, \operatorname{sgn}(H_{12}) = \sqrt{\frac{1}{2} \left( 1 - \frac{H_{11} - H_{22}}{2\sqrt{\left(\frac{H_{11} - H_{22}}{2}\right)^2 + H_{12}^2}} \right)} \, \operatorname{sgn}(H_{12}).
+\]
+
+\textbf{3. Verificación del límite desacoplado ($H_{12} = 0$)}
+
+Cuando el término de acoplamiento se anula ($H_{12} = 0 \implies C = 0$), se tiene $\sqrt{B^2 + C^2} = |B| = \frac{|H_{11} - H_{22}|}{2}$. Distinguimos dos casos según el signo de $H_{11} - H_{22}$:
+
+\begin{enumerate}
+  \item \textbf{Si $H_{11} > H_{22}$ ($B > 0$):}
+  Se cumple $\cos\theta = 1 \implies \theta = 0$.
+  \begin{itemize}
+    \item Autovalores: $E_+ = A + B = H_{11}$ y $E_- = A - B = H_{22}$.
+    \item Autovectores: $\cos(0) = 1, \sin(0) = 0 \implies \ket{E_+} = \ket{1}$ y $\ket{E_-} = \ket{2}$.
+  \end{itemize}
+
+  \item \textbf{Si $H_{11} < H_{22}$ ($B < 0$):}
+  Se cumple $\cos\theta = -1 \implies \theta = \pi$.
+  \begin{itemize}
+    \item Autovalores: $E_+ = A + |B| = H_{22}$ y $E_- = A - |B| = H_{11}$.
+    \item Autovectores: $\cos(\pi/2) = 0, \sin(\pi/2) = 1 \implies \ket{E_+} = \ket{2}$ y $\ket{E_-} = -\ket{1} \equiv \ket{1}$ (salvo una fase global arbitraria).
+  \end{itemize}
+\end{enumerate}
+
+En ambos casos, el límite desacoplado reproduce perfectamente los autoestados no perturbados $\{\ket{1}, \ket{2}\}$ con sus correspondientes energías asociadas $H_{11}$ y $H_{22}$, confirmando la validez física del resultado.
+\end{resolucion}
 
 % ------------------------------------------------------------
 %  Problema 1.14
@@ -508,6 +1138,112 @@ Se sabe que un sistema de espín $\frac{1}{2}$ se encuentra en un estado propio 
 (Compruebe sus resultados para los casos particulares $\gamma = 0$, $\pi/2$ y $\pi$).
 \end{enunciado}
 
+\begin{resolucion}
+El vector unitario $\hat{\vect{n}}$ en el plano $xz$ inclinado un ángulo polar $\gamma$ respecto al eje $z$ (con ángulo azimutal $\alpha = 0$) viene dado por:
+\[
+\hat{\vect{n}} = (\sin\gamma, \, 0, \, \cos\gamma).
+\]
+Utilizando el resultado general obtenido en el Problema 1.11, el autoestado del operador $\vect{S} \cdot \hat{\vect{n}}$ correspondiente al autovalor $+\hbar/2$ se expresa en la base de $S_z$, $\{\ket{+}, \ket{-}\}$, como:
+\[
+\ket{\psi} \equiv \ket{\vect{S} \cdot \hat{\vect{n}}; +} = \cos\left(\frac{\gamma}{2}\right) \ket{+} + \sin\left(\frac{\gamma}{2}\right) \ket{-}.
+\]
+
+\begin{enumerate}
+  \item \textbf{Probabilidad de obtener $S_x = +\hbar/2$:}
+
+  El autoestado del operador $S_x$ asociado al autovalor $+\hbar/2$ es:
+  \[
+  \ket{S_x; +} = \frac{1}{\sqrt{2}} (\ket{+} + \ket{-}).
+  \]
+  La amplitud de probabilidad de medir $+\hbar/2$ viene dada por el producto escalar:
+  \begin{align*}  
+  \braket{S_x; +}{\psi} & = \frac{1}{\sqrt{2}} (\bra{+} + \bra{-}) \left[ \cos\left(\frac{\gamma}{2}\right) \ket{+} + \sin\left(\frac{\gamma}{2}\right) \ket{-} \right] = \\
+  & = \frac{1}{\sqrt{2}} \left[ \cos\left(\frac{\gamma}{2}\right) + \sin\left(\frac{\gamma}{2}\right) \right].
+  \end{align*}
+
+  La probabilidad de medir el valor $+\hbar/2$ es el módulo al cuadrado de la amplitud:
+  \begin{align*}
+  P(S_x = +\hbar/2) &= \abs{\braket{S_x; +}{\psi}}^2 = \frac{1}{2} \left[ \cos\left(\frac{\gamma}{2}\right) + \sin\left(\frac{\gamma}{2}\right) \right]^2 \\
+  &= \frac{1}{2} \left[ \cos^2\left(\frac{\gamma}{2}\right) + \sin^2\left(\frac{\gamma}{2}\right) + 2 \sin\left(\frac{\gamma}{2}\right) \cos\left(\frac{\gamma}{2}\right) \right] \\
+  &= \frac{1}{2} (1 + \sin\gamma).
+  \end{align*}
+
+  \textbf{Comprobación de casos particulares:}
+  \begin{itemize}
+    \item \textbf{Caso $\gamma = 0$ ($\hat{\vect{n}} = \hat{\vect{z}}$):} El estado es $\ket{\psi} = \ket{+}$. La probabilidad resulta
+    \[
+    P = \frac{1}{2}(1 + \sin 0) = \frac{1}{2}.
+    \]
+    \item \textbf{Caso $\gamma = \pi/2$ ($\hat{\vect{n}} = \hat{\vect{x}}$):} El estado es $\ket{\psi} = \ket{S_x; +}$. La probabilidad resulta
+    \[
+    P = \frac{1}{2}\left(1 + \sin\frac{\pi}{2}\right) = 1.
+    \]
+    \item \textbf{Caso $\gamma = \pi$ ($\hat{\vect{n}} = -\hat{\vect{z}}$):} El estado es $\ket{\psi} = \ket{-}$. La probabilidad resulta
+    \[
+    P = \frac{1}{2}(1 + \sin\pi) = \frac{1}{2}.
+    \]
+  \end{itemize}
+
+  \item \textbf{Dispersión en $S_x$:}
+
+  La dispersión (varianza) en la medida de $S_x$ se define como:
+  \[
+  \ev{(S_x - \ev{S_x})^2} = \ev{S_x^2} - \ev{S_x}^2.
+  \]
+  Dado que para espín $\frac{1}{2}$ se cumple $S_x^2 = \frac{\hbar^2}{4} I$, el primer término vale siempre:
+  \[
+  \ev{S_x^2} = \mel{\psi}{S_x^2}{\psi} = \frac{\hbar^2}{4} \braket{\psi}{\psi} = \frac{\hbar^2}{4}.
+  \]
+
+  Para el cálculo de $\ev{S_x}$ o la acción del operador $S_x \ket{\psi}$, podemos emplear dos métodos:
+
+  \textbf{Método 1: Aplicación directa del operador en representación ket-bra}
+  \begin{align*}
+    S_x \ket{\psi} & = \frac{\hbar}{2} (\ket{+}\bra{-} + \ket{-}\bra{+}) \left[ \cos\left(\frac{\gamma}{2}\right)\ket{+} + \sin\left(\frac{\gamma}{2}\right)\ket{-} \right] =\\
+    & = \frac{\hbar}{2} \left[ \sin\left(\frac{\gamma}{2}\right)\ket{+} + \cos\left(\frac{\gamma}{2}\right)\ket{-} \right].
+  \end{align*}
+  Multiplicando a la izquierda por $\bra{\psi} = \cos\left(\frac{\gamma}{2}\right)\bra{+} + \sin\left(\frac{\gamma}{2}\right)\bra{-}$:
+  \[
+  \ev{S_x} = \braket{\psi}{S_x \psi} = \frac{\hbar}{2} \left[ 2 \sin\left(\frac{\gamma}{2}\right) \cos\left(\frac{\gamma}{2}\right) \right] = \frac{\hbar}{2} \sin\gamma.
+  \]
+
+  \textbf{Método 2: Ecuación operacional de autovalores}
+
+  Puesto que $\ket{\psi}$ es autoestado de $(\vect{S} \cdot \hat{\vect{n}}) = S_x \sin\gamma + S_z \cos\gamma$ con autovalor $\hbar/2$:
+  \[
+  (S_x \sin\gamma + S_z \cos\gamma)\ket{\psi} = \frac{\hbar}{2}\ket{\psi}.
+  \]
+  Despejando el vector $S_x \ket{\psi}$ y sustituyendo $S_z \ket{\psi} = \frac{\hbar}{2} \left[ \cos\left(\frac{\gamma}{2}\right)\ket{+} - \sin\left(\frac{\gamma}{2}\right)\ket{-} \right]$:
+  
+  \begin{align*}
+    S_x \ket{\psi} & = \frac{1}{\sin\gamma} \left( \frac{\hbar}{2}\ket{\psi} - S_z \ket{\psi}\cos\gamma \right) \\
+    &= \frac{\hbar}{2\sin\gamma} \left\{ \left[ \cos\left(\frac{\gamma}{2}\right)\ket{+} + \sin\left(\frac{\gamma}{2}\right)\ket{-} \right] - \cos\gamma \left[ \cos\left(\frac{\gamma}{2}\right)\ket{+} - \sin\left(\frac{\gamma}{2}\right)\ket{-} \right] \right\} \\
+    &= \frac{\hbar}{2\sin\gamma} \left[ \cos\left(\frac{\gamma}{2}\right)(1 - \cos\gamma)\ket{+} + \sin\left(\frac{\gamma}{2}\right)(1 + \cos\gamma)\ket{-} \right]\\
+    & \overset{\ast^1}{=} \frac{\hbar}{2\sin\gamma} \left[ 2 \sin\left(\frac{\gamma}{2}\right)\cos\left(\frac{\gamma}{2}\right) \sin\left(\frac{\gamma}{2}\right) \ket{+} + 2 \sin\left(\frac{\gamma}{2}\right)\cos\left(\frac{\gamma}{2}\right) \cos\left(\frac{\gamma}{2}\right) \ket{-} \right]\\
+    & \overset{\ast^2}{=} \frac{\hbar}{2} \left[ \sin\left(\frac{\gamma}{2}\right)\ket{+} + \cos\left(\frac{\gamma}{2}\right)\ket{-} \right]
+  \end{align*}
+  \begin{itemize}
+    \item[$\ast^1$] $1 - \cos\gamma = 2\sin^2\left(\frac{\gamma}{2}\right)$ y $1 + \cos\gamma = 2\cos^2\left(\frac{\gamma}{2}\right)$
+    \item[$\ast^2$] $2\sin\left(\frac{\gamma}{2}\right)\cos\left(\frac{\gamma}{2}\right) = \sin\gamma$
+  \end{itemize}
+  Proyectando con el bra $\bra{\psi}$ se obtiene de forma inmediata el valor esperado
+  \[
+  \ev{S_x} = \frac{\hbar}{2}\sin\gamma.
+  \]
+  \textbf{Cálculo de la dispersión final:}
+  \[
+  \ev{(S_x - \ev{S_x})^2} = \frac{\hbar^2}{4} - \left( \frac{\hbar}{2} \sin\gamma \right)^2 = \frac{\hbar^2}{4} (1 - \sin^2\gamma) = \frac{\hbar^2}{4} \cos^2\gamma.
+  \]
+
+  \textbf{Comprobación de casos particulares:}
+  \begin{itemize}
+    \item \textbf{Caso $\gamma = 0$ ($\hat{\vect{n}} = \hat{\vect{z}}$):} $\ev{(S_x - \ev{S_x})^2} = \frac{\hbar^2}{4} \cos^2(0) = \frac{\hbar^2}{4}$.
+    \item \textbf{Caso $\gamma = \pi/2$ ($\hat{\vect{n}} = \hat{\vect{x}}$):} $\ev{(S_x - \ev{S_x})^2} = \frac{\hbar^2}{4} \cos^2\left(\frac{\pi}{2}\right) = 0$ (puesto que el estado es un autoestado propio de $S_x$, la dispersión es nula).
+    \item \textbf{Caso $\gamma = \pi$ ($\hat{\vect{n}} = -\hat{\vect{z}}$):} $\ev{(S_x - \ev{S_x})^2} = \frac{\hbar^2}{4} \cos^2(\pi) = \frac{\hbar^2}{4}$.
+  \end{itemize}
+\end{enumerate}
+\end{resolucion}
+
 % ------------------------------------------------------------
 %  Problema 1.15
 % ------------------------------------------------------------
@@ -515,12 +1251,69 @@ Se sabe que un sistema de espín $\frac{1}{2}$ se encuentra en un estado propio 
 Un haz de átomos de espín $\frac{1}{2}$ atraviesa consecutivamente una serie de aparatos de medición de tipo Stern-Gerlach según el siguiente esquema:
 \begin{enumerate}
   \item El primer aparato selecciona átomos con $s_z = \hbar/2$ y descarta aquellos con $s_z = -\hbar/2$.
-  \item El segundo aparato selecciona átomos con $s_n = \hbar/2$ y descarta los de $s_n = -\hbar/2$, donde $s_n$ es el autovalor del operador $\vect{S} \cdot \hat{\vect{n}}$, estando $\hat{\vect{n}}$ en el plano $xz$ formando un ángulo $\beta$ con el eje $z$.
+  \item El segundo aparato selecciona átomos con $s_n = \hbar/2$ y descarta los de $s_n = -\hbar/2$, donde $s_n$ es el autovalor del operador $\vect{S} \cdot \hat{\vect{n}}$, estando $\hat{\vect{n}}$ en el plano $xz$ forming un ángulo $\beta$ con el eje $z$.
   \item El tercer aparato selecciona átomos con $s_z = -\hbar/2$ y descarta aquellos con $s_z = \hbar/2$.
 \end{enumerate}
 ¿Cuál es la intensidad del haz final con $s_z = -\hbar/2$ si la intensidad del haz emergente del primer aparato se normaliza a la unidad? ¿Cómo se debe orientar el segundo aparato si se desea maximizar la intensidad del haz final?
 \end{enunciado}
 
+\begin{resolucion}
+\textbf{1. Análisis del estado cuántico a través de cada filtro SG}
+
+Denotamos la intensidad del haz emergente del primer aparato como $I_1 = 1$.
+
+\begin{itemize}
+  \item \textbf{Primer aparato ($\text{SG}_z$):} Prepara a todos los átomos emergentes en el autoestado de $S_z$ con autovalor $+\hbar/2$:
+  \[
+  \ket{\psi_1} = \ket{+}.
+  \]
+
+  \item \textbf{Segundo aparato ($\text{SG}_n$):} Actúa como el operador proyector sobre el autoestado $\ket{S_n; +}$ del operador $\vect{S} \cdot \hat{\vect{n}}$:
+  \[
+  \Lambda_n = \ket{S_n; +}\bra{S_n; +}.
+  \]
+  De acuerdo con el resultado del Problema 1.11, para un vector unitario $\hat{\vect{n}}$ contenido en el plano $xz$ (ángulo azimutal $\alpha = 0$) que forma un ángulo $\beta$ con el eje $z$, el autoestado se expresa como:
+  \[
+  \ket{S_n; +} = \cos\left(\frac{\beta}{2}\right)\ket{+} + \sin\left(\frac{\beta}{2}\right)\ket{-}.
+  \]
+  La amplitud de probabilidad de que un átomo en el estado $\ket{+}$ sea transmitido por este aparato es:
+  \[
+  \braket{S_n; +}{+} = \cos\left(\frac{\beta}{2}\right).
+  \]
+
+  \item \textbf{Tercer aparato ($\text{SG}_z$):} Proyecta los átomos sobre el autoestado de $S_z$ con autovalor $-\hbar/2$, es decir, el estado $\ket{-}$.
+  La amplitud de probabilidad de que un átomo emergente del segundo aparato en el estado $\ket{S_n; +}$ sea transmitido por este filtro final es:
+  \[
+  \braket{-}{S_n; +} = \sin\left(\frac{\beta}{2}\right).
+  \]
+\end{itemize}
+
+\textbf{2. Cálculo de la intensidad del haz final}
+
+La amplitud de transición global para que un átomo recorra toda la secuencia de mediciones proyectivas viene dada por el producto de amplitudes consecutivas:
+\[
+A = \braket{-}{S_n; +}\braket{S_n; +}{+} = \sin\left(\frac{\beta}{2}\right) \cos\left(\frac{\beta}{2}\right).
+\]
+
+La intensidad relativa del haz final $I_{\text{final}}(\beta)$ (o probabilidad total de transmisión) es el módulo al cuadrado de la amplitud total:
+\[
+I_{\text{final}}(\beta) = |A|^2 = \abs{\braket{-}{S_n; +}\braket{S_n; +}{+}}^2 = \cos^2\left(\frac{\beta}{2}\right) \sin^2\left(\frac{\beta}{2}\right)= \frac{1}{4} \sin^2\beta.
+\]
+
+\textbf{3. Maximización de la intensidad}
+
+La intensidad del haz final $I_{\text{final}}(\beta) = \frac{1}{4} \sin^2\beta$ alcanza su valor máximo cuando la función seno toma su módulo máximo ($\sin\beta = \pm 1$):
+\[
+\beta = \frac{\pi}{2} \quad (90^\circ).
+\]
+
+Es decir, el segundo aparato de Stern-Gerlach debe orientarse de forma \textbf{perpendicular} al eje $z$ (a lo largo del eje $x$).
+
+Bajo esta orientación óptima, la intensidad máxima que alcanza el haz final es:
+\[
+I_{\text{final, máx}} = 0.25 \quad (25\% \text{ del haz transmitido por el primer aparato}).
+\]
+\end{resolucion}
 % ------------------------------------------------------------
 %  Problema 1.16
 % ------------------------------------------------------------
@@ -540,9 +1333,2230 @@ Cierto observable en mecánica cuántica tiene la siguiente representación matr
 \end{enumerate}
 \end{enunciado}
 
+\begin{resolucion}
+\begin{enumerate}
+  \item \textbf{Cálculo de autovalores, degeneración y autovectores:}
+
+  Sea $A$ la representación matricial del observable:
+  \[
+  A = \frac{1}{\sqrt{2}} \begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}.
+  \]
+
+  \textbf{Cálculo de autovalores:}
+  Planteamos la ecuación característica $\det(A - \lambda I) = 0$:
+  \[
+  \begin{vmatrix} -\lambda & \frac{1}{\sqrt{2}} & 0 \\ \frac{1}{\sqrt{2}} & -\lambda & \frac{1}{\sqrt{2}} \\ 0 & \frac{1}{\sqrt{2}} & -\lambda \end{vmatrix} = -\lambda \left( \lambda^2 - \frac{1}{2} \right) - \frac{1}{\sqrt{2}} \left( -\frac{\lambda}{\sqrt{2}} \right) = -\lambda^3 + \lambda = -\lambda(\lambda^2 - 1) = 0.
+  \]
+  Las soluciones de la ecuación determinan tres autovalores:
+  \[
+  \lambda_1 = +1, \qquad \lambda_2 = 0, \qquad \lambda_3 = -1.
+  \]
+  \textbf{Degeneración:} Los tres autovalores son reales y distintos entre sí, por lo que el espectro es \textbf{no degenerado}.
+
+  \textbf{Cálculo de autovectores normalizados:}
+  Sea $\ket{v} \doteq \begin{pmatrix} x \\ y \\ z \end{pmatrix}$ el autovector asociado a un autovalor general $\lambda$. La ecuación de autovalores $(A - \lambda I)\ket{v} = 0$ equivale al sistema de ecuaciones lineales:
+  \[
+  \begin{cases}
+  -\lambda x + \dfrac{1}{\sqrt{2}} y = 0, \\[1.5ex]
+  \dfrac{1}{\sqrt{2}} x - \lambda y + \dfrac{1}{\sqrt{2}} z = 0, \\[1.5ex]
+  \dfrac{1}{\sqrt{2}} y - \lambda z = 0.
+  \end{cases}
+  \]
+
+  \begin{itemize}
+    \item $\lambda = +1$:
+    Del sistema de ecuaciones se obtiene directamente $y = \sqrt{2} x$ y $z = x$. El autovector toma la forma $\ket{\lambda = +1} \doteq N_+ \begin{pmatrix} 1 \\ \sqrt{2} \\ 1 \end{pmatrix}$. Imponiendo la condición de normalización:
+    \[
+    \braket{v_+}{v_+} = |N_+|^2 \left( 1^2 + (\sqrt{2})^2 + 1^2 \right) = 4 |N_+|^2 = 1 \implies N_+ = \frac{1}{2}.
+    \]
+    Por lo tanto:
+    \[
+    \ket{\lambda = +1} \doteq \frac{1}{2} \begin{pmatrix} 1 \\ \sqrt{2} \\ 1 \end{pmatrix}.
+    \]
+
+    \item $\lambda = 0$:
+    Del sistema de ecuaciones se deduce $y = 0$ y $z = -x$. El autovector es de la forma $\ket{\lambda = 0} \doteq N_0 \begin{pmatrix} 1 \\ 0 \\ -1 \end{pmatrix}$. Imponiendo la normalización:
+    \[
+    \braket{v_0}{v_0} = |N_0|^2 \left( 1^2 + 0^2 + (-1)^2 \right) = 2 |N_0|^2 = 1 \implies N_0 = \frac{1}{\sqrt{2}}.
+    \]
+    Por lo tanto (o bien invirtiendo la fase global):
+    \[
+    \ket{\lambda = 0} \doteq \frac{1}{\sqrt{2}} \begin{pmatrix} 1 \\ 0 \\ -1 \end{pmatrix} \quad \text{o} \quad \frac{1}{\sqrt{2}} \begin{pmatrix} -1 \\ 0 \\ 1 \end{pmatrix}.
+    \]
+
+    \item $\lambda = -1$:
+    Del sistema de ecuaciones se obtiene $y = -\sqrt{2} x$ y $z = x$:
+    \[
+    \ket{\lambda = -1} \doteq N_- \begin{pmatrix} 1 \\ -\sqrt{2} \\ 1 \end{pmatrix}.
+    \]
+    Imponiendo la normalización:
+    \[
+    \braket{v_-}{v_-} = |N_-|^2 \left( 1^2 + (-\sqrt{2})^2 + 1^2 \right) = 4 |N_-|^2 = 1 \implies N_- = \frac{1}{2}.
+    \]
+    Por lo tanto:
+    \[
+    \ket{\lambda = -1} \doteq \frac{1}{2} \begin{pmatrix} 1 \\ -\sqrt{2} \\ 1 \end{pmatrix}.
+    \]
+  \end{itemize}
+
+  \item \textbf{Ejemplo físico relevante:}
+
+  Esta matriz representa al operador adimensional de espín a lo largo del eje $x$, esto es:
+  \[
+  A = \frac{S_x}{\hbar} = \frac{J_x}{\hbar},
+  \]
+  para un sistema de \textbf{espín 1} ($s = 1$, aplicable a partículas como el deuterón ${}^2\text{H}$ o mesones vectoriales $\rho$), expresado en la base ortonormal formada por los autoestados del operador $S_z$:
+  \[
+  \{ \ket{s=1, m_z=+1}, \, \ket{s=1, m_z=0}, \, \ket{s=1, m_z=-1} \}.
+  \]
+
+  Efectivamente, utilizando los operadores de escalera $S_\pm = S_x \pm \ii S_y$ para $s=1$, las acciones sobre la base son $S_+ \ket{1, 0} = \sqrt{2}\hbar \ket{1, 1}$ y $S_+ \ket{1, -1} = \sqrt{2}\hbar \ket{1, 0}$, lo que genera exactamente la matriz $S_x = \frac{\hbar}{2}(S_+ + S_-)$ propuesta. Los autovalores $\lambda = \{+1, 0, -1\}$ corresponden a los valores físicamente medibles de la componente $x$ del espín en unidades de $\hbar$, $S_x = \{+\hbar, 0, -\hbar\}$.
+\end{enumerate}
+\end{resolucion}
+
 % ------------------------------------------------------------
 %  Problema 1.17
 % ------------------------------------------------------------
 \begin{enunciado}
 Sean $A$ y $B$ dos observables. Suponga que sus autovectores simultáneos $\{\ket{a', b'}\}$ forman un conjunto ortonormal completo. ¿Es posible concluir siempre que $\comm{A}{B} = 0$? Si la respuesta es afirmativa, demuéstrelo. Si es negativa, proporcione un contraejemplo.
 \end{enunciado}
+
+\begin{resolucion}
+\textbf{Respuesta:} \textbf{Sí}, siempre se puede concluir que $\comm{A}{B} = 0$. Si dos observables poseen un conjunto ortonormal \textbf{completo} de autovectores simultáneos, entonces conmutan.
+
+\textbf{1. Caso discreto}
+
+Sea $\{\ket{a_i, b_j}\}$ una base ortonormal completa de autoestados simultáneos de los observables $A$ y $B$, de modo que satisfacen las ecuaciones de autovalores:
+\[
+A \ket{a_i, b_j} = a_i \ket{a_i, b_j}, \qquad B \ket{a_i, b_j} = b_j \ket{a_i, b_j}.
+\]
+
+Por la hipótesis de completitud de la base, se verifica la relación de cierre para el operador identidad:
+\[
+I = \sum_{i,j} \ket{a_i, b_j}\bra{a_i, b_j}.
+\]
+
+Insertamos el operador identidad a la derecha del producto $AB$ y aplicamos la linealidad de los operadores junto con las ecuaciones de autovalores:
+\begin{align*}
+AB &= AB \, I = AB \sum_{i,j} \ket{a_i, b_j}\bra{a_i, b_j} \\
+   &= \sum_{i,j} A \bigl( B \ket{a_i, b_j} \bigr) \bra{a_i, b_j} \\
+   &= \sum_{i,j} A \bigl( b_j \ket{a_i, b_j} \bigr) \bra{a_i, b_j} \\
+   &= \sum_{i,j} b_j \bigl( A \ket{a_i, b_j} \bigr) \bra{a_i, b_j} \\
+   &= \sum_{i,j} b_j a_i \ket{a_i, b_j}\bra{a_i, b_j}.
+\end{align*}
+
+Dado que los autovalores $a_i$ y $b_j$ son números (escalares) y conmutan entre sí ($b_j a_i = a_i b_j$), podemos invertir su orden y reconstruir los operadores en sentido inverso:
+\begin{align*}
+AB &= \sum_{i,j} a_i b_j \ket{a_i, b_j}\bra{a_i, b_j} \\
+   &= \sum_{i,j} B \bigl( a_i \ket{a_i, b_j} \bigr) \bra{a_i, b_j} \\
+   &= \sum_{i,j} B \bigl( A \ket{a_i, b_j} \bigr) \bra{a_i, b_j} \\
+   &= BA \sum_{i,j} \ket{a_i, b_j}\bra{a_i, b_j} = BA \, I = BA.
+\end{align*}
+
+Por consiguiente, el conmutador se anula idénticamente:
+\[
+\comm{A}{B} = AB - BA = 0.
+\]
+
+\textbf{2. Caso continuo}
+
+Si el espectro conjunto de $A$ y $B$ es continuo, la base ortonormal completa $\{\ket{a', b'}\}$ satisface:
+\[
+A \ket{a', b'} = a' \ket{a', b'}, \qquad B \ket{a', b'} = b' \ket{a', b'},
+\]
+y la relación de cierre adopta la forma integral:
+\[
+I = \iint \dd a' \, \dd b' \, \ket{a', b'}\bra{a', b'}.
+\]
+
+Procediendo de manera análoga al caso discreto:
+\begin{align*}
+AB &= AB \, I = AB \iint \dd a' \, \dd b' \, \ket{a', b'}\bra{a', b'} \\
+   &= \iint \dd a' \, \dd b' \, A \bigl( B \ket{a', b'} \bigr) \bra{a', b'} \\
+   &= \iint \dd a' \, \dd b' \, b' a' \ket{a', b'}\bra{a', b'} \\
+   &= \iint \dd a' \, \dd b' \, a' b' \ket{a', b'}\bra{a', b'} \\
+   &= \iint \dd a' \, \dd b' \, B \bigl( A \ket{a', b'} \bigr) \bra{a', b'} \\
+   &= BA \iint \dd a' \, \dd b' \, \ket{a', b'}\bra{a', b'} = BA \, I = BA.
+\end{align*}
+
+De nuevo se concluye que $\comm{A}{B} = AB - BA = 0$.
+
+\begin{nota}
+\textbf{Importancia de la completitud y de la doble indexación:}
+\begin{enumerate}
+  \item La suma (o integral) debe extenderse sobre \textbf{ambos} índices $(i,j)$ para abarcar todos los estados del espacio cuando existe degeneración en alguno de los observables (por ejemplo, si $A$ posee un autovalor degenerado y $B$ rompe dicha degeneración distinguiendo los distintos subestados mediante $b_j$).
+  \item La condición de que el conjunto sea \textbf{completo} es indispensable: dos operadores que no conmutan pueden compartir algún autoestado aislado (como ocurre con $L_x$ y $L_y$ sobre el estado $\ket{l=0, m=0}$, donde ambos dan $0$), pero nunca una base que genere todo el espacio de Hilbert.
+\end{enumerate}
+\end{nota}
+\end{resolucion}
+
+% ------------------------------------------------------------
+%  Problema 1.18
+% ------------------------------------------------------------
+\begin{enunciado}
+Dos operadores hermíticos anticonmutan:
+\[
+\acomm{A}{B} = AB + BA = 0.
+\]
+¿Es posible tener un autoket simultáneo (es decir, común) de $A$ y $B$? Demuestre o ilustre su afirmación.
+\end{enunciado}
+
+\begin{resolucion}
+\textbf{Respuesta:} \textbf{Sí, es posible}, pero \textbf{únicamente si al menos uno de los dos autovalores asociados es cero} ($a = 0$ o $b = 0$, o ambos). Si ninguno de los dos operadores posee el autovalor nulo, entonces \textbf{no} pueden compartir ningún autoket simultáneo.
+
+\textbf{1. Demostración general}
+
+Supongamos que existe un autoket simultáneo no nulo $\ket{a, b} \neq 0$ de los operadores $A$ y $B$, de modo que verifica las ecuaciones de autovalores:
+\[
+A\ket{a, b} = a\ket{a, b}, \qquad B\ket{a, b} = b\ket{a, b}.
+\]
+Dado que $A$ y $B$ son hermíticos, sus autovalores $a$ y $b$ son números reales ($a, b \in \mathbb{R}$).
+
+Aplicamos ahora el anticonmutador $\acomm{A}{B} = AB + BA = 0$ sobre el estado común $\ket{a, b}$:
+\begin{align*}
+\acomm{A}{B}\ket{a, b} &= (AB + BA)\ket{a, b} \\
+&= A\bigl(B\ket{a, b}\bigr) + B\bigl(A\ket{a, b}\bigr) \\
+&= A\bigl(b\ket{a, b}\bigr) + B\bigl(a\ket{a, b}\bigr) \\
+&= b\bigl(A\ket{a, b}\bigr) + a\bigl(B\ket{a, b}\bigr) \\
+&= (ba + ab)\ket{a, b} = 2ab\ket{a, b}.
+\end{align*}
+
+Por hipótesis, el anticonmutador es el operador nulo ($\acomm{A}{B} = 0$), por lo que debe cumplirse:
+\[
+2ab\ket{a, b} = 0.
+\]
+Como por definición un autoket es un vector distinto del vector nulo ($\ket{a, b} \neq 0$), la igualdad anterior exige necesariamente que el producto de los autovalores se anule:
+\[
+ab = 0 \implies a = 0 \quad \text{o} \quad b = 0 \quad (\text{o ambos}).
+\]
+
+\textbf{2. Ilustración mediante ejemplos físicos}
+
+\begin{itemize}
+  \item \textbf{Caso sin autovalores nulos (imposibilidad de autoket común):} Para un sistema de espín $\frac{1}{2}$, los operadores hermíticos $S_x$ y $S_y$ anticonmutan ($\acomm{S_x}{S_y} = 0$, demostrado en el Problema 1.10). Como sus espectros respectivos son $\{\pm\hbar/2\}$, ninguno de los dos admite el autovalor cero; en consecuencia, $S_x$ y $S_y$ no poseen ningún autoestado en común.
+
+  \item \textbf{Caso con autovalor nulo (existencia de autoket común):} Considérense dos proyectores ortogonales $A = \ket{1}\bra{1}$ y $B = \ket{2}\bra{2}$ sobre una base ortonormal $\{\ket{1}, \ket{2}\}$. Ambos son hermíticos y anticonmutan, ya que $AB = BA = 0$. El estado $\ket{1}$ es un autoket simultáneo de ambos con autovalores $a = 1$ y $b = 0$, mientras que $\ket{2}$ es un autoket simultáneo con autovalores $a = 0$ y $b = 1$, satisfaciendo en ambos casos $ab = 0$.
+\end{itemize}
+\end{resolucion}
+
+% ------------------------------------------------------------
+%  Problema 1.19
+% ------------------------------------------------------------
+\begin{enunciado}
+Se sabe que dos observables $A_1$ y $A_2$, que no dependen explícitamente del tiempo, no conmutan:
+\[
+\comm{A_1}{A_2} \neq 0,
+\]
+pero también se sabe que tanto $A_1$ como $A_2$ conmutan con el hamiltoniano:
+\[
+\comm{A_1}{H} = 0, \qquad \comm{A_2}{H} = 0.
+\]
+Demuestre que los autoestados de la energía son, en general, degenerados. ¿Existen excepciones? Como ejemplo, puede pensar en el problema de fuerzas centrales $H = \vect{p}^2/2m + V(r)$, con $A_1 \to L_z$ y $A_2 \to L_x$.
+\end{enunciado}
+
+\begin{resolucion}
+\subsubsection*{1. Demostración de la degeneración}
+\textbf{Método 1: Demostración por reducción al absurdo}
+
+Procedemos por reducción al absurdo suponiendo que el espectro de energías del hamiltoniano $H$ es completamente \textbf{no degenerado}. Sea $\{\ket{n}\}$ la base ortonormal completa de autoestados de $H$, cada uno asociado a un único autovalor $E_n$:
+\[
+H \ket{n} = E_n \ket{n}.
+\]
+
+Dado que el observable $A_1$ conmuta con $H$ ($\comm{H}{A_1} = 0$), aplicamos $H$ sobre el ket $A_1\ket{n}$:
+\[
+H \bigl(A_1 \ket{n}\bigr) = A_1 H \ket{n} = A_1 \bigl(E_n \ket{n}\bigr) = E_n \bigl(A_1 \ket{n}\bigr).
+\]
+Esto demuestra que $A_1\ket{n}$ (si no es el vector nulo) es también un autoestado de $H$ con la misma energía $E_n$. Como hemos supuesto que el nivel $E_n$ es no degenerado, el subespacio propio asociado a $E_n$ tiene dimensión uno, por lo que $A_1\ket{n}$ debe ser proporcional a $\ket{n}$:
+\[
+A_1 \ket{n} = a_1 \ket{n} \qquad (a_1 \in \mathbb{R}).
+\]
+
+De manera completamente análoga, como $\comm{H}{A_2} = 0$, se cumple que $H(A_2\ket{n}) = E_n(A_2\ket{n})$. Por la misma hipótesis de no degeneración, $A_2\ket{n}$ también debe ser proporcional a $\ket{n}$:
+\[
+A_2 \ket{n} = a_2 \ket{n} \qquad (a_2 \in \mathbb{R}).
+\]
+
+En consecuencia, todo autoestado de la energía $\ket{n}$ sería un \textbf{autoestado simultáneo} de $A_1$ y $A_2$. En efecto, evaluando el conmutador sobre $\ket{n}$:
+\[
+\comm{A_1}{A_2}\ket{n} = (A_1 A_2 - A_2 A_1)\ket{n} = (a_1 a_2 - a_2 a_1)\ket{n} = 0.
+\]
+Si esto ocurriese para todos los estados de la base completa $\{\ket{n}\}$, entonces por completitud (véase el Problema 1.17) ambos operadores conmutarían en todo el espacio de Hilbert:
+\[
+\comm{A_1}{A_2} = 0,
+\]
+lo cual \textbf{contradice} la hipótesis de partida $\comm{A_1}{A_2} \neq 0$. Por tanto, los autoestados de la energía deben ser, en general, \textbf{degenerados}.
+
+Hemos visto la \textbf{proposición contrarrecíproca}: Sean $H$, $A_1$ y $A_2$ observables tales que $\comm{A_1}{H}=0$ y $\comm{A_2}{H}=0$. Si ningún autoestado de la energía es degenerado (es decir, todos los autovalores de $H$ son distintos entre sí), entonces los operadores $A_1$ y $A_2$ conmutan en todo el espacio de Hilbert, $\comm{A_1}{A_2}=0$.
+
+\textbf{Método 2: Demostración directa (constructiva)}
+
+Dado que $H$ y $A_1$ son observables que conmutan entre sí ($\comm{H}{A_1} = 0$), existe una base ortonormal completa del espacio de Hilbert $\mathcal{H}$ formada por autoestados simultáneos de ambos operadores, $\{\ket{n, a}\}$, tales que:
+\[
+H \ket{n, a} = E_n \ket{n, a}, \qquad A_1 \ket{n, a} = a \ket{n, a}.
+\]
+
+Por hipótesis, el conmutador $\comm{A_1}{A_2}$ es un operador no nulo en $\mathcal{H}$. Como $\{\ket{n, a}\}$ constituye una base completa del espacio, debe existir al menos un vector de dicha base, que denotaremos por $\ket{n_0, a_0}$, sobre el cual el conmutador actúe de forma no trivial:
+\[
+\comm{A_1}{A_2}\ket{n_0, a_0} \neq 0.
+\]
+
+Reescribimos esta expresión utilizando que $A_1\ket{n_0, a_0} = a_0\ket{n_0, a_0}$:
+\begin{align*}
+\comm{A_1}{A_2}\ket{n_0, a_0} &= A_1 A_2 \ket{n_0, a_0} - A_2 A_1 \ket{n_0, a_0} \\
+&= A_1 A_2 \ket{n_0, a_0} - a_0 A_2 \ket{n_0, a_0} \\
+&= (A_1 - a_0 I) A_2 \ket{n_0, a_0} \neq 0.
+\end{align*}
+
+El vector $A_2 \ket{n_0, a_0}$ cumple tres propiedades fundamentales:
+\begin{enumerate}
+  \item \textbf{Es no nulo:} De la relación anterior se tiene $(A_1 - a_0 I)\bigl(A_2\ket{n_0, a_0}\bigr) \neq 0$. Como todo operador lineal envía el vector nulo al vector nulo, necesariamente $A_2\ket{n_0, a_0} \neq 0$.
+
+  \item \textbf{Es autoestado de $H$ con energía $E_{n_0}$:} Utilizando la hipótesis $\comm{A_2}{H} = 0$:
+  \[
+  H \bigl(A_2 \ket{n_0, a_0}\bigr) = A_2 H \ket{n_0, a_0} = A_2 \bigl(E_{n_0} \ket{n_0, a_0}\bigr) = E_{n_0} \bigl(A_2 \ket{n_0, a_0}\bigr).
+  \]
+
+  \item \textbf{Es linealmente independiente de $\ket{n_0, a_0}$:} Observamos el efecto del operador lineal $(A_1 - a_0 I)$ sobre ambos vectores:
+  \[
+  (A_1 - a_0 I)\ket{n_0, a_0} = 0, \qquad (A_1 - a_0 I)\bigl(A_2\ket{n_0, a_0}\bigr) \neq 0.
+  \]
+  Al comportarse de manera distinta bajo la acción de un mismo operador lineal (uno pertenece al núcleo de $A_1 - a_0 I$ y el otro no), $A_2\ket{n_0, a_0}$ no puede ser proporcional a $\ket{n_0, a_0}$. Por tanto, $\ket{n_0, a_0}$ y $A_2\ket{n_0, a_0}$ representan estados físicos distintos y son \textbf{linealmente independientes}.
+\end{enumerate}
+
+En conclusión, hemos construido explícitamente dos autoestados linealmente independientes de $H$ asociados al mismo autovalor $E_{n_0}$, demostrando de forma directa que el nivel de energía $E_{n_0}$ es \textbf{degenerado}.
+
+\subsubsection*{2. Existencia de excepciones}
+
+\textbf{Sí existen excepciones.} La demostración anterior impide que \emph{todos} los niveles de energía sean no degenerados, pero \textbf{no prohíbe que un nivel de energía particular sea no degenerado}.
+
+Para que un autoestado aislado $\ket{n_0}$ no sea degenerado sin violar $\comm{A_1}{A_2} \neq 0$, basta con que el conmutador se anule localmente al actuar sobre ese estado concreto:
+\[
+\comm{A_1}{A_2}\ket{n_0} = 0,
+\]
+mientras que $\comm{A_1}{A_2}\ket{n} \neq 0$ en otros estados del espacio. Esto sucede de forma natural cuando $\ket{n_0}$ pertenece al núcleo común de ambos operadores ($A_1\ket{n_0} = 0$ y $A_2\ket{n_0} = 0$), de modo que la acción de $A_1$ y $A_2$ no genera nuevos estados linealmente independientes con energía $E_{n_0}$.
+
+\subsubsection*{3. Ejemplo físico: el problema de fuerzas centrales}
+
+Consideremos una partícula sometida a un potencial central $V(r)$ con hamiltoniano:
+\[
+H = \frac{\vect{p}^2}{2m} + V(r).
+\]
+Debido a la simetría esférica, las componentes del momento angular orbital $A_1 = L_z$ y $A_2 = L_x$ conmutan con $H$, pero no conmutan entre sí:
+\[
+\comm{L_z}{H} = 0, \qquad \comm{L_x}{H} = 0, \qquad \comm{L_z}{L_x} = \ii\hbar L_y \neq 0.
+\]
+
+\begin{itemize}
+  \item \textbf{Caso general ($l > 0$):} Los autoestados comunes de $H$, $\vect{L}^2$ y $L_z$, denotados por $\ket{n, l, m}$, presentan una degeneración $(2l+1)$-dimensional en el número cuántico magnético $m \in \{-l, \dots, +l\}$ para una misma energía $E_{n,l}$. La acción de $L_x = \frac{1}{2}(L_+ + L_-)$ conecta estados con distinto $m$ sin alterar la energía, poniendo de manifiesto la degeneración.
+
+  \item \textbf{Excepción ($l = 0$, estados $s$):} Para estados con momento angular orbital nulo ($\ket{n, l=0, m=0}$), todas las componentes del momento angular aniquilan al estado:
+  \[
+  L_x \ket{n, 0, 0} = L_y \ket{n, 0, 0} = L_z \ket{n, 0, 0} = 0.
+  \]
+  Por consiguiente, $\comm{L_z}{L_x}\ket{n, 0, 0} = \ii\hbar L_y\ket{n, 0, 0} = 0$. Al ser estados esféricamente simétricos e invariantes bajo rotaciones, los niveles con $l = 0$ (como el estado fundamental del átomo de hidrógeno, ignorando el espín) son \textbf{no degenerados}.
+\end{itemize}
+\end{resolucion}
+
+% ------------------------------------------------------------
+%  Problema 1.20
+% ------------------------------------------------------------
+\begin{enunciado}
+\begin{enumerate}
+  \item La forma más sencilla de deducir la desigualdad de Schwarz es la siguiente. Primero, observe que
+  \[
+  (\bra{\alpha} + \lambda^*\bra{\beta}) \cdot (\ket{\alpha} + \lambda\ket{\beta}) \geq 0
+  \]
+  para cualquier número complejo $\lambda$; luego elija $\lambda$ de tal manera que la desigualdad anterior se reduzca a la desigualdad de Schwarz.
+  \item Demuestre que el signo de igualdad en la relación de incertidumbre generalizada se cumple si el estado en cuestión satisface
+  \[
+  \Delta A \ket{\alpha} = \lambda \Delta B \ket{\alpha}
+  \]
+  con $\lambda$ imaginario puro.
+  \item Cálculos explícitos utilizando las reglas habituales de la mecánica ondulatoria muestran que la función de onda para un paquete de ondas gaussiano dado por
+  \[
+  \braket{x'}{\alpha} = (\pi d^2)^{-1/4} \exp\left[ \frac{\ii \ev{p} x'}{\hbar} - \frac{(x' - \ev{x})^2}{2d^2} \right]
+  \]
+  satisface la relación de mínima incertidumbre
+  \[
+  \sqrt{\ev{(\Delta x)^2}} \sqrt{\ev{(\Delta p)^2}} = \frac{\hbar}{2}.
+  \]
+  Demuestre que el requisito
+  \[
+  \mel{x'}{\Delta x}{\alpha} = (\text{número imaginario}) \mel{x'}{\Delta p}{\alpha}
+  \]
+  se satisface efectivamente para dicho paquete de ondas gaussiano, en concordancia con el apartado (b).
+\end{enumerate}
+\end{enunciado}
+
+\begin{resolucion}
+\begin{enumerate}
+  \item \textbf{Deducción de la desigualdad de Schwarz:}
+
+  Si $\ket{\beta} = 0$, la desigualdad de Schwarz $\braket{\alpha}{\alpha}\braket{\beta}{\beta} \geq \abs{\braket{\alpha}{\beta}}^2$ se cumple trivialmente ($0 \geq 0$). Supongamos, por tanto, que $\ket{\beta} \neq 0$, de modo que $\braket{\beta}{\beta} > 0$.
+
+  Definimos el vector $\ket{\gamma} \equiv \ket{\alpha} + \lambda\ket{\beta}$, donde $\lambda \in \mathbb{C}$ es un parámetro complejo arbitrario. Por el postulado de positividad del producto escalar en el espacio de Hilbert:
+  \[
+  0 \leq \braket{\gamma}{\gamma} = (\bra{\alpha} + \lambda^*\bra{\beta})(\ket{\alpha} + \lambda\ket{\beta}) = \braket{\alpha}{\alpha} + \abs{\lambda}^2 \braket{\beta}{\beta} + \lambda\braket{\alpha}{\beta} + \lambda^*\braket{\beta}{\alpha}.
+  \]
+
+  Elegimos el parámetro complejo $\lambda$ de modo que minimice el miembro derecho:
+  \[
+  \lambda = -\frac{\braket{\beta}{\alpha}}{\braket{\beta}{\beta}} \implies \lambda^* = -\frac{\braket{\alpha}{\beta}}{\braket{\beta}{\beta}},
+  \]
+  donde hemos empleado que $\braket{\alpha}{\beta}^* = \braket{\beta}{\alpha}$ y $\braket{\beta}{\beta} \in \mathbb{R}$. Sustituyendo $\lambda$ y $\lambda^*$ en la desigualdad anterior:
+  \[
+  \braket{\alpha}{\alpha} + \frac{\abs{\braket{\beta}{\alpha}}^2}{\braket{\beta}{\beta}^2} \braket{\beta}{\beta} - \frac{\braket{\beta}{\alpha}\braket{\alpha}{\beta}}{\braket{\beta}{\beta}} - \frac{\braket{\alpha}{\beta}\braket{\beta}{\alpha}}{\braket{\beta}{\beta}} \geq 0.
+  \]
+
+  Teniendo en cuenta que $\braket{\alpha}{\beta}\braket{\beta}{\alpha} = \abs{\braket{\alpha}{\beta}}^2$, los dos primeros términos con $\abs{\braket{\alpha}{\beta}}^2$ se cancelan entre sí y obtenemos:
+  \[
+  \braket{\alpha}{\alpha} - \frac{\abs{\braket{\alpha}{\beta}}^2}{\braket{\beta}{\beta}} \geq 0.
+  \]
+
+  Multiplicando ambos miembros por $\braket{\beta}{\beta} > 0$, se obtiene finalmente la \textbf{desigualdad de Schwarz}:
+  \[
+  \braket{\alpha}{\alpha}\braket{\beta}{\beta} \geq \abs{\braket{\alpha}{\beta}}^2.
+  \]
+
+  \textbf{Justificación de la elección de $\lambda$ (enfoque polar y discriminante):}
+
+  Para entender por qué esta elección de $\lambda$ funciona, volvamos a la desigualdad inicial:
+  \[
+  0 \leq \braket{\alpha}{\alpha} + \abs{\lambda}^2\braket{\beta}{\beta} + \lambda\braket{\alpha}{\beta} + \lambda^*\braket{\beta}{\alpha}.
+  \]
+  Observemos que los términos cruzados son uno el complejo conjugado del otro:
+  \[
+  \lambda^*\braket{\beta}{\alpha} = \bigl(\lambda\braket{\alpha}{\beta}\bigr)^*.
+  \]
+  Luego, la suma de ambos es igual al doble de su parte real:
+  \[
+  \lambda\braket{\alpha}{\beta} + \lambda^*\braket{\beta}{\alpha} = 2\operatorname{Re}\bigl(\lambda\braket{\alpha}{\beta}\bigr).
+  \]
+
+  La idea es elegir $\lambda$ de manera que este término sea lo más negativo posible. Para ello escribimos ambos números complejos en forma polar (con $r = \abs{\lambda} \geq 0$):
+  \[
+  \lambda = r e^{\ii\theta}, \qquad \braket{\alpha}{\beta} = \abs{\braket{\alpha}{\beta}} e^{\ii\phi}.
+  \]
+  Entonces:
+  \[
+  2\operatorname{Re}\bigl(\lambda\braket{\alpha}{\beta}\bigr) = 2r\abs{\braket{\alpha}{\beta}}\cos(\theta + \phi).
+  \]
+
+  Tomamos la fase de $\lambda$ tal que $\cos(\theta + \phi) = -1$, esto es:
+  \[
+  \theta + \phi = \pi \implies \theta = \pi - \phi.
+  \]
+  Sustituyendo en la desigualdad inicial, obtenemos:
+  \[
+  \braket{\beta}{\beta}r^2 - 2\abs{\braket{\alpha}{\beta}}r + \braket{\alpha}{\alpha} \geq 0.
+  \]
+  Esto constituye un polinomio cuadrático en la variable real $r$ (con coeficiente principal $\braket{\beta}{\beta} > 0$) que nunca toma valores negativos. Por el criterio del discriminante, necesariamente debe cumplirse $\Delta \leq 0$:
+  \[
+  \Delta = \bigl(-2\abs{\braket{\alpha}{\beta}}\bigr)^2 - 4\braket{\beta}{\beta}\braket{\alpha}{\alpha} \leq 0 \implies 4\abs{\braket{\alpha}{\beta}}^2 - 4\braket{\alpha}{\alpha}\braket{\beta}{\beta} \leq 0.
+  \]
+  Despejando se deduce nuevamente la desigualdad de Cauchy-Schwarz
+  \[
+  \braket{\alpha}{\alpha}\braket{\beta}{\beta} \geq \abs{\braket{\alpha}{\beta}}^2
+  \]
+  Nótese además que el mínimo de la parábola se alcanza en $r = \abs{\braket{\alpha}{\beta}}/\braket{\beta}{\beta}$, lo que junto con $e^{\ii\theta} = -e^{-\ii\phi}$ reproduce exactamente
+  \[
+  \lambda = re^{i\theta} = -\braket{\beta}{\alpha}/\braket{\beta}{\beta}.
+  \]
+
+  \item \textbf{Condición de igualdad en la relación de incertidumbre generalizada:}
+
+  La relación de incertidumbre generalizada para dos observables (operadores hermíticos) $A$ y $B$ en un estado normalizado $\ket{\alpha}$ viene dada por:
+  \[
+  \ev{(\Delta A)^2}\ev{(\Delta B)^2} \geq \frac{1}{4}\abs{\ev{\comm{A}{B}}}^2,
+  \]
+  donde los operadores de desviación $\Delta A \equiv A - \ev{A}$ y $\Delta B \equiv B - \ev{B}$ también son hermíticos ($\Delta A^\dagger = \Delta A$, $\Delta B^\dagger = \Delta B$) y satisfacen:
+  \[
+  \comm{\Delta A}{\Delta B} = \comm{A - \ev{A}}{B - \ev{B}} = \comm{A}{B}.
+  \]
+
+  Supongamos que el estado $\ket{\alpha}$ verifica la relación:
+  \[
+  \Delta A \ket{\alpha} = \lambda \Delta B \ket{\alpha},
+  \]
+  siendo $\lambda$ un número \textbf{imaginario puro}, es decir, $\lambda^* = -\lambda$ (y por tanto $\abs{\lambda}^2 = \lambda^*\lambda = -\lambda^2$). Tomando el adjunto hermítico de esta ecuación:
+  \[
+  \bra{\alpha} \Delta A = \lambda^* \bra{\alpha} \Delta B = -\lambda \bra{\alpha} \Delta B.
+  \]
+
+  Evaluamos ahora ambos lados de la relación de incertidumbre:
+  \begin{itemize}
+    \item \textbf{Miembro izquierdo:} Calculamos primero la varianza de $A$:
+    \begin{align*}
+      \ev{(\Delta A)^2} & = \mel{\alpha}{\Delta A \, \Delta A}{\alpha} = \bigl(\bra{\alpha}\Delta A\bigr)\bigl(\Delta A\ket{\alpha}\bigr) = \bigl(-\lambda\bra{\alpha}\Delta B\bigr)\bigl(\lambda\Delta B\ket{\alpha}\bigr)\\
+      & = -\lambda^2 \ev{(\Delta B)^2} = \abs{\lambda}^2 \ev{(\Delta B)^2}.
+    \end{align*}
+    Multiplicando por $\ev{(\Delta B)^2}$, resulta:
+    \[
+    \ev{(\Delta A)^2}\ev{(\Delta B)^2} = \abs{\lambda}^2 \ev{(\Delta B)^2}^2.
+    \]
+
+    \item \textbf{Miembro derecho:} Evaluamos el valor esperado del conmutador $\comm{A}{B} = \comm{\Delta A}{\Delta B}$:
+    \begin{align*}
+    \ev{\comm{A}{B}} &= \mel{\alpha}{(\Delta A \, \Delta B - \Delta B \, \Delta A)}{\alpha} \\
+    &= \bigl(\bra{\alpha}\Delta A\bigr)\Delta B\ket{\alpha} - \bra{\alpha}\Delta B\bigl(\Delta A\ket{\alpha}\bigr) \\
+    &= \bigl(-\lambda\bra{\alpha}\Delta B\bigr)\Delta B\ket{\alpha} - \bra{\alpha}\Delta B\bigl(\lambda\Delta B\ket{\alpha}\bigr) \\
+    &= -2\lambda \ev{(\Delta B)^2}.
+    \end{align*}
+    Tomando el módulo al cuadrado y dividiendo entre $4$, obtenemos:
+    \[
+    \frac{1}{4}\abs{\ev{\comm{A}{B}}}^2 = \frac{1}{4} \abs{-2\lambda \ev{(\Delta B)^2}}^2 = \abs{\lambda}^2 \ev{(\Delta B)^2}^2.
+    \]
+  \end{itemize}
+
+  Al coincidir exactamente ambos miembros, queda demostrado que se cumple la igualdad:
+  \[
+  \ev{(\Delta A)^2}\ev{(\Delta B)^2} = \frac{1}{4}\abs{\ev{\comm{A}{B}}}^2.
+  \]
+
+\item \textbf{Verificación para un paquete de ondas gaussiano:}
+
+  \textbf{Método 1: Desarrollo directo en la notación de Sakurai}
+
+  En la representación de posiciones, las acciones de los operadores $\Delta x = x - \ev{x}$ y $\Delta p = p - \ev{p}$ sobre el estado $\ket{\alpha}$ son:
+  \begin{align*}
+  \mel{x'}{\Delta x}{\alpha} &= \mel{x'}{(x - \ev{x})}{\alpha} = (x' - \ev{x})\braket{x'}{\alpha}, \\
+  \mel{x'}{\Delta p}{\alpha} &= \mel{x'}{(p - \ev{p})}{\alpha} = \left( -\ii\hbar \frac{\dd}{\dd x'} - \ev{p} \right) \braket{x'}{\alpha}.
+  \end{align*}
+
+  Derivamos respecto a $x'$ la función de onda del paquete gaussiano:
+  \begin{align*}
+    \frac{\dd}{\dd x'} \braket{x'}{\alpha} & = \frac{\dd}{\dd x'} \left\{ (2\pi d^2)^{-1/4} \exp\left[ \frac{\ii \ev{p} x'}{\hbar} - \frac{(x' - \ev{x})^2}{4d^2} \right] \right\} =\\[8pt]
+    & = \left[ \frac{\ii \ev{p}}{\hbar} - \frac{x' - \ev{x}}{d^2} \right] \braket{x'}{\alpha}.
+  \end{align*}
+
+  Multiplicando ambos lados por $-\ii\hbar$ y sustituyendo en $\mel{x'}{\Delta p}{\alpha}$, se tiene:
+  \begin{align*}
+      \mel{x'}{\Delta p}{\alpha} & = \left[ \ev{p} + \frac{\ii\hbar}{d^2}(x' - \ev{x}) - \ev{p} \right] \braket{x'}{\alpha} = \frac{\ii\hbar}{d^2}(x' - \ev{x})\braket{x'}{\alpha} =\\[8pt]
+      & = \frac{\ii\hbar}{d^2} \mel{x'}{\Delta x}{\alpha}.
+  \end{align*}
+
+  Despejando $\mel{x'}{\Delta x}{\alpha}$, llegamos finalmente a:
+  \[
+  \mel{x'}{\Delta x}{\alpha} = \left( -\ii \frac{d^2}{\hbar} \right) \mel{x'}{\Delta p}{\alpha},
+  \]
+  donde $\lambda = -\ii\frac{d^2}{\hbar}$ es un número \textbf{imaginario puro}.
+
+  \textbf{Método 2: Enfoque alternativo en notación estándar}
+
+  \begin{nota}
+  \textbf{Diferencias principales entre la notación de Sakurai y la notación estándar alternativa:}
+  \begin{enumerate}
+    \item \textbf{Operadores y autovalores:} Sakurai denota los operadores con minúsculas sin prima ($x, p$) y sus autovalores con prima ($x', p'$). En otros textos habituales se emplean mayúsculas ($X, P$) para los operadores y minúsculas sin prima ($x, p$) para las coordenadas y autovalores.
+    \item \textbf{Operador desviación e incertidumbre:} En Sakurai, $\Delta x \equiv x - \ev{x}$ es un operador y la incertidumbre (desviación estándar) se escribe $\sqrt{\ev{(\Delta x)^2}}$. En la notación alternativa, $\Delta X$ representa el escalar positivo correspondiente a la desviación estándar ($\Delta X \equiv \sqrt{\ev{X^2} - \ev{X}^2}$), mientras que el operador desviación se escribe explícitamente como $(X - \ev{X})$.
+    \item \textbf{Parametrización del paquete:} En la forma estándar alternativa se suele centrar el paquete en el origen ($\ev{X} = 0$), expresar el momento medio mediante el número de onda ($\ev{P} = \hbar k$) y definir la anchura con un factor $2d^2$ en el exponente (en lugar de $4d^2$).
+  \end{enumerate}
+  \end{nota}
+
+  En esta notación alternativa, el paquete de ondas gaussiano en el espacio de posiciones se escribe como:
+  \[
+  \psi(x) = \braket{x}{\psi} = \frac{1}{\pi^{1/4}\sqrt{d}} \exp\left( \ii k x - \frac{x^2}{2d^2} \right),
+  \]
+  lo cual representa una onda plana de número de onda $k$ modulada por un perfil gaussiano centrado en el origen de anchura característica $d$.
+
+  Calculamos en primer lugar los valores esperados y las incertidumbres de posición y momento:
+  \begin{itemize}
+    \item \textbf{Posición:} Dado que $\abs{\psi(x)}^2 = \frac{1}{\sqrt{\pi}d} e^{-x^2/d^2}$ es una función par normalizada a la unidad, por simetría se tiene:
+    \[
+    \ev{X} = \int_{-\infty}^{\infty} x \abs{\psi(x)}^2 \dd x = \frac{1}{\sqrt{\pi}d} \int_{-\infty}^{\infty} x e^{-x^2/d^2} \dd x = 0.
+    \]
+    Evaluando el segundo momento mediante la integral gaussiana $\int_{-\infty}^{\infty} x^2 e^{-x^2/d^2}\dd x = \frac{\sqrt{\pi}}{2}d^3$:
+    \[
+    \ev{X^2} = \int_{-\infty}^{\infty} x^2 \abs{\psi(x)}^2 \dd x = \frac{1}{\sqrt{\pi}d} \left( \frac{\sqrt{\pi}}{2}d^3 \right) = \frac{d^2}{2}.
+    \]
+    Por tanto, la varianza y la incertidumbre en la posición son:
+    \[
+    (\Delta X)^2 = \ev{X^2} - \ev{X}^2 = \frac{d^2}{2} \implies \Delta X = \frac{d}{\sqrt{2}}.
+    \]
+
+    \item \textbf{Momento:} Derivando la función de onda respecto a $x$, obtenemos:
+    \[
+    \frac{\dd\psi(x)}{\dd x} = \left( \ii k - \frac{x}{d^2} \right) \psi(x).
+    \]
+    Sustituyendo en la definición del valor esperado del momento:
+    \begin{align*}
+    \ev{P} &= \int_{-\infty}^{\infty} \psi^*(x) \left( -\ii\hbar \frac{\dd}{\dd x} \right) \psi(x) \dd x = -\ii\hbar \int_{-\infty}^{\infty} \psi^*(x) \left( \ii k - \frac{x}{d^2} \right) \psi(x) \dd x \\
+    &= \hbar k \int_{-\infty}^{\infty} \abs{\psi(x)}^2 \dd x + \frac{\ii\hbar}{d^2} \int_{-\infty}^{\infty} x \abs{\psi(x)}^2 \dd x = \hbar k (1) + \frac{\ii\hbar}{d^2}(0) = \hbar k,
+    \end{align*}
+    donde el primer sumando vale $1$ por normalización de $\psi(x)$ y el segundo se anula por ser $\ev{X} = 0$.
+
+    Para $\ev{P^2}$, calculamos la segunda derivada de $\psi(x)$:
+    \[
+    \frac{\dd^2\psi(x)}{\dd x^2} = \frac{\dd}{\dd x}\left[ \left( \ii k - \frac{x}{d^2} \right)\psi(x) \right] = \left( -\frac{1}{d^2} - k^2 - \frac{2\ii k x}{d^2} + \frac{x^2}{d^4} \right) \psi(x).
+    \]
+    Integrando con el operador $P^2 \to -\hbar^2 \frac{\dd^2}{\dd x^2}$ y usando los momentos ya calculados ($\int \abs{\psi}^2\dd x = 1$, $\ev{X} = 0$ y $\ev{X^2} = d^2/2$):
+    \begin{align*}
+    \ev{P^2} &= \int_{-\infty}^{\infty} \psi^*(x) \left( -\hbar^2 \frac{\dd^2}{\dd x^2} \right) \psi(x) \dd x \\
+    &= -\hbar^2 \left[ -\left(\frac{1}{d^2} + k^2\right)(1) - \frac{2\ii k}{d^2}(0) + \frac{1}{d^4}\left(\frac{d^2}{2}\right) \right] = \frac{\hbar^2}{2d^2} + \hbar^2 k^2.
+    \end{align*}
+    En consecuencia, la varianza y la incertidumbre en el momento resultan:
+    \[
+    (\Delta P)^2 = \ev{P^2} - \ev{P}^2 = \left( \frac{\hbar^2}{2d^2} + \hbar^2 k^2 \right) - \hbar^2 k^2 = \frac{\hbar^2}{2d^2} \implies \Delta P = \frac{\hbar}{\sqrt{2}d}.
+    \]
+  \end{itemize}
+
+  Multiplicando ambas incertidumbres, comprobamos que la desigualdad de Heisenberg satura exactamente:
+  \[
+  (\Delta X)^2 (\Delta P)^2 = \left(\frac{d^2}{2}\right)\left(\frac{\hbar^2}{2d^2}\right) = \frac{\hbar^2}{4} \implies \Delta X \, \Delta P = \frac{\hbar}{2}.
+  \]
+
+  Finalmente, verificamos que los operadores de desviación $(X - \ev{X})$ y $(P - \ev{P})$ aplicados sobre $\ket{\psi}$ son proporcionales mediante una constante imaginaria pura:
+  \begin{align*}
+  \mel{x}{(X - \ev{X})}{\psi} &= \mel{x}{X}{\psi} - \cancelto{0}{\ev{X}\braket{x}{\psi}} = x\braket{x}{\psi} = x\psi(x), \\
+  \mel{x}{(P - \ev{P})}{\psi} &= \mel{x}{P}{\psi} - \ev{P}\braket{x}{\psi} = -\ii\hbar \frac{\dd\psi(x)}{\dd x} - \hbar k \psi(x) \\
+  &= -\ii\hbar \left( \ii k - \frac{x}{d^2} \right)\psi(x) - \hbar k \psi(x) =\\
+  &= \left( \hbar k + \frac{\ii\hbar x}{d^2} \right)\psi(x) - \hbar k \psi(x) = \frac{\ii\hbar}{d^2} x\psi(x).
+  \end{align*}
+
+  Relacionando ambas expresiones, obtenemos:
+  \[
+  \mel{x}{(X - \ev{X})}{\psi} = \frac{d^2}{\ii\hbar} \mel{x}{(P - \ev{P})}{\psi} = \left( -\ii \frac{d^2}{\hbar} \right) \mel{x}{(P - \ev{P})}{\psi},
+  \]
+  confirmando que ambos operadores de desviación difieren en la constante multiplicativa imaginaria pura $\lambda = -\ii\frac{d^2}{\hbar}$.
+\end{enumerate}
+
+\begin{nota}
+El estado fundamental del oscilador armónico unidimensional $\ket{0}$ es un ejemplo físico directo de paquete gaussiano de mínima incertidumbre con $\ev{x} = \ev{p} = 0$ y anchura $d = \sqrt{\hbar / (2m\omega)}$. Para dicho estado se cumple $x\ket{0} = \left(-\frac{\ii}{m\omega}\right) p\ket{0}$, donde la constante de proporcionalidad es puramente imaginaria.
+\end{nota}
+\end{resolucion}
+
+% ------------------------------------------------------------
+%  Problema 1.21
+% ------------------------------------------------------------
+\begin{enunciado}
+\begin{enumerate}
+  \item Calcule
+  \[
+  \ev{(\Delta S_x)^2} \equiv \ev{S_x^2} - \ev{S_x}^2,
+  \]
+  donde el valor esperado se toma para el estado $\ket{S_z; +}$. Utilizando su resultado, compruebe la relación de incertidumbre generalizada
+  \[
+  \ev{(\Delta A)^2} \ev{(\Delta B)^2} \geq \frac{1}{4} \abs{\ev{\comm{A}{B}}}^2
+  \]
+  con $A \to S_x$ y $B \to S_y$.
+  \item Compruebe la relación de incertidumbre con $A \to S_x$ y $B \to S_y$ para el estado $\ket{S_x; +}$.
+\end{enumerate}
+\end{enunciado}
+
+\begin{resolucion}
+Adoptamos la notación abreviada $\ket{\pm} \equiv \ket{S_z; \pm}$ para la base ortonormal de autoestados de $S_z$.
+
+\begin{enumerate}
+  \item \textbf{Cálculo de las varianzas y comprobación en $\ket{S_z; +}$.}
+  
+  En la base $\{\ket{+}, \ket{-}\}$, el operador $S_x$ y su cuadrado vienen dados por
+  \[
+  S_x = \frac{\hbar}{2}\left(\ket{+}\bra{-} + \ket{-}\bra{+}\right), \qquad S_x^2 = \frac{\hbar^2}{4}\left(\ket{+}\bra{+} + \ket{-}\bra{-}\right) = \frac{\hbar^2}{4}\hat{I}.
+  \]
+  Calculamos los valores esperados en el estado $\ket{+}$:
+  \begin{align*}
+  \ev{S_x} &= \bra{+}S_x\ket{+} = \frac{\hbar}{2}\left(\bra{+}\ket{+}\bra{-}\ket{+} + \bra{+}\ket{-}\bra{+}\ket{+}\right) = 0, \\
+  \ev{S_x^2} &= \bra{+}S_x^2\ket{+} = \frac{\hbar^2}{4}\bra{+}\hat{I}\ket{+} = \frac{\hbar^2}{4}.
+  \end{align*}
+  Por tanto, la varianza de $S_x$ resulta
+  \[
+  \ev{(\Delta S_x)^2} = \ev{S_x^2} - \ev{S_x}^2 = \frac{\hbar^2}{4} - 0 = \frac{\hbar^2}{4}.
+  \]
+  Análogamente, para $S_y = \frac{\hbar}{2}\left(-i\ket{+}\bra{-} + i\ket{-}\bra{+}\right)$ se cumple $\ev{S_y} = 0$ y $S_y^2 = \frac{\hbar^2}{4}\hat{I}$, de modo que
+  \[
+  \ev{(\Delta S_y)^2} = \ev{S_y^2} - \ev{S_y}^2 = \frac{\hbar^2}{4}.
+  \]
+  El lado izquierdo de la relación de incertidumbre es entonces
+  \[
+  \ev{(\Delta S_x)^2}\ev{(\Delta S_y)^2} = \left(\frac{\hbar^2}{4}\right)\left(\frac{\hbar^2}{4}\right) = \frac{\hbar^4}{16}.
+  \]
+  Por otro lado, empleando la relación de conmutación $\comm{S_x}{S_y} = i\hbar S_z$ y la ecuación de autovalores $S_z\ket{+} = \frac{\hbar}{2}\ket{+}$, obtenemos
+  \[
+  \ev{\comm{S_x}{S_y}} = i\hbar\ev{S_z} = i\hbar\left(\frac{\hbar}{2}\right) = i\frac{\hbar^2}{2}.
+  \]
+  Sustituyendo en el lado derecho de la desigualdad, resulta
+  \[
+  \frac{1}{4}\abs{\ev{\comm{S_x}{S_y}}}^2 = \frac{1}{4}\abs{i\frac{\hbar^2}{2}}^2 = \frac{1}{4}\left(\frac{\hbar^4}{4}\right) = \frac{\hbar^4}{16}.
+  \]
+  En consecuencia, la relación de incertidumbre satura a la igualdad ($\frac{\hbar^4}{16} = \frac{\hbar^4}{16}$).
+
+  \textbf{Verificación de la condición de saturación.}
+  La desigualdad satura cuando los kets resultantes de aplicar los operadores de desviación $\Delta S_x = S_x - \ev{S_x}$ y $\Delta S_y = S_y - \ev{S_y}$ sobre $\ket{+}$ difieren únicamente en una constante multiplicativa imaginaria pura: $\Delta S_y\ket{+} = i c\,\Delta S_x\ket{+}$ con $c \in \mathbb{R}$. Dado que $\ev{S_x} = \ev{S_y} = 0$, se tiene $\Delta S_x = S_x$ y $\Delta S_y = S_y$. Expresando ambos operadores mediante los operadores escalera $S_\pm = S_x \pm i S_y$ (con $S_+\ket{+} = 0$ y $S_-\ket{+} = \hbar\ket{-}$), evaluamos su acción sobre $\ket{+}$:
+  \begin{align*}
+  \Delta S_x\ket{+} &= S_x\ket{+} = \frac{1}{2}\left(S_+ + S_-\right)\ket{+} = \frac{\hbar}{2}\ket{-}, \\
+  \Delta S_y\ket{+} &= S_y\ket{+} = \frac{1}{2i}\left(S_+ - S_-\right)\ket{+} = -\frac{\hbar}{2i}\ket{-} = i\frac{\hbar}{2}\ket{-}.
+  \end{align*}
+  Comparando ambas expresiones, comprobamos que se cumple
+  \[
+  \Delta S_y\ket{+} = i\,\Delta S_x\ket{+},
+  \]
+  correspondiente al caso $c = 1 \in \mathbb{R}$.
+
+  \item \textbf{Comprobación en el estado $\ket{S_x; +}$.}
+
+  El estado $\ket{S_x; +}$ es autoestado de $S_x$ con autovalor $+\frac{\hbar}{2}$, por lo que $\ev{S_x} = \frac{\hbar}{2}$ y $\ev{S_x^2} = \frac{\hbar^2}{4}$. Así, la varianza de $S_x$ se anula:
+  \[
+  \ev{(\Delta S_x)^2} = \ev{S_x^2} - \ev{S_x}^2 = \frac{\hbar^2}{4} - \left(\frac{\hbar}{2}\right)^2 = 0.
+  \]
+  Como $\ev{(\Delta S_y)^2} = \frac{\hbar^2}{4}$ es finita, el lado izquierdo de la relación de incertidumbre es nulo:
+  \[
+  \ev{(\Delta S_x)^2}\ev{(\Delta S_y)^2} = 0 \cdot \frac{\hbar^2}{4} = 0.
+  \]
+  Para evaluar el lado derecho, escribimos $\ket{S_x; +} = \frac{1}{\sqrt{2}}\left(\ket{+} + \ket{-}\right)$ y\\ $S_z = \frac{\hbar}{2}\left(\ket{+}\bra{+} - \ket{-}\bra{-}\right)$, de donde
+  \[
+  \ev{S_z} = \bra{S_x; +}S_z\ket{S_x; +} = \frac{1}{2}\left(\bra{+} + \bra{-}\right)\frac{\hbar}{2}\left(\ket{+} - \ket{-}\right) = \frac{\hbar}{4}\left(1 - 1\right) = 0.
+  \]
+  Por tanto, el valor esperado del conmutador también se anula:
+  \[
+  \frac{1}{4}\abs{\ev{\comm{S_x}{S_y}}}^2 = \frac{1}{4}\abs{i\hbar\ev{S_z}}^2 = 0.
+  \]
+  De nuevo, la relación de incertidumbre satura trivialmente a la igualdad ($0 = 0$), puesto que $\Delta S_x\ket{S_x; +} = 0$.
+\end{enumerate}
+\end{resolucion}
+
+% ------------------------------------------------------------
+%  Problema 1.22
+% ------------------------------------------------------------
+\begin{enunciado}
+Halle la combinación lineal de los kets $\ket{+}$ y $\ket{-}$ que maximiza el producto de incertidumbres
+\[
+\ev{(\Delta S_x)^2} \ev{(\Delta S_y)^2}.
+\]
+Verifique explícitamente que, para la combinación lineal hallada, no se viola la relación de incertidumbre para $S_x$ y $S_y$.
+\end{enunciado}
+
+\begin{resolucion}
+\textbf{1. Parametrización del estado general de espín $\frac{1}{2}$}
+
+Cualquier combinación lineal normalizada y arbitraria de los autoestados $\ket{+}$ y $\ket{-}$ de $S_z$ puede escribirse (salvo una fase global sin significado físico) como el autoestado con autovalor $+\hbar/2$ del operador $\vect{S} \cdot \hat{\vect{n}}$, donde $\hat{\vect{n}} = (\sin\beta\cos\alpha, \, \sin\beta\sin\alpha, \, \cos\beta)$ es un vector unitario general caracterizado por los ángulos polar $\beta \in [0, \pi]$ y azimutal $\alpha \in [0, 2\pi)$. De acuerdo con el resultado del Problema 1.11, dicho estado adopta la forma:
+\[
+\ket{\psi} \equiv \ket{\vect{S} \cdot \hat{\vect{n}}; +} = \cos\left(\frac{\beta}{2}\right)\ket{+} + e^{\ii\alpha}\sin\left(\frac{\beta}{2}\right)\ket{-}.
+\]
+
+\textbf{2. Cálculo de los valores esperados y las varianzas}
+
+En la base $\{\ket{+}, \ket{-}\}$, los operadores $S_x$ y $S_y$ se expresan en términos de los operadores de escalera $S_+ = \hbar\ket{+}\bra{-}$ y $S_- = \hbar\ket{-}\bra{+}$ como:
+\[
+S_x = \frac{1}{2}(S_+ + S_-) = \frac{\hbar}{2}\bigl(\ket{+}\bra{-} + \ket{-}\bra{+}\bigr), \qquad
+S_y = \frac{1}{2\ii}(S_+ - S_-) = \frac{\hbar}{2\ii}\bigl(\ket{+}\bra{-} - \ket{-}\bra{+}\bigr).
+\]
+
+Aplicamos ambos operadores sobre el ket $\ket{\psi}$:
+\begin{align*}
+S_x\ket{\psi} &= \frac{\hbar}{2}\left[ \cos\left(\frac{\beta}{2}\right)\ket{-} + e^{\ii\alpha}\sin\left(\frac{\beta}{2}\right)\ket{+} \right], \\
+S_y\ket{\psi} &= \frac{\hbar}{2\ii}\left[ -\cos\left(\frac{\beta}{2}\right)\ket{-} + e^{\ii\alpha}\sin\left(\frac{\beta}{2}\right)\ket{+} \right].
+\end{align*}
+
+Multiplicando por la izquierda con el bra conjugado $\bra{\psi} = \cos\left(\frac{\beta}{2}\right)\bra{+} + e^{-\ii\alpha}\sin\left(\frac{\beta}{2}\right)\bra{-}$, obtenemos los valores esperados:
+\begin{align*}
+\ev{S_x} &= \mel{\psi}{S_x}{\psi} = \frac{\hbar}{2}\sin\left(\frac{\beta}{2}\right)\cos\left(\frac{\beta}{2}\right)\bigl(e^{\ii\alpha} + e^{-\ii\alpha}\bigr) = \frac{\hbar}{2}\sin\beta\cos\alpha, \\
+\ev{S_y} &= \mel{\psi}{S_y}{\psi} = \frac{\hbar}{2\ii}\sin\left(\frac{\beta}{2}\right)\cos\left(\frac{\beta}{2}\right)\bigl(e^{\ii\alpha} - e^{-\ii\alpha}\bigr) = \frac{\hbar}{2}\sin\beta\sin\alpha,
+\end{align*}
+donde hemos utilizado $\sin\beta = 2\sin\left(\frac{\beta}{2}\right)\cos\left(\frac{\beta}{2}\right)$ y las fórmulas de Euler.
+
+Por otro lado, dado que $S_x^2 = S_y^2 = \frac{\hbar^2}{4}I$ para espín $\frac{1}{2}$, sus valores esperados cuadráticos son:
+\[
+\ev{S_x^2} = \ev{S_y^2} = \frac{\hbar^2}{4}.
+\]
+
+Calculamos las varianzas correspondientes mediante $\ev{(\Delta S_i)^2} = \ev{S_i^2} - \ev{S_i}^2$:
+\begin{align*}
+\ev{(\Delta S_x)^2} &= \frac{\hbar^2}{4} - \frac{\hbar^2}{4}\sin^2\beta\cos^2\alpha = \frac{\hbar^2}{4}\bigl(1 - \sin^2\beta\cos^2\alpha\bigr), \\
+\ev{(\Delta S_y)^2} &= \frac{\hbar^2}{4} - \frac{\hbar^2}{4}\sin^2\beta\sin^2\alpha = \frac{\hbar^2}{4}\bigl(1 - \sin^2\beta\sin^2\alpha\bigr).
+\end{align*}
+
+\textbf{3. Maximización del producto de incertidumbres}
+
+Multiplicando ambas varianzas y simplificando trigonométricamente:
+\begin{align*}
+\ev{(\Delta S_x)^2}\ev{(\Delta S_y)^2} &= \frac{\hbar^4}{16}\bigl(1 - \sin^2\beta\cos^2\alpha\bigr)\bigl(1 - \sin^2\beta\sin^2\alpha\bigr) \\
+&= \frac{\hbar^4}{16}\Bigl[ 1 - \sin^2\beta(\cos^2\alpha + \sin^2\alpha) + \sin^4\beta\sin^2\alpha\cos^2\alpha \Bigr] \\
+&= \frac{\hbar^4}{16}\left[ \cos^2\beta + \frac{1}{4}\sin^4\beta\sin^2(2\alpha) \right].
+\end{align*}
+
+Prescindiendo del factor constante positivo $\hbar^4/16$, basta con maximizar la función auxiliar:
+\[
+P(\alpha, \beta) = \cos^2\beta + \frac{1}{4}\sin^4\beta\sin^2(2\alpha), \qquad (\alpha, \beta) \in [0, 2\pi) \times [0, \pi].
+\]
+
+\begin{enumerate}
+  \item \textbf{Acotación respecto a $\alpha$:} Como $\sin^4\beta \geq 0$ y $0 \leq \sin^2(2\alpha) \leq 1$, para cualquier valor fijo de $\beta$ la función se acota superiormente cuando $\sin^2(2\alpha) = 1$, esto es, para $\alpha_k = \frac{\pi}{4} + k\frac{\pi}{2}$ ($k \in \{0, 1, 2, 3\}$):
+  \[
+  P(\alpha, \beta) \leq P(\alpha_k, \beta) = \cos^2\beta + \frac{1}{4}\sin^4\beta.
+  \]
+
+  \item \textbf{Optimización respecto a $\beta$:} Realizando el cambio de variable $u = \sin^2\beta \in [0, 1]$ (con lo que $\cos^2\beta = 1 - u$), la cota superior se transforma en el polinomio:
+  \[
+  g(u) = 1 - u + \frac{1}{4}u^2 = \left(1 - \frac{u}{2}\right)^2.
+  \]
+  Derivando respecto a $u$, se tiene:
+  \[
+  g'(u) = \frac{u}{2} - 1 < 0 \qquad \forall u \in [0, 1].
+  \]
+  Al ser $g(u)$ estrictamente decreciente en todo el intervalo $[0, 1]$, alcanza su máximo global único en el extremo izquierdo $u = 0$:
+  \[
+  u = \sin^2\beta = 0 \implies \beta = 0 \quad \text{o} \quad \beta = \pi.
+  \]
+
+  \item \textbf{Evaluación en los puntos óptimos:} Cuando $\beta = 0$ o $\beta = \pi$, el término $\sin^4\beta$ se anula y el producto de varianzas se vuelve independiente de $\alpha$, alcanzando su máximo global:
+  \[
+  P_{\text{máx}} = P(\alpha, \beta = 0, \pi) = 1 \implies \bigl[\ev{(\Delta S_x)^2}\ev{(\Delta S_y)^2}\bigr]_{\text{máx}} = \frac{\hbar^4}{16}.
+  \]
+\end{enumerate}
+
+Sustituyendo los valores óptimos de $\beta$ en $\ket{\psi}$, concluimos que las combinaciones lineales que maximizan el producto de incertidumbres son las combinaciones triviales correspondientes a los propios autoestados de $S_z$:
+\[
+\begin{cases}
+\beta = 0 \implies \ket{\psi} = \ket{+}, \\[1ex]
+\beta = \pi \implies \ket{\psi} = e^{\ii\alpha}\ket{-} \equiv \ket{-} \quad (\text{salvo fase global}).
+\end{cases}
+\]
+Físicamente, en los estados $\ket{+}$ y $\ket{-}$ el espín está completamente alineado con el eje $z$, de modo que su proyección media en el plano $xy$ es nula ($\ev{S_x} = \ev{S_y} = 0$) y la dispersión cuántica simultánea en ambas direcciones transversales es máxima.
+
+\textbf{4. Verificación de la relación de incertidumbre}
+
+La relación de incertidumbre generalizada para $A = S_x$ y $B = S_y$ establece que:
+\[
+\ev{(\Delta S_x)^2}\ev{(\Delta S_y)^2} \geq \frac{1}{4}\abs{\ev{\comm{S_x}{S_y}}}^2.
+\]
+
+Utilizando la relación de conmutación $\comm{S_x}{S_y} = \ii\hbar S_z$, evaluamos el miembro derecho para ambos estados óptimos $\ket{\pm}$:
+\[
+\ev{\comm{S_x}{S_y}} = \ii\hbar\mel{\pm}{S_z}{\pm} = \ii\hbar\left(\pm\frac{\hbar}{2}\right) = \pm\frac{\ii\hbar^2}{2}.
+\]
+Tomando el módulo al cuadrado y dividiendo entre $4$, se obtiene:
+\[
+\frac{1}{4}\abs{\ev{\comm{S_x}{S_y}}}^2 = \frac{1}{4}\abs{\pm\frac{\ii\hbar^2}{2}}^2 = \frac{1}{4}\left(\frac{\hbar^4}{4}\right) = \frac{\hbar^4}{16}.
+\]
+
+Comparando ambos lados de la desigualdad para $\ket{+}$ y $\ket{-}$:
+\[
+\frac{\hbar^4}{16} \geq \frac{\hbar^4}{16}.
+\]
+Se comprueba así explícitamente que no se viola la relación de incertidumbre; de hecho, los estados $\ket{+}$ y $\ket{-}$ saturan exactamente la desigualdad de Heisenberg para $S_x$ y $S_y$.
+\end{resolucion}
+
+% ------------------------------------------------------------
+%  Problema 1.23
+% ------------------------------------------------------------
+\begin{enunciado}
+Evalúe el producto de incertidumbres $x$-$p$, $\ev{(\Delta x)^2} \ev{(\Delta p)^2}$, para una partícula unidimensional confinada entre dos paredes rígidas:
+\[
+V = \begin{cases}
+0 & \text{para } 0 < x < a, \\
+\infty & \text{en otro caso.}
+\end{cases}
+\]
+Hágalo tanto para el estado fundamental como para los estados excitados.
+\end{enunciado}
+
+\begin{resolucion}
+\textbf{1. Autovalores y autofunciones del sistema}
+
+En el interior del pozo ($0 < x < a$), donde $V(x) = 0$, la ecuación de Schrödinger independiente del tiempo es:
+\[
+-\frac{\hbar^2}{2m}\frac{\dd^2\psi(x)}{\dd x^2} = E\psi(x) \implies \frac{\dd^2\psi(x)}{\dd x^2} + k^2\psi(x) = 0, \qquad k = \frac{\sqrt{2mE}}{\hbar},
+\]
+cuya solución general viene dada por $\psi(x) = A\sin(kx) + B\cos(kx)$.
+
+Al ser las paredes infinitas, la función de onda debe anularse fuera del intervalo $(0, a)$ y ser continua en los bordes:
+\begin{itemize}
+  \item \textbf{En $x = 0$:} $\psi(0) = B = 0 \implies \psi(x) = A\sin(kx)$.
+  \item \textbf{En $x = a$:} $\psi(a) = A\sin(ka) = 0$.
+\end{itemize}
+Para evitar la solución trivial ($A = 0$), se impone la condición de cuantización $ka = n\pi$ con $n \in \mathbb{N} = \{1, 2, 3, \dots\}$ ($n = 0$ anula la función de onda y los enteros negativos solo introducen un signo global). Los niveles de energía permitidos son:
+\[
+E_n = \frac{\hbar^2 k_n^2}{2m} = \frac{n^2\pi^2\hbar^2}{2ma^2}, \qquad n = 1, 2, 3, \dots
+\]
+
+Imponiendo la condición de normalización $\int_{-\infty}^{\infty} \abs{\psi_n(x)}^2 \, \dd x = 1$:
+\[
+\abs{A}^2 \int_0^a \sin^2\left(\frac{n\pi x}{a}\right) \dd x = \abs{A}^2 \left(\frac{a}{2}\right) = 1 \implies A = \sqrt{\frac{2}{a}}.
+\]
+Por tanto, las autofunciones normalizadas de energía en el interior del pozo son:
+\[
+\psi_n(x) = \braket{x}{n} = \sqrt{\frac{2}{a}} \sin\left(\frac{n\pi x}{a}\right), \qquad 0 < x < a,
+\]
+y $\psi_n(x) = 0$ fuera de dicho intervalo.
+
+\textbf{2. Cálculo de los valores esperados}
+
+\begin{itemize}
+  \item \textbf{Valor esperado $\ev{x}$:} Definimos la coordenada centrada en el punto medio del pozo:
+  \[
+  y = x - \frac{a}{2} \in \left[-\frac{a}{2}, \frac{a}{2}\right].
+  \]
+  En esta variable, el potencial es simétrico ($V(-y) = V(y)$), lo que garantiza que todos los autoestados $\psi_n(y)$ poseen paridad definida (pares para $n$ impar, impares para $n$ par). En ambos casos, la densidad de probabilidad $\abs{\psi_n(y)}^2$ es una función par, por lo que el integrando $y\abs{\psi_n(y)}^2$ es una función impar integrada sobre un intervalo simétrico:
+  \[
+  \ev{y} = \int_{-a/2}^{a/2} y \abs{\psi_n(y)}^2 \, \dd y = 0.
+  \]
+  Por linealidad del valor esperado, resulta:
+  \[
+  \ev{x} = \ev{y + \frac{a}{2}} = \ev{y} + \frac{a}{2} = \frac{a}{2}.
+  \]
+
+  \item \textbf{Valor esperado $\ev{x^2}$:} Aplicando la identidad del ángulo mitad $\sin^2\theta = \frac{1 - \cos(2\theta)}{2}$, descomponemos la integral en dos términos:
+  \begin{align*}
+  \ev{x^2} &= \frac{2}{a} \int_0^a x^2 \sin^2\left(\frac{n\pi x}{a}\right) \dd x \\
+  &= \frac{1}{a} \int_0^a x^2 \left[ 1 - \cos\left(\frac{2n\pi x}{a}\right) \right] \dd x \\
+  &= \underbrace{\frac{1}{a} \int_0^a x^2 \, \dd x}_{I_1} - \underbrace{\frac{1}{a} \int_0^a x^2 \cos(\kappa x) \, \dd x}_{I_2}, \qquad \text{con } \kappa \equiv \frac{2n\pi}{a}.
+  \end{align*}
+  Evaluamos cada integral por separado:
+  \begin{enumerate}
+    \item \textbf{Primera integral (directa):}
+    \[
+    I_1 = \frac{1}{a} \left[ \frac{x^3}{3} \right]_0^a = \frac{a^2}{3}.
+    \]
+    \item \textbf{Segunda integral (integración por partes):}
+    \[
+    \int_0^a x^2 \cos(\kappa x) \, \dd x = \left[ \frac{x^2 \sin(\kappa x)}{\kappa} + \frac{2x \cos(\kappa x)}{\kappa^2} - \frac{2\sin(\kappa x)}{\kappa^3} \right]_0^a.
+    \]
+    Dado que $\kappa a = 2n\pi$, se cumple $\sin(\kappa a) = \sin(2n\pi) = 0$ y $\cos(\kappa a) = \cos(2n\pi) = 1$, mientras que en $x = 0$ todos los términos se anulan. Solo sobrevive el término central en el límite superior:
+    \[
+    I_2 = \frac{1}{a}\left(\frac{2a}{\kappa^2}\right) = \frac{2}{\left(\frac{2n\pi}{a}\right)^2} = \frac{a^2}{2n^2\pi^2}.
+    \]
+  \end{enumerate}
+  Combinando ambos resultados:
+  \[
+  \ev{x^2} = I_1 - I_2 = a^2 \left( \frac{1}{3} - \frac{1}{2n^2\pi^2} \right).
+  \]
+
+  \item \textbf{Valor esperado $\ev{p}$:} En la representación de posiciones, el operador momento actúa como $p \to -\ii\hbar\frac{\dd}{\dd x}$. Dado que $\psi_n(x)$ es una función real ($\psi_n^*(x) = \psi_n(x)$), el integrando es una derivada total exacta:
+  \[
+  \psi_n(x)\frac{\dd\psi_n(x)}{\dd x} = \frac{1}{2}\frac{\dd}{\dd x}\bigl[\psi_n^2(x)\bigr].
+  \]
+  Integrando y evaluando en los extremos del pozo, donde $\psi_n(0) = \psi_n(a) = 0$:
+  \[
+  \ev{p} = \int_0^a \psi_n^*(x)\left(-\ii\hbar\frac{\dd\psi_n(x)}{\dd x}\right)\dd x = -\frac{\ii\hbar}{2}\Bigl[\psi_n^2(x)\Bigr]_0^a = -\frac{\ii\hbar}{2}(0 - 0) = 0.
+  \]
+  (Este resultado es válido para cualquier estado ligado real en una dimensión y refleja físicamente que un estado estacionario es una onda estacionaria formada por la superposición equilibrada de dos ondas viajeras con momentos opuestos $+\frac{n\pi\hbar}{a}$ y $-\frac{n\pi\hbar}{a}$).
+
+  \item \textbf{Valor esperado $\ev{p^2}$:} El operador $p^2 \to -\hbar^2\frac{\dd^2}{\dd x^2}$ actúa sobre $\psi_n(x)$ en el interior del pozo ($0 < x < a$) como:
+  \[
+  -\hbar^2 \frac{\dd^2\psi_n(x)}{\dd x^2} = -\hbar^2 \frac{\dd^2}{\dd x^2}\left[\sqrt{\frac{2}{a}}\sin\left(\frac{n\pi x}{a}\right)\right] = \frac{n^2\pi^2\hbar^2}{a^2}\,\psi_n(x).
+  \]
+  Como $\psi_n(x)$ está normalizada ($\int_0^a \abs{\psi_n(x)}^2\,\dd x = 1$), el valor esperado resulta:
+  \[
+  \ev{p^2} = \int_0^a \psi_n^*(x)\left(-\hbar^2\frac{\dd^2\psi_n(x)}{\dd x^2}\right)\dd x = \frac{n^2\pi^2\hbar^2}{a^2}\int_0^a \abs{\psi_n(x)}^2\,\dd x = \frac{n^2\pi^2\hbar^2}{a^2}.
+  \]
+  \textbf{Atajo energético:} Dentro del pozo el potencial es nulo ($V(x) = 0$), por lo que el hamiltoniano es puramente cinético ($H = \frac{p^2}{2m}$). Al ser $\psi_n$ autoestado de energía con $E_n = \frac{n^2\pi^2\hbar^2}{2ma^2}$, se deduce directamente que $\ev{p^2} = 2m\ev{H} = 2mE_n = \frac{n^2\pi^2\hbar^2}{a^2}$.
+\end{itemize}
+
+\textbf{3. Varianzas de posición y momento}
+
+A partir de la definición $\ev{(\Delta A)^2} = \ev{A^2} - \ev{A}^2$, obtenemos:
+\begin{align*}
+\ev{(\Delta x)^2} &= \ev{x^2} - \ev{x}^2 = a^2\left(\frac{1}{3} - \frac{1}{2n^2\pi^2}\right) - \frac{a^2}{4} = a^2\left(\frac{1}{12} - \frac{1}{2n^2\pi^2}\right) = \frac{a^2}{6}\left(\frac{1}{2} - \frac{3}{n^2\pi^2}\right), \\
+\ev{(\Delta p)^2} &= \ev{p^2} - \ev{p}^2 = \frac{n^2\pi^2\hbar^2}{a^2} - 0 = \frac{n^2\pi^2\hbar^2}{a^2}.
+\end{align*}
+
+\textbf{4. Producto de incertidumbres y comprobación de la desigualdad de Heisenberg}
+
+Multiplicando ambas varianzas, el factor geométrico $a^2$ se cancela y obtenemos la expresión general válida para cualquier estado estacionario $n$:
+\[
+\ev{(\Delta x)^2}\ev{(\Delta p)^2} = \frac{a^2}{6}\left(\frac{1}{2} - \frac{3}{n^2\pi^2}\right) \left(\frac{n^2\pi^2\hbar^2}{a^2}\right) = \frac{\hbar^2}{6}\left(\frac{n^2\pi^2}{2} - 3\right) = \frac{\hbar^2}{4}\left(\frac{n^2\pi^2}{3} - 2\right).
+\]
+
+\begin{itemize}
+  \item \textbf{Estado fundamental ($n = 1$):}
+  \[
+  \bigl[\ev{(\Delta x)^2}\ev{(\Delta p)^2}\bigr]_{n=1} = \frac{\hbar^2}{4}\left(\frac{\pi^2}{3} - 2\right) \approx 1.290\,\frac{\hbar^2}{4} \: \implies \: \sqrt{\ev{(\Delta x)^2}\ev{(\Delta p)^2}} \approx 1.136\,\frac{\hbar}{2}.
+  \]
+
+  \item \textbf{Estados excitados ($n = 2, 3, 4, \dots$):}
+  \[
+  \bigl[\ev{(\Delta x)^2}\ev{(\Delta p)^2}\bigr]_{n \geq 2} = \frac{\hbar^2}{4}\left(\frac{n^2\pi^2}{3} - 2\right),
+  \]
+  magnitud que crece cuadráticamente con el número cuántico $n$ (por ejemplo, para el primer estado excitado $n = 2$ se obtiene $\frac{\hbar^2}{4}\left(\frac{4\pi^2}{3} - 2\right) \approx 11.159\,\frac{\hbar^2}{4}$).
+\end{itemize}
+
+\textbf{Verificación de la relación de incertidumbre:}
+Dado el conmutador canónico $\comm{x}{p} = \ii\hbar$, el miembro derecho de la relación de incertidumbre generalizada es:
+\[
+\frac{1}{4}\abs{\ev{\comm{x}{p}}}^2 = \frac{1}{4}\abs{\ii\hbar}^2 = \frac{\hbar^2}{4}.
+\]
+Como $\pi^2 > 9$, para todo número cuántico $n \geq 1$ se cumple $\frac{n^2\pi^2}{3} \geq \frac{\pi^2}{3} > 3$, y por tanto $\frac{n^2\pi^2}{3} - 2 > 1$. En consecuencia,
+\[
+\ev{(\Delta x)^2}\ev{(\Delta p)^2} = \frac{\hbar^2}{4}\left(\frac{n^2\pi^2}{3} - 2\right) > \frac{\hbar^2}{4} \qquad \forall n \geq 1,
+\]
+comprobándose que la relación de incertidumbre de Heisenberg se satisface estrictamente en todos los estados (sin llegar a saturarse ni siquiera en el estado fundamental, dado que la función de onda sinusoidal confinada no es gaussiana).
+\end{resolucion}
+
+% ------------------------------------------------------------
+%  Problema 1.24
+% ------------------------------------------------------------
+\begin{enunciado}
+Estime el orden de magnitud aproximado del intervalo de tiempo durante el cual un picahielos puede mantenerse en equilibrio sobre su punta si la única limitación es la impuesta por el principio de incertidumbre de Heisenberg. Suponga que la punta es afilada y que tanto la punta como la superficie sobre la que descansa son rígidas. Puede realizar aproximaciones que no alteren el orden de magnitud general del resultado. Asuma valores razonables para las dimensiones y el peso del picahielos. Obtenga un resultado numérico aproximado y expréselo en segundos.
+\end{enunciado}
+
+\begin{resolucion}
+\textbf{1. Modelo físico y ecuación de movimiento (péndulo invertido)}
+
+Modelamos el picahielos como un péndulo invertido compuesto por una masa $m$ situada a una distancia $L$ del punto de apoyo (la punta afilada en reposo sobre una superficie rígida). Dentro del margen de una estimación de orden de magnitud, aproximamos su momento de inercia respecto a la punta por $I \approx mL^2$ y el momento de la fuerza gravitatoria cuando el eje del picahielos forma un ángulo $\theta$ con la vertical por $\tau = mgL\sin\theta$.
+
+La ecuación dinámica de rotación $I\ddot{\theta} = \tau$ conduce a:
+\[
+mL^2 \ddot{\theta} = mgL\sin\theta \implies \ddot{\theta} = \frac{g}{L}\sin\theta.
+\]
+
+En los instantes iniciales de la caída, la desviación angular respecto a la vertical es muy pequeña ($\theta \ll 1$), por lo que aplicamos la aproximación de ángulos pequeños $\sin\theta \approx \theta$:
+\[
+\ddot{\theta} - \omega_0^2 \theta = 0, \qquad \text{donde } \omega_0 \equiv \sqrt{\frac{g}{L}}.
+\]
+
+La solución general de esta ecuación diferencial lineal es una superposición de un modo exponencialmente creciente y otro exponencialmente decreciente:
+\[
+\theta(t) = A e^{\omega_0 t} + B e^{-\omega_0 t},
+\]
+donde las constantes reales $A$ y $B$ quedan determinadas por las condiciones iniciales en $t = 0$.
+
+\textbf{2. Condiciones iniciales y principio de incertidumbre de Heisenberg}
+
+En el instante inicial ($t = 0$), el desplazamiento transversal del centro de masas respecto a la vertical de equilibrio y su momento lineal transversal vienen dados por:
+\begin{align*}
+x_0 &\equiv L\theta(0) = L(A + B), \\
+p_0 &\equiv m L \dot{\theta}(0) = m L \omega_0 (A - B) = \sqrt{m^2 g L}\,(A - B).
+\end{align*}
+
+Clásicamente, sería posible fijar simultáneamente $x_0 = 0$ y $p_0 = 0$ ($A = B = 0$), manteniendo el picahielos en equilibrio indefinidamente. Sin embargo, la mecánica cuántica impone el principio de incertidumbre de Heisenberg sobre las dispersiones iniciales de posición y momento ($\Delta x_0 \, \Delta p_0 \geq \hbar/2$). Identificando $x_0 \sim \Delta x_0$ y $p_0 \sim \Delta p_0$, el estado de mínima incertidumbre que maximiza el tiempo de equilibrio satisface:
+\[
+x_0 p_0 \sim \hbar \implies \sqrt{m^2 g L^3}\,(A^2 - B^2) \sim \hbar.
+\]
+
+Despejando la amplitud del modo inestable $A$:
+\[
+A \sim \sqrt{B^2 + \frac{\hbar}{\sqrt{m^2 g L^3}}}.
+\]
+Para que el picahielos tarde el máximo tiempo posible en caer, debemos minimizar la amplitud $A$ del término creciente $A e^{\omega_0 t}$, lo cual se logra anulando la amplitud del modo decreciente ($B = 0$; además, para tiempos $t \gg \omega_0^{-1}$, el término $B e^{-\omega_0 t}$ se vuelve despreciable). En consecuencia:
+\[
+A \sim \left( \frac{\hbar^2}{m^2 g L^3} \right)^{1/4}.
+\]
+
+\textbf{3. Estimación numérica del tiempo de equilibrio}
+
+Consideramos que el picahielos ha comenzado a caer de manera apreciable cuando su inclinación alcanza un ángulo macroscópico pequeño, por ejemplo $\theta(T) = \theta_f \sim 1^\circ = \frac{\pi}{180}\,\text{rad}$. Imponiendo $\theta(T) \approx A e^{\omega_0 T} = \theta_f$ y despejando el tiempo $T$:
+\[
+T = \frac{1}{\omega_0}\ln\left(\frac{\theta_f}{A}\right) = \sqrt{\frac{L}{g}} \left[ \frac{1}{4}\ln\left(\frac{m^2 g L^3}{\hbar^2}\right) + \ln\theta_f \right].
+\]
+
+Asignamos valores físicos razonables para un picahielos estándar y las constantes fundamentales:
+\[
+m \approx 0.1\,\text{kg}, \qquad L \approx 0.1\,\text{m} \,\, (10\,\text{cm}), \qquad g \approx 10\,\text{m/s}^2, \qquad \hbar \approx 1.05 \times 10^{-34}\,\text{J}\cdot\text{s}.
+\]
+
+Evaluamos cada factor por separado (verificando que el argumento del logaritmo es adimensional, ya que $[\hbar^2] = [m^2 g L^3] = \text{kg}^2\cdot\text{m}^4/\text{s}^2$):
+\begin{itemize}
+  \item \textbf{Escala de tiempo característica:}
+  \[
+  \sqrt{\frac{L}{g}} = \sqrt{\frac{0.1\,\text{m}}{10\,\text{m/s}^2}} = 0.1\,\text{s}.
+  \]
+
+  \item \textbf{Cociente adimensional cuántico-clásico:}
+  \[
+  \frac{m^2 g L^3}{\hbar^2} \approx \frac{(0.1)^2 \cdot 10 \cdot (0.1)^3}{(1.05 \times 10^{-34})^2} \approx \frac{10^{-4}}{1.1 \times 10^{-68}} \sim 10^{64}.
+  \]
+
+  \item \textbf{Términos logarítmicos:}
+  \[
+  \frac{1}{4}\ln\left(10^{64}\right) = 16\ln(10) \approx 36.8, \qquad \ln\theta_f = \ln\left(\frac{\pi}{180}\right) \approx -4.05.
+  \]
+\end{itemize}
+
+Sustituyendo estos valores en la expresión de $T$, obtenemos el tiempo máximo de equilibrio permitido por el principio de incertidumbre:
+\[
+T \approx 0.1\,\text{s} \times (36.8 - 4.05) \approx 3.3\,\text{s} \sim 3\,\text{s}.
+\]
+
+\begin{nota}
+Debido a que los parámetros físicos del sistema aparecen dentro de un logaritmo (y elevados a la potencia $1/4$), el orden de magnitud del resultado ($T \sim 1\text{--}10\,\text{s}$) es sumamente robusto: modificar la masa, la longitud, el ángulo crítico $\theta_f$ o el factor numérico de la cota de Heisenberg en varios órdenes de magnitud apenas altera en unas décimas de segundo el tiempo estimado.
+\end{nota}
+\end{resolucion}
+
+% ------------------------------------------------------------
+%  Problema 1.25
+% ------------------------------------------------------------
+\begin{enunciado}
+Considere un espacio de kets tridimensional. Si se utiliza un cierto conjunto de kets ortonormales, digamos $\ket{1}$, $\ket{2}$ y $\ket{3}$, como kets de base, los operadores $A$ y $B$ vienen representados por:
+\[
+A \doteq \begin{pmatrix} a & 0 & 0 \\ 0 & -a & 0 \\ 0 & 0 & -a \end{pmatrix}, \qquad
+B \doteq \begin{pmatrix} b & 0 & 0 \\ 0 & 0 & -\ii b \\ 0 & \ii b & 0 \end{pmatrix},
+\]
+siendo $a$ y $b$ ambos reales.
+\begin{enumerate}
+  \item Evidentemente, $A$ presenta un espectro degenerado. ¿Presenta $B$ también un espectro degenerado?
+  \item Demuestre que $A$ y $B$ conmutan.
+  \item Encuentre un nuevo conjunto de kets ortonormales que sean autokets simultáneos tanto de $A$ como de $B$. Especifique los autovalores de $A$ y $B$ para cada uno de los tres autokets. ¿Caracteriza completamente cada autoket su especificación de autovalores?
+\end{enumerate}
+\end{enunciado}
+
+\begin{resolucion}
+Supondremos en lo que sigue que $a \neq 0$ y $b \neq 0$ (en caso contrario alguno de los operadores sería el operador nulo y todo el espacio sería degenerado). Por inspección directa de la matriz diagonal $A$, sus autovalores son $+a$ (no degenerado, asociado a $\ket{1}$) y $-a$ (doblemente degenerado, asociado al subespacio generado por $\ket{2}$ y $\ket{3}$).
+
+\subsubsection*{Método 1: Cálculo matricial directo}
+
+\begin{enumerate}
+  \item \textbf{Espectro y degeneración de $B$:}
+
+  Planteamos la ecuación característica $\det(B - \lambda I) = 0$:
+  \[
+  \begin{vmatrix}
+  b - \lambda & 0 & 0 \\
+  0 & -\lambda & -\ii b \\
+  0 & \ii b & -\lambda
+  \end{vmatrix} = (b - \lambda)\bigl[(-\lambda)^2 - (-\ii b)(\ii b)\bigr] = (b - \lambda)(\lambda^2 - b^2) = 0.
+  \]
+  Las raíces de este polinomio proporcionan los autovalores de $B$:
+  \[
+  \lambda_1 = +b, \qquad \lambda_2 = +b, \qquad \lambda_3 = -b.
+  \]
+  Por lo tanto, \textbf{sí}, $B$ también presenta un espectro degenerado: el autovalor $+b$ posee \textbf{doble degeneración}, mientras que $-b$ es no degenerado.
+
+  \item \textbf{Conmutatividad de $A$ y $B$:}
+
+  Calculamos explícitamente las representaciones matriciales de los productos $AB$ y $BA$:
+  \begin{align*}
+  AB &\doteq \begin{pmatrix} a & 0 & 0 \\ 0 & -a & 0 \\ 0 & 0 & -a \end{pmatrix} \begin{pmatrix} b & 0 & 0 \\ 0 & 0 & -\ii b \\ 0 & \ii b & 0 \end{pmatrix} = \begin{pmatrix} ab & 0 & 0 \\ 0 & 0 & \ii ab \\ 0 & -\ii ab & 0 \end{pmatrix}, \\[1.5ex]
+  BA &\doteq \begin{pmatrix} b & 0 & 0 \\ 0 & 0 & -\ii b \\ 0 & \ii b & 0 \end{pmatrix} \begin{pmatrix} a & 0 & 0 \\ 0 & -a & 0 \\ 0 & 0 & -a \end{pmatrix} = \begin{pmatrix} ab & 0 & 0 \\ 0 & 0 & \ii ab \\ 0 & -\ii ab & 0 \end{pmatrix}.
+  \end{align*}
+  Dado que $AB = BA$, se concluye que ambos operadores conmutan:
+  \[
+  \comm{A}{B} = AB - BA = 0.
+  \]
+
+  \item \textbf{Base ortonormal de autokets simultáneos:}
+
+  Para construir una base común a $A$ y $B$, hallamos primero los autovectores de $B$ expresando un estado arbitrario como $\ket{\psi} = x\ket{1} + y\ket{2} + z\ket{3}$. La ecuación de autovalores $B\ket{\psi} = \lambda\ket{\psi}$ (con $\lambda = \pm b$ y $b \neq 0$) se escribe matricialmente como:
+  \[
+  b \begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & -\ii \\ 0 & \ii & 0 \end{pmatrix} \begin{pmatrix} x \\ y \\ z \end{pmatrix} = \pm b \begin{pmatrix} x \\ y \\ z \end{pmatrix} \implies
+  \begin{cases}
+  x = \pm x, \\
+  -\ii z = \pm y, \\
+  \ii y = \pm z.
+  \end{cases}
+  \]
+
+  \begin{itemize}
+    \item \textbf{Subespacio asociado a $\lambda = +b$:}
+    El sistema se reduce a $x = x$ (identidad trivial) y $z = \ii y$ (las dos últimas ecuaciones son equivalentes). El autovector general tiene dos grados de libertad:
+    \[
+    \begin{pmatrix} x \\ y \\ \ii y \end{pmatrix} = x \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix} + y \begin{pmatrix} 0 \\ 1 \\ \ii \end{pmatrix}.
+    \]
+    Eligiendo dos vectores ortogonales y normalizándolos ($N = 1$ y $N = 1/\sqrt{2}$, respectivamente), obtenemos dos autokets ortonormales de $B$ con autovalor $+b$:
+    \[
+    \ket{u_1} = \ket{1}, \qquad \ket{u_2} = \frac{1}{\sqrt{2}}\bigl(\ket{2} + \ii\ket{3}\bigr).
+    \]
+    Nótese que, al ser $+b$ doblemente degenerado, cualquier combinación lineal ortonormal de $\ket{u_1}$ y $\ket{u_2}$ sigue siendo autoestado de $B$ con autovalor $+b$. Sin embargo, esta elección particular diagonaliza simultáneamente al operador $A$:
+    \[
+    A\ket{u_1} = +a\ket{u_1}, \qquad A\ket{u_2} = \frac{1}{\sqrt{2}}\bigl(-a\ket{2} - \ii a\ket{3}\bigr) = -a\ket{u_2}.
+    \]
+
+    \item \textbf{Subespacio asociado a $\lambda = -b$:}
+    El sistema impone $x = -x \implies x = 0$ y $z = -\ii y$. El autovector general depende de un único parámetro:
+    \[
+    \begin{pmatrix} 0 \\ y \\ -\ii y \end{pmatrix} = y \begin{pmatrix} 0 \\ 1 \\ -\ii \end{pmatrix}.
+    \]
+    Fijando $y = 1$ y normalizando ($|N|^2(1^2 + |-\ii|^2) = 2|N|^2 = 1 \implies N = 1/\sqrt{2}$), obtenemos el tercer autoket ortonormal:
+    \[
+    \ket{u_3} = \frac{1}{\sqrt{2}}\bigl(\ket{2} - \ii\ket{3}\bigr),
+    \]
+    que satisface además $A\ket{u_3} = -a\ket{u_3}$ y es automáticamente ortogonal a $\ket{u_1}$ y $\ket{u_2}$.
+  \end{itemize}
+
+  Resumimos los autoestados simultáneos obtenidos y sus correspondientes autovalores en la siguiente tabla:
+  \[
+  \begin{array}{ccc}
+  \hline
+  \text{Autovalor de } A & \text{Autovalor de } B & \text{Autoestado simultáneo} \\
+  \hline
+  +a & +b & \ket{1} \\[0.8ex]
+  -a & +b & \dfrac{1}{\sqrt{2}}\bigl(\ket{2} + \ii\ket{3}\bigr) \\[1.5ex]
+  -a & -b & \dfrac{1}{\sqrt{2}}\bigl(\ket{2} - \ii\ket{3}\bigr) \\
+  \hline
+  \end{array}
+  \]
+
+  \textbf{Caracterización por autovalores:}
+  Ninguno de los dos operadores por separado caracteriza completamente los estados debido a sus respectivas degeneraciones (el autovalor $-a$ de $A$ y el autovalor $+b$ de $B$ son doblemente degenerados). Sin embargo, al especificar \textbf{conjuntamente} el par de autovalores $(a', b')$ de ambos operadores, los tres pares $(+a, +b)$, $(-a, +b)$ y $(-a, -b)$ son todos distintos entre sí. Por tanto, \textbf{sí}: cada autoket queda unívocamente caracterizado por su par de autovalores simultáneos, lo que significa que $\{A, B\}$ forma un \textbf{conjunto completo de observables compatibles (CCOC)}.
+\end{enumerate}
+
+\subsubsection*{Método 2: Descomposición en suma directa de subespacios invariantes}
+
+El espacio de Hilbert total $\mathcal{H} \simeq \mathbb{C}^3$ puede descomponerse como la suma directa ortogonal de dos subespacios:
+\[
+\mathcal{H} = \mathcal{H}_1 \oplus \mathcal{H}_{23},
+\]
+donde $\mathcal{H}_1 = \operatorname{span}\{\ket{1}\}$ ($\dim \mathcal{H}_1 = 1$) y $\mathcal{H}_{23} = \operatorname{span}\{\ket{2}, \ket{3}\}$ ($\dim \mathcal{H}_{23} = 2$).
+
+Dado que ni $A$ ni $B$ mezclan vectores de $\mathcal{H}_1$ con vectores de $\mathcal{H}_{23}$ ($A\mathcal{H}_i \subseteq \mathcal{H}_i$ y $B\mathcal{H}_i \subseteq \mathcal{H}_i$), ambos son subespacios invariantes y los operadores admiten una representación diagonal por bloques:
+\[
+A = A_1 \oplus A_{23} \doteq \begin{pmatrix} A_1 & \mathbf{0}_{1\times 2} \\ \mathbf{0}_{2\times 1} & A_{23} \end{pmatrix}, \qquad
+B = B_1 \oplus B_{23} \doteq \begin{pmatrix} B_1 & \mathbf{0}_{1\times 2} \\ \mathbf{0}_{2\times 1} & B_{23} \end{pmatrix}.
+\]
+Identificando cada bloque en términos de la matriz identidad $I_2 = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$ y de la segunda matriz de Pauli $\sigma_y = \begin{pmatrix} 0 & -\ii \\ \ii & 0 \end{pmatrix}$:
+\begin{itemize}
+  \item \textbf{En $\mathcal{H}_1$:} $A_1 = (a)$ y $B_1 = (b)$.
+  \item \textbf{En $\mathcal{H}_{23}$:} $A_{23} = -a I_2$ y $B_{23} = b\sigma_y$.
+\end{itemize}
+
+Esta estructura permite resolver los tres apartados de forma inmediata:
+\begin{enumerate}
+  \item \textbf{Espectro de $B$:} El espectro de $B$ es la unión de los espectros de $B_1$ (autovalor $+b$) y de $B_{23} = b\sigma_y$ (cuyos autovalores son $\pm b$, ya que los de $\sigma_y$ son $\pm 1$). En consecuencia, los autovalores de $B$ son $+b$ (doblemente degenerado) y $-b$.
+
+  \item \textbf{Conmutatividad:} El conmutador se evalúa bloque a bloque:
+  \[
+  \comm{A}{B} = \comm{A_1}{B_1} \oplus \comm{A_{23}}{B_{23}}.
+  \]
+  En $\mathcal{H}_1$, dos escalares siempre conmutan ($\comm{a}{b} = 0$). En $\mathcal{H}_{23}$, al ser $A_{23} = -aI_2$ proporcional a la identidad, conmuta con cualquier matriz $2\times 2$ ($\comm{-aI_2}{b\sigma_y} = -ab\comm{I_2}{\sigma_y} = \mathbf{0}_{2\times 2}$). Luego
+  \[
+  \comm{A}{B} = \mathbf{0}_{3\times 3}.
+  \]
+
+  \item \textbf{Base común:} Basta tomar $\ket{1}$ en $\mathcal{H}_1$ (con autovalores $+a$ y $+b$) junto con los autoestados conocidos de $\sigma_y$ en $\mathcal{H}_{23}$, es decir, $\frac{1}{\sqrt{2}}(\ket{2} \pm \ii\ket{3})$ (ambos con autovalor $-a$ para $A$, y autovalores $\pm b$ para $B$).
+\end{enumerate}
+\end{resolucion}
+
+% ------------------------------------------------------------
+%  Problema 1.26
+% ------------------------------------------------------------
+\begin{enunciado}
+\begin{enumerate}
+  \item Demuestre que $(1/\sqrt{2})(1 + \ii\sigma_x)$, donde la matriz $\sigma_x$ viene dada en (3.50), actuando sobre un espinor de dos componentes puede considerarse como la representación matricial del operador de rotación alrededor del eje $x$ un ángulo $-\pi/2$. (El signo menos significa que la rotación es en sentido horario).
+  \item Construya la representación matricial de $S_z$ cuando se utilizan los autokets de $S_y$ como vectores de base.
+\end{enumerate}
+\end{enunciado}
+
+\begin{resolucion}
+En la base habitual $\{\ket{+}, \ket{-}\}$ de autoestados de $S_z$, las matrices de Pauli vienen dadas por:
+\[
+\sigma_x = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \qquad
+\sigma_y = \begin{pmatrix} 0 & -\ii \\ \ii & 0 \end{pmatrix}, \qquad
+\sigma_z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}.
+\]
+Definimos el operador $U \equiv \frac{1}{\sqrt{2}}(I + \ii\sigma_x)$, cuya representación matricial en la base de $S_z$ es:
+\[
+U \doteq \frac{1}{\sqrt{2}}\left[ \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} + \ii\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \right] = \frac{1}{\sqrt{2}} \begin{pmatrix} 1 & \ii \\ \ii & 1 \end{pmatrix}.
+\]
+Observemos en primer lugar que $U$ es un operador \textbf{unitario}, puesto que $\sigma_x^\dagger = \sigma_x$ y $\sigma_x^2 = I$:
+\[
+U^\dagger U = \frac{1}{2}(I - \ii\sigma_x)(I + \ii\sigma_x) = \frac{1}{2}(I + \sigma_x^2) = I \implies U^{-1} = U^\dagger.
+\]
+
+\begin{enumerate}
+  \item \textbf{Interpretación de $U$ como rotación de ángulo $-\pi/2$ alrededor del eje $x$:}
+
+  Para comprobar geométricamente la transformación que induce $U$ sobre los espinores de dos componentes, evaluamos su acción sobre los ejes cartesianos principales:
+
+  \begin{itemize}
+    \item \textbf{Invariancia del eje de rotación ($x$):} Evaluamos la acción de $U$ sobre el autoestado $\ket{S_x; +} = \frac{1}{\sqrt{2}}(\ket{+} + \ket{-}) \doteq \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 1 \end{pmatrix}$:
+    \[
+    U\ket{S_x; +} \doteq \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & \ii \\ \ii & 1 \end{pmatrix} \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 1 \end{pmatrix} = \frac{1}{2}\begin{pmatrix} 1 + \ii \\ 1 + \ii \end{pmatrix} = \frac{1 + \ii}{\sqrt{2}} \cdot \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 1 \end{pmatrix} = e^{\ii\pi/4}\ket{S_x; +},
+    \]
+    donde hemos usado $\frac{1 + \ii}{\sqrt{2}} = e^{\ii\pi/4}$. De manera análoga, $U\ket{S_x; -} = e^{-\ii\pi/4}\ket{S_x; -}$. Dado que los factores $e^{\pm\ii\pi/4}$ son fases globales sin significado físico, los estados alineados a lo largo del eje $x$ permanecen invariantes, confirmando que $U$ representa una rotación alrededor del eje $x$.
+
+    \item \textbf{Determinación del ángulo y sentido de giro:} Evaluamos la acción de $U$ sobre los autoestados $\ket{+} \doteq \begin{pmatrix} 1 \\ 0 \end{pmatrix}$ y $\ket{-} \doteq \begin{pmatrix} 0 \\ 1 \end{pmatrix}$, situados en el plano $yz$ perpendicular al eje de rotación:
+    \begin{align*}
+    U\ket{+} &\doteq \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & \ii \\ \ii & 1 \end{pmatrix}\begin{pmatrix} 1 \\ 0 \end{pmatrix} = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ \ii \end{pmatrix} = \frac{1}{\sqrt{2}}\bigl(\ket{+} + \ii\ket{-}\bigr) = \ket{S_y; +}, \\[1ex]
+    U\ket{-} &\doteq \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & \ii \\ \ii & 1 \end{pmatrix}\begin{pmatrix} 0 \\ 1 \end{pmatrix} = \frac{1}{\sqrt{2}}\begin{pmatrix} \ii \\ 1 \end{pmatrix} = \frac{\ii}{\sqrt{2}}\begin{pmatrix} 1 \\ -\ii \end{pmatrix} = \ii\ket{S_y; -}.
+    \end{align*}
+  \end{itemize}
+
+  Vemos que $U$ transforma el estado orientado según $+\hat{\vect{z}}$ ($\ket{+}$) en el estado orientado según $+\hat{\vect{y}}$ ($\ket{S_y; +}$), y el estado orientado según $-\hat{\vect{z}}$ ($\ket{-}$) en el estado orientado según $-\hat{\vect{y}}$ ($\ket{S_y; -}$, salvo la fase global $\ii = e^{\ii\pi/2}$). Por la regla de la mano derecha mirando desde la dirección positiva del eje $x$, llevar el eje $+z$ hacia el eje $+y$ corresponde exactamente a una rotación de ángulo $-\pi/2$ (giro de $90^\circ$ en sentido horario).
+
+  \begin{nota}
+  Esta identificación concuerda con la expresión general del operador de rotación para espín $\frac{1}{2}$ alrededor de una dirección unitaria $\hat{\vect{n}}$ un ángulo $\phi$:
+  \[
+  \mathcal{D}(\hat{\vect{n}}, \phi) = \exp\left(-\frac{\ii \vect{S}\cdot\hat{\vect{n}}\,\phi}{\hbar}\right) = \exp\left(-\frac{\ii \vect{\sigma}\cdot\hat{\vect{n}}\,\phi}{2}\right) = I\cos\left(\frac{\phi}{2}\right) - \ii(\vect{\sigma}\cdot\hat{\vect{n}})\sin\left(\frac{\phi}{2}\right).
+  \]
+  Sustituyendo $\hat{\vect{n}} = \hat{\vect{x}}$ y $\phi = -\pi/2$, se recupera directamente $\mathcal{D}(\hat{\vect{x}}, -\pi/2) = \frac{1}{\sqrt{2}}(I + \ii\sigma_x) = U$.
+  \end{nota}
+
+  \item \textbf{Representación matricial de $S_z$ en la base de autoestados de $S_y$:}
+
+  \textbf{Método 1: Transformación unitaria mediante el operador $U$ y álgebra de Pauli}
+
+  De las relaciones obtenidas en el apartado anterior, los autoestados de $S_y$ se relacionan con la base $\{\ket{+}, \ket{-}\}$ a través del operador unitario $U$ mediante:
+  \[
+  \ket{S_y; +} = U\ket{+}, \qquad \ket{S_y; -} = -\ii U\ket{-},
+  \]
+  y tomando sus adjuntos hermíticos:
+  \[
+  \bra{S_y; +} = \bra{+}U^\dagger, \qquad \bra{S_y; -} = \ii\bra{-}U^\dagger.
+  \]
+
+  En la base de $S_z$, el operador $S_z$ viene representado por $S_z \doteq \frac{\hbar}{2}\sigma_z$. Calculamos primero la matriz transformada $U^\dagger S_z U$ aprovechando las propiedades del álgebra de Pauli:
+  \begin{align*}
+  U^\dagger S_z U &\doteq \frac{1}{\sqrt{2}}(I - \ii\sigma_x)\left(\frac{\hbar}{2}\sigma_z\right)\frac{1}{\sqrt{2}}(I + \ii\sigma_x) \\
+  &\overset{(1)}{=} \frac{\hbar}{4}(I - \ii\sigma_x)^2 \sigma_z = \frac{\hbar}{4}(I - 2\ii\sigma_x - \sigma_x^2)\sigma_z \\
+  &\overset{(2)}{=} -\ii\frac{\hbar}{2}\sigma_x\sigma_z \overset{(3)}{=} -\frac{\hbar}{2}\sigma_y = \frac{\hbar}{2}\begin{pmatrix} 0 & \ii \\ -\ii & 0 \end{pmatrix},
+  \end{align*}
+  donde hemos empleado sucesivamente:
+  \begin{enumerate}
+    \item[(1)] Anticonmutatividad: $\sigma_z\sigma_x = -\sigma_x\sigma_z \implies \sigma_z(I + \ii\sigma_x) = (I - \ii\sigma_x)\sigma_z$.
+    \item[(2)] Involución: $\sigma_x^2 = I$.
+    \item[(3)] Producto cíclico: $\sigma_x\sigma_z = -\ii\sigma_y$.
+  \end{enumerate}
+
+  A partir de los elementos de matriz de $U^\dagger S_z U$ e incorporando los factores de fase $\pm\ii$ procedentes de $\ket{S_y; -} = -\ii U\ket{-}$, obtenemos cada elemento de matriz de $S_z$ en la base $\{\ket{S_y; +}, \ket{S_y; -}\}$:
+  \begin{align*}
+  \mel{S_y; +}{S_z}{S_y; +} &= \mel{+}{U^\dagger S_z U}{+} = 0, \\
+  \mel{S_y; +}{S_z}{S_y; -} &= -\ii\mel{+}{U^\dagger S_z U}{-} = -\ii\left(\frac{\ii\hbar}{2}\right) = \frac{\hbar}{2}, \\
+  \mel{S_y; -}{S_z}{S_y; +} &= \ii\mel{-}{U^\dagger S_z U}{+} = \ii\left(-\frac{\ii\hbar}{2}\right) = \frac{\hbar}{2}, \\
+  \mel{S_y; -}{S_z}{S_y; -} &= (\ii)(-\ii)\mel{-}{U^\dagger S_z U}{-} = 0.
+  \end{align*}
+
+  En forma matricial (y en notación de Dirac), la representación de $S_z$ en la base de autoestados de $S_y$ resulta:
+  \[
+  S_z \doteq \frac{\hbar}{2}\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} = \frac{\hbar}{2}\sigma_x \qquad \Longleftrightarrow \qquad S_z = \frac{\hbar}{2}\bigl(\ket{S_y; +}\bra{S_y; -} + \ket{S_y; -}\bra{S_y; +}\bigr).
+  \]
+
+  \textbf{Método 2: Evaluación directa en notación de Dirac}
+
+  Recordando la expansión de los autoestados de $S_y$ en la base de $S_z$:
+  \[
+  \ket{S_y; \pm} = \frac{1}{\sqrt{2}}\bigl(\ket{+} \pm \ii\ket{-}\bigr),
+  \]
+  aplicamos directamente el operador $S_z = \frac{\hbar}{2}\bigl(\ket{+}\bra{+} - \ket{-}\bra{-}\bigr)$ sobre ellos:
+  \[
+  S_z\ket{S_y; \pm} = \frac{\hbar}{2\sqrt{2}}\bigl(\ket{+} \mp \ii\ket{-}\bigr) = \frac{\hbar}{2}\ket{S_y; \mp}.
+  \]
+  Proyectando por la izquierda con $\bra{S_y; +}$ y $\bra{S_y; -}$ y utilizando la ortonormalidad $\braket{S_y; \pm}{S_y; \pm} = 1$ y $\braket{S_y; \pm}{S_y; \mp} = 0$, se confirma de inmediato:
+  \[
+  S_z \doteq \begin{pmatrix} \mel{S_y; +}{S_z}{S_y; +} & \mel{S_y; +}{S_z}{S_y; -} \\ \mel{S_y; -}{S_z}{S_y; +} & \mel{S_y; -}{S_z}{S_y; -} \end{pmatrix} = \frac{\hbar}{2}\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} = \frac{\hbar}{2}\sigma_x.
+  \]
+\end{enumerate}
+\end{resolucion}
+% ------------------------------------------------------------
+%  Problema 1.27
+% ------------------------------------------------------------
+\begin{enunciado}
+Algunos autores definen que un operador es real cuando todos sus elementos de matriz $\mel{b'}{A}{b''}$ son reales en alguna representación (la base $\{\ket{b'}\}$ en este caso). ¿Es este concepto independiente de la representación, es decir, siguen siendo reales los elementos de matriz incluso si se utiliza una base distinta de $\{\ket{b'}\}$? Compruebe su afirmación utilizando operadores conocidos tales como $S_y$ y $S_z$ (véase el Problema 1.26) o $x$ y $p_x$.
+\end{enunciado}
+
+\begin{resolucion}
+\textbf{Respuesta:} \textbf{No}, el concepto \textbf{no es independiente de la representación}. Que todos los elementos de matriz de un operador $A$ sean reales en una base ortonormal particular $\{\ket{b'}\}$ no garantiza que sigan siéndolo al expresar el mismo operador en una base distinta $\{\ket{c'}\}$.
+
+\textbf{1. Demostración general del cambio de base}
+
+Supongamos que todos los elementos de matriz de un operador $A$ en la base ortonormal $\{\ket{b'}\}$ son reales ($\mel{b'}{A}{b''} \in \mathbb{R}$). Al transformar a una nueva base ortonormal $\{\ket{c'}\}$, insertamos dos veces la relación de cierre $I = \sum_{b'} \ket{b'}\bra{b'}$:
+\[
+\mel{c'}{A}{c''} = \sum_{b'} \sum_{b''} \braket{c'}{b'} \mel{b'}{A}{b''} \braket{b''}{c''} = \sum_{b'} \sum_{b''} U_{c' b'} \mel{b'}{A}{b''} U^*_{c'' b''},
+\]
+donde $U_{c' b'} \equiv \braket{c'}{b'}$ son los elementos de la matriz unitaria de cambio de base. Ningún principio de la mecánica cuántica exige que los productos escalares $\braket{c'}{b'}$ sean reales; en general son números complejos con fases no triviales. En consecuencia, la transformación unitaria $A \mapsto U A U^\dagger$ mezcla las entradas reales $\mel{b'}{A}{b''}$ con factores complejos, generando elementos de matriz $\mel{c'}{A}{c''}$ con parte imaginaria no nula.
+
+\textbf{2. Comprobación en un sistema discreto: operadores de espín $S_y$ y $S_z$}
+
+Consideremos un sistema de espín $\frac{1}{2}$:
+\begin{itemize}
+  \item \textbf{Operador $S_y$:} En la base formada por sus propios autokets $\{\ket{S_y; +}, \ket{S_y; -}\}$, el operador $S_y$ es diagonal y todos sus elementos de matriz son reales:
+  \[
+  S_y \doteq \frac{\hbar}{2} \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}.
+  \]
+  Sin embargo, al cambiar a la base habitual $\{\ket{+}, \ket{-}\}$ de autoestados de $S_z$ (conectada mediante coeficientes complejos $\braket{\pm}{S_y; +} = \frac{1}{\sqrt{2}}, \frac{\ii}{\sqrt{2}}$), su representación matricial pasa a ser:
+  \[
+  S_y \doteq \frac{\hbar}{2} \begin{pmatrix} 0 & -\ii \\ \ii & 0 \end{pmatrix},
+  \]
+  cuyos elementos fuera de la diagonal son imaginarios puros.
+
+  \item \textbf{Operador $S_z$:} En su propia base $\{\ket{+}, \ket{-}\}$ es real ($S_z \doteq \frac{\hbar}{2}\sigma_z$), y también permanece real en la base $\{\ket{S_y; +}, \ket{S_y; -}\}$, donde $S_z \doteq \frac{\hbar}{2}\sigma_x$ (Problema 1.26), debido a que los coeficientes del cambio de base son reales en este caso particular. No obstante, en la base de autoestados de $\vect{S}\cdot\hat{\vect{n}}$ para una dirección general con ángulo azimutal $\alpha \neq 0, \pi$, aparecen factores $e^{\pm\ii\alpha}$ complejos en los elementos fuera de la diagonal.
+\end{itemize}
+
+\textbf{3. Comprobación en un sistema continuo: operadores posición $x$ y momento $p_x$}
+
+\begin{itemize}
+  \item \textbf{Operador posición $x$:} En la base de autoestados de posición $\{\ket{x'}\}$, los elementos de matriz son reales (en sentido distribucional):
+  \[
+  \mel{x'}{x}{x''} = x'' \braket{x'}{x''} = x'\delta(x' - x'') \in \mathbb{R}.
+  \]
+  Para evaluar sus elementos de matriz en la base de momentos $\{\ket{p'}\}$, insertamos la relación de cierre $\int_{-\infty}^{\infty} \dd x' \, \ket{x'}\bra{x'} = I$ y empleamos las ondas planas $\braket{x'}{p'} = \frac{1}{\sqrt{2\pi\hbar}} e^{\ii p' x' / \hbar}$:
+  \begin{align*}
+  \mel{p'}{x}{p''} &= \int_{-\infty}^{\infty} \dd x' \, \mel{p'}{x}{x'}\braket{x'}{p''} = \int_{-\infty}^{\infty} \dd x' \, x' \braket{p'}{x'}\braket{x'}{p''} \\
+  &= \frac{1}{2\pi\hbar} \int_{-\infty}^{\infty} \dd x' \, x' \exp\left[ \frac{\ii(p'' - p')x'}{\hbar} \right].
+  \end{align*}
+  Definiendo $q \equiv p'' - p'$ y realizando el cambio de variable $y \equiv x'/\hbar$ ($\dd x' = \hbar\,\dd y$), observamos que $y e^{\ii q y} = \frac{1}{\ii}\frac{\dd}{\dd q} e^{\ii q y}$:
+  \begin{align*}
+  \mel{p'}{x}{p''} &= \frac{\hbar}{2\pi} \int_{-\infty}^{\infty} \dd y \, y e^{\ii q y} = \frac{\hbar}{2\pi\ii} \frac{\dd}{\dd q} \int_{-\infty}^{\infty} \dd y \, e^{\ii q y} \\
+  &= \frac{\hbar}{\ii} \frac{\dd}{\dd q}\delta(q) = -\ii\hbar \frac{\partial}{\partial p''}\delta(p'' - p') = \ii\hbar \frac{\partial}{\partial p'}\delta(p' - p''),
+  \end{align*}
+  donde se ha utilizado la representación integral $\delta(q) = \frac{1}{2\pi}\int_{-\infty}^{\infty} e^{\ii q y}\,\dd y$. Debido al factor imaginario puro $\ii\hbar$, los elementos de matriz de $x$ en la representación de momentos \textbf{no son reales}.
+
+  \item \textbf{Operador momento $p_x$:} De manera completamente dual, $p_x$ posee elementos de matriz reales en su propia base de momentos, $\mel{p'}{p_x}{p''} = p'\delta(p' - p'') \in \mathbb{R}$, mientras que en la base de posiciones resulta $\mel{x'}{p_x}{x''} = -\ii\hbar\frac{\partial}{\partial x'}\delta(x' - x'')$, que es puramente imaginario.
+\end{itemize}
+
+\begin{nota}
+Todo observable (operador hermítico $A = A^\dagger$) posee autovalores reales, por lo que siempre existe al menos una representación —su propia base de autoestados— en la cual su matriz es diagonal y real. Sin embargo, al cambiar a una base arbitraria, la condición de hermiticidad ($A_{ij} = A_{ji}^*$) solo exige que los elementos diagonales sean reales, permitiendo que los elementos fuera de la diagonal sean complejos.
+\end{nota}
+\end{resolucion}
+
+% ------------------------------------------------------------
+%  Problema 1.28
+% ------------------------------------------------------------
+\begin{enunciado}
+Construya la matriz de transformación que conecta la base diagonal de $S_z$ con la base diagonal de $S_x$. Demuestre que su resultado es consistente con la relación general
+\[
+U = \sum_r \ket{b^{(r)}}\bra{a^{(r)}}.
+\]
+\end{enunciado}
+
+\begin{resolucion}
+Denotamos la base original (donde $S_z$ es diagonal) por $\{\ket{a^{(1)}}, \ket{a^{(2)}}\} = \{\ket{+}, \ket{-}\}$ y la nueva base (donde $S_x$ es diagonal) por $\{\ket{b^{(1)}}, \ket{b^{(2)}}\} = \{\ket{S_x; +}, \ket{S_x; -}\}$, cuyos autoestados vienen dados en la base de $S_z$ por:
+\[
+\ket{S_x; +} = \frac{1}{\sqrt{2}}\bigl(\ket{+} + \ket{-}\bigr) \doteq \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 1 \end{pmatrix}, \qquad
+\ket{S_x; -} = \frac{1}{\sqrt{2}}\bigl(\ket{+} - \ket{-}\bigr) \doteq \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -1 \end{pmatrix}.
+\]
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.65\textwidth]{tema1/T1_P28_1.PNG}
+    \label{fig:T1_P28_1}
+\end{figure}
+
+\textbf{1. Construcción de la matriz de transformación unitaria $U$}
+
+El cambio entre dos bases ortonormales viene descrito por un operador unitario $U$ ($U^\dagger = U^{-1}$) que transforma los vectores de la base antigua en los de la base nueva: $U\ket{a^{(r)}} = \ket{b^{(r)}}$.
+
+\subsubsection*{Método 1: Parametrización general del grupo unitario $U(2)$}
+
+Toda matriz unitaria $2 \times 2$ satisface $\abs{\det U} = 1$, por lo que $\det U = e^{\ii 2\gamma}$ con $\gamma \in \mathbb{R}$, y puede factorizarse como $U = e^{\ii\gamma} V$ con $V \in SU(2)$ ($\det V = 1$). Imponiendo $V^{-1} = V^\dagger$ sobre una matriz compleja $2 \times 2$, se obtiene la forma general de $U$:
+\[
+U \doteq e^{\ii\gamma}\begin{pmatrix} \alpha & \beta \\ -\beta^* & \alpha^* \end{pmatrix}, \qquad \alpha, \beta \in \mathbb{C}, \quad \abs{\alpha}^2 + \abs{\beta}^2 = 1, \quad \gamma \in \mathbb{R}.
+\]
+
+Imponemos en primer lugar que $U$ transforme $\ket{+}$ en $\ket{S_x; +}$:
+\[
+U\ket{+} \doteq e^{\ii\gamma}\begin{pmatrix} \alpha & \beta \\ -\beta^* & \alpha^* \end{pmatrix}\begin{pmatrix} 1 \\ 0 \end{pmatrix} = e^{\ii\gamma}\begin{pmatrix} \alpha \\ -\beta^* \end{pmatrix} \overset{!}{=} \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 1 \end{pmatrix}
+\implies
+\begin{cases}
+e^{\ii\gamma}\alpha = \dfrac{1}{\sqrt{2}} \implies \alpha = \dfrac{e^{-\ii\gamma}}{\sqrt{2}}, \\[1.5ex]
+-e^{\ii\gamma}\beta^* = \dfrac{1}{\sqrt{2}} \implies \beta = -\dfrac{e^{\ii\gamma}}{\sqrt{2}}.
+\end{cases}
+\]
+Sustituyendo $\alpha$ y $\beta$, la matriz adopta la forma:
+\[
+U \doteq \frac{e^{\ii\gamma}}{\sqrt{2}}\begin{pmatrix} e^{-\ii\gamma} & -e^{\ii\gamma} \\ -e^{-\ii\gamma} & e^{\ii\gamma} \end{pmatrix}.
+\]
+
+A continuación, imponemos que $U$ transforme $\ket{-}$ en $\ket{S_x; -}$:
+\[
+U\ket{-} \doteq \frac{e^{\ii\gamma}}{\sqrt{2}}\begin{pmatrix} e^{-\ii\gamma} & -e^{\ii\gamma} \\ -e^{-\ii\gamma} & e^{\ii\gamma} \end{pmatrix}\begin{pmatrix} 0 \\ 1 \end{pmatrix} = \frac{e^{\ii\gamma}}{\sqrt{2}}\begin{pmatrix} -e^{\ii\gamma} \\ e^{\ii\gamma} \end{pmatrix} = \frac{e^{\ii 2\gamma}}{\sqrt{2}}\begin{pmatrix} -1 \\ 1 \end{pmatrix} \overset{!}{=} \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -1 \end{pmatrix}.
+\]
+Igualando ambos espinores, se fija la fase global $\gamma$:
+\[
+e^{\ii 2\gamma} = -1 \implies 2\gamma = \pi \implies \gamma = \frac{\pi}{2} \quad (e^{\ii\gamma} = \ii, \; e^{-\ii\gamma} = -\ii).
+\]
+
+Sustituyendo $\gamma = \pi/2$ en $U$, obtenemos la matriz de transformación (conocida como matriz de Hadamard, con $\det U = -1$):
+\[
+U \doteq \frac{\ii}{\sqrt{2}}\begin{pmatrix} -\ii & -\ii \\ -\ii & \ii \end{pmatrix} = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}.
+\]
+
+\subsubsection*{Método 2: Parametrización en el álgebra de Pauli}
+
+Equivalentemente, en términos de la matriz identidad $I$ y del vector de matrices de Pauli $\vect{\sigma} = (\sigma_x, \sigma_y, \sigma_z)$, todo operador unitario $2 \times 2$ se expresa como:
+\[
+U = e^{\ii\gamma} \exp\left[-\ii\frac{\theta}{2}(\hat{\vect{n}}\cdot\vect{\sigma})\right] = e^{\ii\gamma}\left[ I\cos\left(\frac{\theta}{2}\right) - \ii(\hat{\vect{n}}\cdot\vect{\sigma})\sin\left(\frac{\theta}{2}\right) \right],
+\]
+donde $\gamma \in \mathbb{R}$ es una fase global, $\theta \in \mathbb{R}$ es el ángulo de rotación en la esfera de Bloch y $\hat{\vect{n}} \in \mathbb{R}^3$ es un vector unitario.
+
+\begin{itemize}
+  \item \textbf{Convención de fases de Sakurai (matriz de Hadamard, $\det U = -1$):} Corresponde a una rotación de ángulo $\theta = \pi$ alrededor de la bisectriz entre los ejes $x$ y $z$, $\hat{\vect{n}} = \frac{\hat{\vect{x}} + \hat{\vect{z}}}{\sqrt{2}}$, acompañada de la fase global $\gamma = \frac{\pi}{2}$:
+  \[
+  U = e^{\ii\pi/2}\left[ I\cos\left(\frac{\pi}{2}\right) - \ii\left(\frac{\sigma_x + \sigma_z}{\sqrt{2}}\right)\sin\left(\frac{\pi}{2}\right) \right] = \frac{\sigma_x + \sigma_z}{\sqrt{2}} \doteq \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}.
+  \]
+
+  \item \textbf{Convención de rotación propia $SU(2)$ ($\det U = +1$):} Si se fija $\gamma = 0$ y se realiza una rotación propia de ángulo $\theta = \pi/2$ en sentido antihorario alrededor del eje $y$ ($\hat{\vect{n}} = \hat{\vect{y}}$), resulta:
+  \[
+  U_{\text{rot}} = I\cos\left(\frac{\pi}{4}\right) - \ii\sigma_y\sin\left(\frac{\pi}{4}\right) \doteq \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix},
+  \]
+  que cumple $U_{\text{rot}}\ket{+} = \ket{S_x; +}$ y $U_{\text{rot}}\ket{-} = -\ket{S_x; -}$, difiriendo únicamente en una fase relativa $-1$ sin relevancia física sobre el segundo autoestado.
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{tema1/T1_P28_2.PNG}
+    \label{fig:T1_P28_2}
+\end{figure}
+
+\textbf{2. Verificación de consistencia con $U = \sum_r \ket{b^{(r)}}\bra{a^{(r)}}$}
+
+Sustituyendo los kets de ambas bases en la definición abstracta del operador de cambio de base:
+\[
+U = \sum_{r=1}^{2} \ket{b^{(r)}}\bra{a^{(r)}} = \ket{S_x; +}\bra{+} + \ket{S_x; -}\bra{-}.
+\]
+
+Podemos comprobar la coincidencia con la matriz obtenida por dos vías equivalentes:
+\begin{itemize}
+  \item \textbf{Mediante productos matriciales externos en la base $\{\ket{+}, \ket{-}\}$:}
+  \begin{equation*}
+  U \doteq \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 1 \end{pmatrix}\begin{pmatrix} 1 & 0 \end{pmatrix} + \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -1 \end{pmatrix}\begin{pmatrix} 0 & 1 \end{pmatrix} = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}.
+  \end{equation*}
+
+  \item \textbf{Mediante elementos de matriz $U_{ij} = \mel{a^{(i)}}{U}{a^{(j)}} = \braket{a^{(i)}}{b^{(j)}}$:}
+  \[
+  U \doteq \begin{pmatrix} \braket{+}{S_x; +} & \braket{+}{S_x; -} \\ \braket{-}{S_x; +} & \braket{-}{S_x; -} \end{pmatrix} = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}.
+  \]
+\end{itemize}
+Por último, comprobamos que $U$ diagonaliza efectivamente al operador $S_x \doteq \frac{\hbar}{2}\sigma_x$:
+\[
+U^\dagger S_x U \doteq \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} \frac{\hbar}{2}\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} = \frac{\hbar}{2}\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} = S_z,
+\]
+confirmando la plena consistencia de la transformación.
+\end{resolucion}
+
+% ------------------------------------------------------------
+%  Problema 1.29
+% ------------------------------------------------------------
+\begin{enunciado}
+\begin{enumerate}
+  \item Suponga que $f(A)$ es una función de un operador hermítico $A$ con la propiedad $A\ket{a'} = a'\ket{a'}$. Evalúe $\mel{b''}{f(A)}{b'}$ cuando se conoce la matriz de transformación de la base $a'$ a la base $b'$.
+  \item Utilizando el análogo continuo del resultado obtenido en (a), evalúe
+  \[
+  \mel{\vect{p}''}{F(r)}{\vect{p}'}.
+  \]
+  Simplifique su expresión tanto como sea posible. Observe que $r$ es $\sqrt{x^2 + y^2 + z^2}$, donde $x$, $y$ y $z$ son operadores.
+\end{enumerate}
+\end{enunciado}
+
+\begin{resolucion}
+\begin{enumerate}
+  \item \textbf{Evaluación de $\mel{b''}{f(A)}{b'}$ en los casos discreto y continuo:}
+
+  \subsubsection*{Caso discreto}
+  Dado que $A$ es hermítico, sus autoestados $\{\ket{a'}\}$ forman una base ortonormal completa, y cualquier función analítica $f(A)$ verifica $f(A)\ket{a'} = f(a')\ket{a'}$. Insertando la relación de cierre $I = \sum_{a'} \ket{a'}\bra{a'}$, obtenemos directamente:
+  \[
+  \mel{b''}{f(A)}{b'} = \sum_{a'} \mel{b''}{f(A)}{a'}\braket{a'}{b'} = \sum_{a'} f(a') \braket{b''}{a'}\braket{a'}{b'}.
+  \]
+
+  Para expresar este resultado en términos de la matriz de transformación unitaria $U = \sum_k \ket{b^{(k)}}\bra{a^{(k)}}$ que conecta ambas bases ($U\ket{a^{(k)}} = \ket{b^{(k)}}$), identificamos sus elementos de matriz en la base original $\{\ket{a'}\}$:
+  \[
+  U_{jk} \equiv \mel{a^{(j)}}{U}{a^{(k)}} = \sum_m \braket{a^{(j)}}{b^{(m)}}\braket{a^{(m)}}{a^{(k)}} = \sum_m \braket{a^{(j)}}{b^{(m)}}\delta_{mk} = \braket{a^{(j)}}{b^{(k)}},
+  \]
+  y los de su matriz adjunta $U^\dagger$:
+  \[
+  (U^\dagger)_{kj} = U_{jk}^* = \braket{a^{(j)}}{b^{(k)}}^* = \braket{b^{(k)}}{a^{(j)}}.
+  \]
+  Sustituyendo estos elementos para $\ket{b''} = \ket{b^{(k)}}$ y $\ket{b'} = \ket{b^{(l)}}$, resulta la ley de transformación de semejanza:
+  \[
+  \mel{b^{(k)}}{f(A)}{b^{(l)}} = \sum_j (U^\dagger)_{kj} f(a^{(j)}) U_{jl} = \Bigl( U^\dagger \bigl[f(A)\bigr]_{\{a'\}} U \Bigr)_{kl},
+  \]
+  o, en forma matricial explícita:
+  \[
+  \bigl[f(A)\bigr]_{\{b'\}} = U^\dagger \bigl[f(A)\bigr]_{\{a'\}} U = U^\dagger \begin{pmatrix} f(a^{(1)}) & 0 & \cdots \\ 0 & f(a^{(2)}) & \cdots \\ \vdots & \vdots & \ddots \end{pmatrix} U.
+  \]
+
+  Asimismo, insertando la relación de cierre $I = \sum_{b'} \ket{b'}\bra{b'}$ a ambos lados de la descomposición espectral $f(A) = \sum_{a'} f(a')\ket{a'}\bra{a'}$, obtenemos la expansión de $f(A)$ en la nueva base:
+  \[
+  f(A) = \sum_{b', b''} \left( \sum_{a'} f(a') \braket{b'}{a'}\braket{a'}{b''} \right) \ket{b'}\bra{b''}.
+  \]
+  Obsérvese que, salvo que $A$ y $B$ conmuten, $f(A)$ deja de ser diagonal en la base $\{\ket{b'}\}$.
+
+  \subsubsection*{Caso continuo}
+  Cuando ambas bases poseen espectros continuos, definimos el operador unitario de cambio de base $U = \int \dd\xi \, \ket{b(\xi)}\bra{a(\xi)}$, cuya función (o núcleo) de transformación es:
+  \[
+  U(a', b') \equiv \braket{a'}{b'}, \qquad U^\dagger(b', a') \equiv \braket{b'}{a'} = \braket{a'}{b'}^* = U^*(a', b').
+  \]
+  Sustituyendo las sumas discretas por integrales mediante la relación de cierre continua $I = \int \dd a' \, \ket{a'}\bra{a'}$, el elemento de matriz continuo resulta:
+  \begin{align*}
+    \mel{b''}{f(A)}{b'} & = \int \dd a' \, f(a') \braket{b''}{a'}\braket{a'}{b'} = \int \dd a' \, U^\dagger(b'', a') \, f(a') \, U(a', b') =\\
+    & = \int \dd a' \, U^*(a', b'') \, f(a') \, U(a', b').
+  \end{align*}
+  Con este núcleo integral, el operador $f(A)$ se representa en la base $\{\ket{b'}\}$ como:
+  \[
+  f(A) = \iint \dd b' \, \dd b'' \left( \int \dd a' \, U^*(a', b') \, f(a') \, U(a', b'') \right) \ket{b'}\bra{b''},
+  \]
+  de modo que al actuar sobre un estado arbitrario $\ket{\psi}$ con función de onda $\psi(b') = \braket{b'}{\psi}$, opera como un operador integral:
+  \begin{align*}
+      \mel{b'}{f(A)}{\psi} & = \int \dd b'' \, \mel{b'}{f(A)}{b''}\psi(b'') \\
+      & = \iint \dd b'' \, \dd a' \, U^*(a', b') \, f(a') \, U(a', b'') \, \psi(b'').
+  \end{align*}
+
+  \item \textbf{Evaluación de $\mel{\vect{p}''}{F(r)}{\vect{p}'}$ en tres dimensiones:}
+
+  En el espacio tridimensional, los autoestados simultáneos $\{\ket{\vect{x}'}\}$ de los operadores de posición $(x, y, z)$ son también autoestados del operador radial $r = \sqrt{x^2 + y^2 + z^2}$ con autovalor $r' = \abs{\vect{x}'} = \sqrt{x'^2 + y'^2 + z'^2}$, por lo que $F(r)\ket{\vect{x}'} = F(r')\ket{\vect{x}'}$.
+
+  La función de transformación entre la representación de posiciones y la de momentos en tres dimensiones viene dada por las ondas planas tridimensionales:
+  \begin{align*}
+  \braket{\vect{x}'}{\vect{p}'} & = \frac{1}{(2\pi\hbar)^{3/2}} \exp\left(\frac{\ii \vect{p}'\cdot\vect{x}'}{\hbar}\right),\\
+  \braket{\vect{p}''}{\vect{x}'} & = \braket{\vect{x}'}{\vect{p}''}^* = \frac{1}{(2\pi\hbar)^{3/2}} \exp\left(-\frac{\ii \vect{p}''\cdot\vect{x}'}{\hbar}\right).
+  \end{align*}
+
+  Aplicando el análogo continuo del apartado (a) con la relación de cierre $I = \int_{\mathbb{R}^3} \dd^3 x' \, \ket{\vect{x}'}\bra{\vect{x}'}$:
+  \begin{align*}
+  \mel{\vect{p}''}{F(r)}{\vect{p}'} &= \int_{\mathbb{R}^3} \dd^3 x' \, F(r') \braket{\vect{p}''}{\vect{x}'}\braket{\vect{x}'}{\vect{p}'} \\
+  &= \frac{1}{(2\pi\hbar)^3} \int_{\mathbb{R}^3} \dd^3 x' \, F(r') \exp\left[\frac{\ii(\vect{p}' - \vect{p}'')\cdot\vect{x}'}{\hbar}\right].
+  \end{align*}
+
+  Para simplificar la integral espacial, definimos el vector de transferencia de momento $\vect{q} \equiv \vect{p}' - \vect{p}''$ (con módulo $q \equiv \abs{\vect{q}} = \abs{\vect{p}'' - \vect{p}'}$) y elegimos coordenadas esféricas $(r', \theta', \varphi')$ tomando el eje polar $z'$ paralelo al vector $\vect{q}$, de forma que $\vect{q}\cdot\vect{x}' = q r'\cos\theta'$ y $\dd^3 x' = r'^2 \sin\theta' \, \dd r' \, \dd\theta' \, \dd\varphi'$:
+  \[
+  \mel{\vect{p}''}{F(r)}{\vect{p}'} = \frac{1}{(2\pi\hbar)^3} \int_0^\infty \dd r' \, r'^2 F(r') \int_0^{2\pi} \dd\varphi' \int_0^\pi \dd\theta' \, \sin\theta' \, \exp\left(\frac{\ii q r' \cos\theta'}{\hbar}\right).
+  \]
+
+  Resolvemos explícitamente las integrales angulares:
+  \begin{itemize}
+    \item La integral azimutal aporta un factor $\int_0^{2\pi} \dd\varphi' = 2\pi$.
+    \item Para la integral polar, realizamos el cambio de variable $\mu = \cos\theta'$ ($\dd\mu = -\sin\theta'\,\dd\theta'$):
+    \[
+    \int_{-1}^{1} \dd\mu \, e^{\ii q r' \mu / \hbar} = \left[ \frac{\hbar}{\ii q r'} e^{\ii q r' \mu / \hbar} \right]_{-1}^{1} = \frac{\hbar}{\ii q r'} \left( e^{\ii q r' / \hbar} - e^{-\ii q r' / \hbar} \right) = \frac{2\hbar}{q r'} \sin\left(\frac{q r'}{\hbar}\right).
+    \]
+  \end{itemize}
+
+  Sustituyendo ambos resultados angulares y simplificando las constantes y potencias de $r'$:
+  \begin{align*}
+  \mel{\vect{p}''}{F(r)}{\vect{p}'} &= \frac{2\pi}{(2\pi\hbar)^3} \int_0^\infty \dd r' \, r'^2 F(r') \left[ \frac{2\hbar}{q r'} \sin\left(\frac{q r'}{\hbar}\right) \right] \\
+  &= \frac{1}{2\pi^2 \hbar^2 q} \int_0^\infty \dd r' \, r' F(r') \sin\left(\frac{q r'}{\hbar}\right), \qquad \text{con } q = \abs{\vect{p}'' - \vect{p}'}.
+  \end{align*}
+  (En el límite diagonal $\vect{p}'' \to \vect{p}'$, es decir $q \to 0$, usando $\lim_{q \to 0} \frac{\sin(qr'/\hbar)}{q} = \frac{r'}{\hbar}$, se recupera $\mel{\vect{p}'}{F(r)}{\vect{p}'} = \frac{1}{2\pi^2\hbar^3}\int_0^\infty \dd r' \, r'^2 F(r')$).
+
+  Finalmente, con este núcleo integral, la representación espectral explícita del operador radial $F(r)$ en el espacio de momentos se escribe como:
+  \[
+  F(r) = \iint_{\mathbb{R}^3 \times \mathbb{R}^3} \dd^3 p'' \, \dd^3 p' \left[ \frac{1}{2\pi^2 \hbar^2 \abs{\vect{p}'' - \vect{p}'}} \int_0^\infty \dd r' \, r' F(r') \sin\left(\frac{\abs{\vect{p}'' - \vect{p}'} r'}{\hbar}\right) \right] \ket{\vect{p}''}\bra{\vect{p}'}.
+  \]
+\end{enumerate}
+\end{resolucion}
+
+% ------------------------------------------------------------
+%  Problema 1.30
+% ------------------------------------------------------------
+\begin{enunciado}
+\begin{enumerate}
+  \item Sean $x$ y $p_x$ la coordenada y el momento lineal en una dimensión. Evalúe el corchete de Poisson clásico
+  \[
+  [x, F(p_x)]_{\text{clásico}}.
+  \]
+  \item Sean esta vez $x$ y $p_x$ los correspondientes operadores mecanocuánticos. Evalúe el conmutador
+  \[
+  \comm{x}{\exp\left(\frac{\ii p_x a}{\hbar}\right)}.
+  \]
+  \item Utilizando el resultado obtenido en (b), demuestre que
+  \[
+  \exp\left(\frac{\ii p_x a}{\hbar}\right)\ket{x'} \qquad (x\ket{x'} = x'\ket{x'})
+  \]
+  es un autoestado del operador coordenada $x$. ¿Cuál es el autovalor correspondiente?
+\end{enumerate}
+\end{enunciado}
+
+\begin{resolucion}
+\begin{enumerate}
+  \item \textbf{Evaluación del corchete de Poisson clásico:}
+
+  Dadas dos funciones dinámicas $f(x, p_x)$ y $g(x, p_x)$ de las variables canónicas conjugadas $(x, p_x)$ en una dimensión, el corchete de Poisson clásico se define como:
+  \[
+  [f, g]_{\text{clásico}} \equiv \frac{\partial f}{\partial x}\frac{\partial g}{\partial p_x} - \frac{\partial f}{\partial p_x}\frac{\partial g}{\partial x}.
+  \]
+
+  Tomando $f(x, p_x) = x$ y $g(x, p_x) = F(p_x)$, se tiene que $\frac{\partial x}{\partial x} = 1$, $\frac{\partial x}{\partial p_x} = 0$ y $\frac{\partial F(p_x)}{\partial x} = 0$. Sustituyendo en la definición anterior, obtenemos:
+  \[
+  [x, F(p_x)]_{\text{clásico}} = 1 \cdot \frac{\dd F(p_x)}{\dd p_x} - 0 \cdot 0 = \frac{\dd F(p_x)}{\dd p_x} \qquad \left(\text{o bien } \frac{\partial F}{\partial p_x}\right).
+  \]
+
+  \item \textbf{Evaluación del conmutador cuántico $\comm{x}{\exp\left(\frac{\ii p_x a}{\hbar}\right)}$:}
+
+  \textbf{Método 1: Regla de cuantización canónica de Dirac}
+
+  De acuerdo con la correspondencia canónica entre el corchete de Poisson clásico y el conmutador mecanocuántico (exacta siempre que uno de los operadores sea lineal en $x$ o $p_x$, evitando así ambigüedades de ordenamiento):
+  \[
+  [f, g]_{\text{clásico}} \longrightarrow \frac{1}{\ii\hbar}\comm{f}{g} \iff \comm{x}{F(p_x)} = \ii\hbar [x, F(p_x)]_{\text{clásico}} = \ii\hbar \frac{\dd F(p_x)}{\dd p_x}.
+  \]
+
+  Aplicando esta relación a la función operador $F(p_x) = \exp\left(\frac{\ii p_x a}{\hbar}\right)$, resulta directamente:
+  \[
+  \comm{x}{\exp\left(\frac{\ii p_x a}{\hbar}\right)} = \ii\hbar \frac{\partial}{\partial p_x} \exp\left(\frac{\ii p_x a}{\hbar}\right) = \ii\hbar \left(\frac{\ii a}{\hbar}\right) \exp\left(\frac{\ii p_x a}{\hbar}\right) = -a \exp\left(\frac{\ii p_x a}{\hbar}\right).
+  \]
+
+  \textbf{Método 2: Demostración algebraica directa mediante serie de Taylor}
+
+  Partiendo de la relación de conmutación canónica $\comm{x}{p_x} = \ii\hbar$, se demuestra por inducción matemática que $\comm{x}{p_x^n} = \ii\hbar n p_x^{n-1}$ para todo entero $n \geq 1$ (y $\comm{x}{I} = 0$ para $n = 0$). Desarrollando el operador exponencial en serie de potencias y usando la linealidad del conmutador:
+  \begin{align*}
+  \comm{x}{\exp\left(\frac{\ii p_x a}{\hbar}\right)} &= \sum_{n=0}^{\infty} \frac{1}{n!} \left(\frac{\ii a}{\hbar}\right)^n \comm{x}{p_x^n} = \sum_{n=1}^{\infty} \frac{1}{n!} \left(\frac{\ii a}{\hbar}\right)^n \bigl(\ii\hbar n p_x^{n-1}\bigr) \\
+  &= \ii\hbar \left(\frac{\ii a}{\hbar}\right) \sum_{n=1}^{\infty} \frac{1}{(n-1)!} \left(\frac{\ii a}{\hbar}\right)^{n-1} p_x^{n-1} = -a \exp\left(\frac{\ii p_x a}{\hbar}\right).
+  \end{align*}
+
+  \item \textbf{Autoestado de posición y autovalor correspondiente:}
+
+  Desarrollando el conmutador obtenido en el apartado (b):
+  \[
+  \comm{x}{\exp\left(\frac{\ii p_x a}{\hbar}\right)} = x \exp\left(\frac{\ii p_x a}{\hbar}\right) - \exp\left(\frac{\ii p_x a}{\hbar}\right) x = -a \exp\left(\frac{\ii p_x a}{\hbar}\right).
+  \]
+  Despejando el producto $x \exp\left(\frac{\ii p_x a}{\hbar}\right)$ para permutar el orden de ambos operadores:
+  \[
+  x \exp\left(\frac{\ii p_x a}{\hbar}\right) = \exp\left(\frac{\ii p_x a}{\hbar}\right) (x - a).
+  \]
+
+  Hacemos actuar ahora el operador coordenada $x$ sobre el ket $\exp\left(\frac{\ii p_x a}{\hbar}\right)\ket{x'}$ y utilizamos la ecuación de autovalores $x\ket{x'} = x'\ket{x'}$:
+  \begin{align*}
+  x \left[ \exp\left(\frac{\ii p_x a}{\hbar}\right)\ket{x'} \right] &= \exp\left(\frac{\ii p_x a}{\hbar}\right) (x - a)\ket{x'} \\
+  &= \exp\left(\frac{\ii p_x a}{\hbar}\right) (x' - a)\ket{x'} \\
+  &= (x' - a) \left[ \exp\left(\frac{\ii p_x a}{\hbar}\right)\ket{x'} \right].
+  \end{align*}
+
+  Dado que $p_x$ es hermítico y $a \in \mathbb{R}$, el operador $\exp\left(\frac{\ii p_x a}{\hbar}\right)$ es unitario y, por consiguiente, el ket transformado es no nulo. La igualdad anterior demuestra que $\exp\left(\frac{\ii p_x a}{\hbar}\right)\ket{x'}$ es un \textbf{autoestado del operador posición $x$} con \textbf{autovalor $(x' - a)$}.
+
+  \begin{nota}
+  Recordando que el operador de traslación espacial finita en una cantidad $\Delta x'$ viene dado por $\mathcal{T}(\Delta x') = \exp\left(-\frac{\ii p_x \Delta x'}{\hbar}\right)$, el operador $\exp\left(\frac{\ii p_x a}{\hbar}\right) = \mathcal{T}(-a)$ corresponde exactamente al \textbf{operador de traslación espacial con desplazamiento $\Delta x' = -a$}, verificándose $\exp\left(\frac{\ii p_x a}{\hbar}\right)\ket{x'} = \ket{x' - a}$.
+  \end{nota}
+\end{enumerate}
+\end{resolucion}
+
+% ------------------------------------------------------------
+%  Problema 1.31
+% ------------------------------------------------------------
+\begin{enunciado}
+\begin{enumerate}
+  \item En la p. 247, Gottfried (1966) afirma que
+  \[
+  \comm{x_i}{G(\vect{p})} = \ii\hbar \frac{\partial G}{\partial p_i}, \qquad
+  \comm{p_i}{F(\vect{x})} = -\ii\hbar \frac{\partial F}{\partial x_i}
+  \]
+  pueden «deducirse fácilmente» a partir de las relaciones de conmutación fundamentales para todas las funciones $F$ y $G$ que puedan expresarse como series de potencias en sus argumentos. Verifique esta afirmación.
+  \item Evalúe $\comm{x^2}{p^2}$. Compare su resultado con el corchete de Poisson clásico $[x^2, p^2]_{\text{clásico}}$.
+\end{enumerate}
+\end{enunciado}
+
+\begin{resolucion}
+\begin{enumerate}
+  \item \textbf{Deducción de los conmutadores a partir de las relaciones canónicas:}
+
+  Partimos de las relaciones de conmutación fundamentales entre los operadores de posición $x_i$ y momento $p_j$ ($i, j \in \{x, y, z\}$):
+  \[
+  \comm{x_i}{p_j} = \ii\hbar \delta_{ij}, \qquad \comm{x_i}{x_j} = 0, \qquad \comm{p_i}{p_j} = 0.
+  \]
+
+  \textbf{Lema previo (inducción sobre el exponente $n$):} Demostremos primero que para todo entero $n \geq 1$ se cumple
+  \[
+  \comm{x_i}{p_j^n} = \ii\hbar n \delta_{ij} p_j^{n-1} \qquad (\text{y } \comm{x_i}{I} = 0 \text{ para } n = 0).
+  \]
+  \begin{itemize}
+    \item \textbf{Caso base ($n = 1$):} $\comm{x_i}{p_j^1} = \comm{x_i}{p_j} = \ii\hbar \delta_{ij}$, que coincide con la relación canónica fundamental.
+    \item \textbf{Hipótesis de inducción ($n - 1$):} Suponemos válido para $n - 1 \geq 1$ que
+    \[
+    \comm{x_i}{p_j^{n-1}} = \ii\hbar(n - 1)\delta_{ij} p_j^{n-2} \iff x_i p_j^{n-1} = p_j^{n-1} x_i + \ii\hbar(n - 1)\delta_{ij} p_j^{n-2}.
+    \]
+    \item \textbf{Paso inductivo ($n$):} Evaluamos $\comm{x_i}{p_j^n}$ aplicando la hipótesis de inducción:
+    \begin{align*}
+    \comm{x_i}{p_j^n} &= x_i p_j^n - p_j^n x_i = \bigl(x_i p_j^{n-1}\bigr)p_j - p_j^n x_i \\
+    &= \Bigl[ p_j^{n-1} x_i + \ii\hbar(n - 1)\delta_{ij} p_j^{n-2} \Bigr] p_j - p_j^n x_i \\
+    &= \ii\hbar(n - 1)\delta_{ij} p_j^{n-1} + p_j^{n-1}(x_i p_j - p_j x_i) \\
+    &= \ii\hbar(n - 1)\delta_{ij} p_j^{n-1} + p_j^{n-1}(\ii\hbar\delta_{ij}) = \ii\hbar n \delta_{ij} p_j^{n-1}.
+    \end{align*}
+  \end{itemize}
+  Queda así probada la fórmula para todo $n \in \mathbb{N}$ (nótese que si $i \neq j$, entonces $\delta_{ij} = 0$ y $\comm{x_i}{p_j^n} = 0$).
+
+  \textbf{Demostración de $\comm{x_i}{G(\vect{p})} = \ii\hbar \frac{\partial G}{\partial p_i}$:}
+  Dado que las componentes del momento conmutan entre sí ($\comm{p_i}{p_j} = 0$), cualquier función $G(\vect{p}) = G(p_x, p_y, p_z)$ desarrollable en serie de potencias admite una expansión multinomial sin ambigüedad de ordenamiento:
+  \[
+  G(\vect{p}) = \sum_{n,m,l=0}^{\infty} c_{nml} \, p_x^n p_y^m p_z^l, \qquad \text{con } c_{nml} = \frac{1}{n!\,m!\,l!} \left. \frac{\partial^{n+m+l} G}{\partial p_x^n \partial p_y^m \partial p_z^l} \right|_{\vect{p}=\vect{0}}.
+  \]
+
+  Por linealidad del conmutador y usando la identidad de Leibniz $\comm{A}{BC} = \comm{A}{B}C + B\comm{A}{C}$, evaluamos el conmutador para la primera componente ($i = x$). Como $x$ conmuta con $p_y^m$ y $p_z^l$, dichos factores salen directamente del conmutador:
+  \begin{align*}
+  \comm{x}{G(\vect{p})} &= \sum_{n,m,l=0}^{\infty} c_{nml} \comm{x}{p_x^n p_y^m p_z^l} = \sum_{n,m,l=0}^{\infty} c_{nml} \comm{x}{p_x^n} p_y^m p_z^l \\
+  &= \sum_{n=1}^{\infty} \sum_{m,l=0}^{\infty} c_{nml} \bigl(\ii\hbar n p_x^{n-1}\bigr) p_y^m p_z^l \\
+  &= \ii\hbar \frac{\partial}{\partial p_x} \left( \sum_{n,m,l=0}^{\infty} c_{nml} \, p_x^n p_y^m p_z^l \right) = \ii\hbar \frac{\partial G(\vect{p})}{\partial p_x}.
+  \end{align*}
+  Procediendo de manera completamente análoga para $i = y$ e $i = z$, se obtiene para cualquier componente $i \in \{x, y, z\}$:
+  \[
+  \comm{x_i}{G(\vect{p})} = \ii\hbar \frac{\partial G(\vect{p})}{\partial p_i}.
+  \]
+
+  \textbf{Demostración de $\comm{p_i}{F(\vect{x})} = -\ii\hbar \frac{\partial F}{\partial x_i}$:}
+  Observemos que la relación fundamental $\comm{p_i}{x_j} = -\comm{x_j}{p_i} = -\ii\hbar \delta_{ij}$ tiene exactamente la misma estructura algebraica que $\comm{x_i}{p_j} = \ii\hbar\delta_{ij}$, intercambiando los papeles de $x_i \leftrightarrow p_i$ y sustituyendo $\ii\hbar \to -\ii\hbar$. Por inducción análoga se cumple $\comm{p_i}{x_j^n} = -\ii\hbar n \delta_{ij} x_j^{n-1}$. Expandiendo $F(\vect{x}) = \sum_{n,m,l=0}^{\infty} d_{nml} \, x^n y^m z^l$ y aplicando el mismo razonamiento término a término, se concluye:
+  \[
+  \comm{p_i}{F(\vect{x})} = -\ii\hbar \frac{\partial F(\vect{x})}{\partial x_i}.
+  \]
+
+  \item \textbf{Evaluación de $\comm{x^2}{p^2}$ y comparación con el corchete de Poisson clásico:}
+
+  Utilizando la identidad de Leibniz $\comm{AB}{C} = A\comm{B}{C} + \comm{A}{C}B$ junto con el resultado del apartado (a) para $G(p) = p^2$, es decir, $\comm{x}{p^2} = \ii\hbar \frac{\partial(p^2)}{\partial p} = 2\ii\hbar p$, obtenemos directamente:
+  \[
+  \comm{x^2}{p^2} = x\comm{x}{p^2} + \comm{x}{p^2}x = x(2\ii\hbar p) + (2\ii\hbar p)x = 2\ii\hbar(xp + px).
+  \]
+  (Nota: En tres dimensiones, con $\vect{x}^2 = \sum_i x_i^2$ y $\vect{p}^2 = \sum_j p_j^2$, como $\comm{x_i^2}{p_j^2} = 0$ para $i \neq j$, la suma sobre las tres coordenadas da $\comm{\vect{x}^2}{\vect{p}^2} = 2\ii\hbar(\vect{x}\cdot\vect{p} + \vect{p}\cdot\vect{x})$).
+
+  \textbf{Comparación con el corchete de Poisson clásico:}
+  Por definición del corchete de Poisson en una dimensión:
+  \[
+  [x^2, p^2]_{\text{clásico}} = \frac{\partial(x^2)}{\partial x}\frac{\partial(p^2)}{\partial p} - \frac{\partial(x^2)}{\partial p}\frac{\partial(p^2)}{\partial x} = (2x)(2p) - 0 = 4xp.
+  \]
+
+  Si aplicásemos de forma ingenua la regla de cuantización canónica $[f, g]_{\text{clásico}} \to \frac{1}{\ii\hbar}\comm{f}{g}$ sin atender al orden de los operadores, obtendríamos $\ii\hbar [x^2, p^2]_{\text{clásico}} = 4\ii\hbar xp$. Sin embargo, dicho operador no es antihermítico, mientras que el conmutador de dos observables hermíticos ($x^2$ y $p^2$) debe ser necesariamente antihermítico ($\comm{x^2}{p^2}^\dagger = -\comm{x^2}{p^2}$).
+
+  El cálculo cuántico exacto resuelve esta ambigüedad sustituyendo el producto clásico $xp$ por su versión simetrizada (ordenamiento de Weyl) $\frac{1}{2}(xp + px)$:
+  \[
+  \comm{x^2}{p^2} = 4\ii\hbar \left(\frac{xp + px}{2}\right) = 4\ii\hbar xp + 2\hbar^2,
+  \]
+  donde en la última igualdad se ha usado $px = xp - \ii\hbar$. En el límite clásico ($\hbar \to 0$, en el que $x$ y $p$ conmutan), ambas expresiones coinciden: $\comm{x^2}{p^2} \to \ii\hbar [x^2, p^2]_{\text{clásico}}$.
+\end{enumerate}
+\end{resolucion}
+
+% ------------------------------------------------------------
+%  Problema 1.32
+% ------------------------------------------------------------
+\begin{enunciado}
+El operador de traslación para un desplazamiento espacial finito viene dado por:
+\[
+\mathcal{T}(\vect{l}) = \exp\left(\frac{-\ii \vect{p} \cdot \vect{l}}{\hbar}\right),
+\]
+donde $\vect{p}$ es el operador momento.
+\begin{enumerate}
+  \item Evalúe
+  \[
+  \comm{x_i}{\mathcal{T}(\vect{l})}.
+  \]
+  \item Utilizando (a) (o de otro modo), demuestre cómo cambia el valor esperado $\ev{\vect{x}}$ bajo una traslación.
+\end{enumerate}
+\end{enunciado}
+
+\begin{resolucion}
+\begin{enumerate}
+  \item \textbf{Evaluación del conmutador $\comm{x_i}{\mathcal{T}(\vect{l})}$:}
+
+  Este cálculo es análogo al del apartado (b) del Problema 1.30. Utilizando la identidad demostrada en el Problema 1.31 para cualquier función analítica $G(\vect{p})$ desarrollable en serie de potencias,
+  \[
+  \comm{x_i}{G(\vect{p})} = \ii\hbar \frac{\partial G(\vect{p})}{\partial p_i},
+  \]
+  y tomando $G(\vect{p}) = \mathcal{T}(\vect{l}) = \exp\left(-\frac{\ii \vect{p}\cdot\vect{l}}{\hbar}\right) = \exp\left(-\frac{\ii}{\hbar}\sum_{j=1}^3 p_j l_j\right)$, donde $\vect{l} = (l_1, l_2, l_3) \in \mathbb{R}^3$ es un vector constante, obtenemos directamente:
+  \[
+  \comm{x_i}{\mathcal{T}(\vect{l})} = \ii\hbar \frac{\partial}{\partial p_i} \exp\left(\frac{-\ii \vect{p} \cdot \vect{l}}{\hbar}\right) = \ii\hbar \left(-\frac{\ii l_i}{\hbar}\right) \exp\left(\frac{-\ii \vect{p} \cdot \vect{l}}{\hbar}\right) = l_i \mathcal{T}(\vect{l}).
+  \]
+
+  \item \textbf{Transformación del valor esperado $\ev{\vect{x}}$ bajo una traslación:}
+
+  Dado que el operador momento es hermítico ($\vect{p}^\dagger = \vect{p}$) y $\vect{l}$ es un vector real, el operador de traslación $\mathcal{T}(\vect{l})$ es \textbf{unitario}:
+  \[
+  \mathcal{T}^\dagger(\vect{l}) = \exp\left(\frac{\ii \vect{p}^\dagger \cdot \vect{l}}{\hbar}\right) = \exp\left(\frac{\ii \vect{p} \cdot \vect{l}}{\hbar}\right) = \mathcal{T}(-\vect{l}) = \mathcal{T}^{-1}(\vect{l}) \implies \mathcal{T}^\dagger(\vect{l})\mathcal{T}(\vect{l}) = I.
+  \]
+
+  Cuando el sistema físico se somete a una traslación espacial finita $\ket{\alpha} \mapsto \ket{\alpha'} \equiv \mathcal{T}(\vect{l})\ket{\alpha}$, el estado trasladado conserva la normalización ($\braket{\alpha'}{\alpha'} = \mel{\alpha}{\mathcal{T}^\dagger(\vect{l})\mathcal{T}(\vect{l})}{\alpha} = \braket{\alpha}{\alpha} = 1$), y el valor esperado de cualquier observable $A$ en el nuevo estado viene dado por la transformación unitaria:
+  \[
+  \ev{A}' \equiv \mel{\alpha'}{A}{\alpha'} = \mel{\alpha}{\mathcal{T}^\dagger(\vect{l}) A \mathcal{T}(\vect{l})}{\alpha}.
+  \]
+
+  \textbf{Método 1: A partir del conmutador obtenido en (a)}
+
+  Multiplicamos por la izquierda el conmutador $\comm{x_i}{\mathcal{T}(\vect{l})} = l_i \mathcal{T}(\vect{l})$ por $\mathcal{T}^\dagger(\vect{l})$ y desarrollamos ambos miembros usando la unitariedad de $\mathcal{T}(\vect{l})$:
+  \begin{align*}
+  \mathcal{T}^\dagger(\vect{l})\comm{x_i}{\mathcal{T}(\vect{l})} &= \mathcal{T}^\dagger(\vect{l}) x_i \mathcal{T}(\vect{l}) - \mathcal{T}^\dagger(\vect{l})\mathcal{T}(\vect{l}) x_i = \mathcal{T}^\dagger(\vect{l}) x_i \mathcal{T}(\vect{l}) - x_i, \\
+  \mathcal{T}^\dagger(\vect{l})\comm{x_i}{\mathcal{T}(\vect{l})} &= \mathcal{T}^\dagger(\vect{l})\bigl(l_i \mathcal{T}(\vect{l})\bigr) = l_i \mathcal{T}^\dagger(\vect{l})\mathcal{T}(\vect{l}) = l_i I.
+  \end{align*}
+  Igualando ambas expresiones, obtenemos la ley de transformación del operador posición bajo traslaciones:
+  \[
+  \mathcal{T}^\dagger(\vect{l}) x_i \mathcal{T}(\vect{l}) = x_i + l_i I.
+  \]
+
+  Tomando ahora el valor esperado en el estado normalizado $\ket{\alpha}$, se obtiene para cada componente cartesiana $i \in \{1, 2, 3\}$:
+  \begin{align*}
+    \ev{x_i}' & = \mel{\alpha'}{x_i}{\alpha'} = \mel{\alpha}{\mathcal{T}^\dagger(\vect{l}) x_i \mathcal{T}(\vect{l})}{\alpha} = \mel{\alpha}{(x_i + l_i)}{\alpha} =\\
+    & = \mel{\alpha}{x_i}{\alpha} + l_i \braket{\alpha}{\alpha} = \ev{x_i} + l_i.
+  \end{align*}
+  Reuniendo las tres componentes en forma vectorial, el valor esperado de la posición se desplaza exactamente en el vector $\vect{l}$:
+  \[
+  \ev{\vect{x}} \longrightarrow \ev{\vect{x}}' = \ev{\vect{x}} + \vect{l}.
+  \]
+
+  \textbf{Método 2: Mediante la identidad de Baker-Campbell-Hausdorff}
+
+  Aplicando la expansión de Hadamard $e^B A e^{-B} = A + \comm{B}{A} + \frac{1}{2!}\comm{B}{\comm{B}{A}} + \dots$ con $B = \frac{\ii \vect{p}\cdot\vect{l}}{\hbar}$ y $A = x_i$, observamos que el primer conmutador es un múltiplo de la identidad:
+  \[
+  \comm{\frac{\ii \vect{p}\cdot\vect{l}}{\hbar}}{x_i} = \frac{\ii}{\hbar}\sum_{j=1}^3 l_j \comm{p_j}{x_i} = \frac{\ii}{\hbar}\sum_{j=1}^3 l_j (-\ii\hbar \delta_{ij}) = l_i I,
+  \]
+  por lo que todos los conmutadores anidados de orden superior se anulan idénticamente. Se recupera así de inmediato $\mathcal{T}^\dagger(\vect{l}) x_i \mathcal{T}(\vect{l}) = x_i + l_i I$ y, en consecuencia, $\ev{\vect{x}}' = \ev{\vect{x}} + \vect{l}$.
+\end{enumerate}
+\end{resolucion}
+
+% ------------------------------------------------------------
+%  Problema 1.33
+% ------------------------------------------------------------
+\begin{enunciado}
+En el texto principal analizamos el efecto de $\mathcal{T}(\dd\vect{x}')$ sobre los autokets de posición y momento y sobre un ket de estado más general $\ket{\alpha}$. También podemos estudiar el comportamiento de los valores esperados $\ev{\vect{x}}$ y $\ev{\vect{p}}$ bajo una traslación infinitesimal. Utilizando únicamente las ecuaciones (1.207), (1.227) y $\ket{\alpha} \to \mathcal{T}(\dd\vect{x}')\ket{\alpha}$, demuestre que $\ev{\vect{x}} \to \ev{\vect{x}} + \dd\vect{x}'$ y $\ev{\vect{p}} \to \ev{\vect{p}}$ bajo una traslación infinitesimal.
+\end{enunciado}
+
+\begin{resolucion}
+Partimos de las relaciones fundamentales que caracterizan al operador de traslación infinitesimal $\mathcal{T}(\dd\vect{x}')$:
+\begin{align}
+\comm{\vect{x}}{\mathcal{T}(\dd\vect{x}')} &= \dd\vect{x}', \tag{1.207} \\
+\comm{\vect{p}}{\mathcal{T}(\dd\vect{x}')} &= 0, \tag{1.227}
+\end{align}
+donde en notación vectorial $\comm{\vect{x}}{\mathcal{T}(\dd\vect{x}')} = \dd\vect{x}'$ significa componente a componente 
+\[
+\comm{x_i}{\mathcal{T}(\dd\vect{x}')} = \dd x'_i I\qquad (i = 1, 2, 3),
+\]
+siendo $I$ el operador identidad y $\dd\vect{x}'$ un desplazamiento infinitesimal constante.
+
+Bajo la traslación infinitesimal $\ket{\alpha} \to \ket{\alpha'} \equiv \mathcal{T}(\dd\vect{x}')\ket{\alpha}$, y recordando que $\mathcal{T}(\dd\vect{x}')$ es un operador \textbf{unitario} a primer orden en $\dd\vect{x}'$ ($\mathcal{T}^\dagger(\dd\vect{x}')\mathcal{T}(\dd\vect{x}') = I$, con $\mathcal{T}^\dagger(\dd\vect{x}') = I + \mathcal{O}(\abs{\dd\vect{x}'})$), el valor esperado de cualquier observable $A$ en un estado normalizado $\ket{\alpha}$ ($\braket{\alpha}{\alpha} = 1$) se transforma según:
+\[
+\ev{A} = \mel{\alpha}{A}{\alpha} \longrightarrow \ev{A}' = \mel{\alpha'}{A}{\alpha'} = \mel{\alpha}{\mathcal{T}^\dagger(\dd\vect{x}') A \mathcal{T}(\dd\vect{x}')}{\alpha}.
+\]
+
+\textbf{1. Transformación del valor esperado de la posición $\ev{\vect{x}}$}
+
+Multiplicamos por la izquierda la ecuación (1.207) por el operador adjunto $\mathcal{T}^\dagger(\dd\vect{x}')$ y desarrollamos el conmutador:
+\[
+\mathcal{T}^\dagger(\dd\vect{x}')\comm{\vect{x}}{\mathcal{T}(\dd\vect{x}')} = \mathcal{T}^\dagger(\dd\vect{x}')\vect{x}\mathcal{T}(\dd\vect{x}') - \mathcal{T}^\dagger(\dd\vect{x}')\mathcal{T}(\dd\vect{x}')\vect{x} = \mathcal{T}^\dagger(\dd\vect{x}')\vect{x}\mathcal{T}(\dd\vect{x}') - \vect{x}.
+\]
+Por otro lado, aplicando $\mathcal{T}^\dagger(\dd\vect{x}')$ al miembro derecho de (1.207) y conservando únicamente los términos de orden más bajo (primer orden) en el desplazamiento infinitesimal $\dd\vect{x}'$:
+\[
+\mathcal{T}^\dagger(\dd\vect{x}')(\dd\vect{x}' I) = \bigl[I + \mathcal{O}(\abs{\dd\vect{x}'})\bigr]\dd\vect{x}' = \dd\vect{x}' I + \mathcal{O}(\abs{\dd\vect{x}'}^2) \simeq \dd\vect{x}' I.
+\]
+Igualando ambos resultados y despejando el operador transformado, obtenemos:
+\[
+\mathcal{T}^\dagger(\dd\vect{x}')\vect{x}\mathcal{T}(\dd\vect{x}') = \vect{x} + \dd\vect{x}' I.
+\]
+
+Tomando ahora el valor esperado en el estado normalizado $\ket{\alpha}$, se deduce que bajo una traslación infinitesimal:
+\[
+\ev{\vect{x}}' = \mel{\alpha}{\mathcal{T}^\dagger(\dd\vect{x}')\vect{x}\mathcal{T}(\dd\vect{x}')}{\alpha} = \mel{\alpha}{(\vect{x} + \dd\vect{x}' I)}{\alpha} = \mel{\alpha}{\vect{x}}{\alpha} + \dd\vect{x}'\braket{\alpha}{\alpha} = \ev{\vect{x}} + \dd\vect{x}'.
+\]
+
+\textbf{2. Transformación del valor esperado del momento $\ev{\vect{p}}$}
+
+Procedemos de manera análoga multiplicando por la izquierda la ecuación (1.227) por $\mathcal{T}^\dagger(\dd\vect{x}')$:
+\[
+\mathcal{T}^\dagger(\dd\vect{x}')\comm{\vect{p}}{\mathcal{T}(\dd\vect{x}')} = \mathcal{T}^\dagger(\dd\vect{x}')\vect{p}\mathcal{T}(\dd\vect{x}') - \mathcal{T}^\dagger(\dd\vect{x}')\mathcal{T}(\dd\vect{x}')\vect{p} = \mathcal{T}^\dagger(\dd\vect{x}')\vect{p}\mathcal{T}(\dd\vect{x}') - \vect{p}.
+\]
+Como el miembro derecho de (1.227) es nulo, $\mathcal{T}^\dagger(\dd\vect{x}')(0) = 0$, se sigue inmediatamente que:
+\[
+\mathcal{T}^\dagger(\dd\vect{x}')\vect{p}\mathcal{T}(\dd\vect{x}') = \vect{p}.
+\]
+
+Evaluando el valor esperado en el estado $\ket{\alpha}$, resulta:
+\[
+\ev{\vect{p}}' = \mel{\alpha}{\mathcal{T}^\dagger(\dd\vect{x}')\vect{p}\mathcal{T}(\dd\vect{x}')}{\alpha} = \mel{\alpha}{\vect{p}}{\alpha} = \ev{\vect{p}}.
+\]
+
+En conclusión, bajo una traslación espacial infinitesimal $\ket{\alpha} \to \mathcal{T}(\dd\vect{x}')\ket{\alpha}$, los valores esperados cambian como:
+\[
+\ev{\vect{x}} \longrightarrow \ev{\vect{x}} + \dd\vect{x}', \qquad \ev{\vect{p}} \longrightarrow \ev{\vect{p}}.
+\]
+\end{resolucion}
+
+% ------------------------------------------------------------
+%  Problema 1.34
+% ------------------------------------------------------------
+\begin{enunciado}
+Partiendo de un operador momento $\vect{p}$ con autoestados $\ket{\vect{p}'}$, defina un operador de impulso (boost) infinitesimal $\mathcal{B}(\dd\vect{p}')$ que transforme un autoestado de momento en otro, es decir:
+\[
+\mathcal{B}(\dd\vect{p}')\ket{\vect{p}'} = \ket{\vect{p}' + \dd\vect{p}'}.
+\]
+Demuestre que la forma $\mathcal{B}(\dd\vect{p}') = 1 + \ii\vect{W} \cdot \dd\vect{p}'$, donde $\vect{W}$ es hermítico, satisface las propiedades de unitariedad, asociatividad e inversibilidad apropiadas para $\mathcal{B}(\dd\vect{p}')$. Utilice análisis dimensional para expresar $\vect{W}$ en términos del operador posición $\vect{x}$, y demuestre que el resultado satisface las relaciones de conmutación canónicas $\comm{x_i}{p_j} = \ii\hbar\delta_{ij}$. Deduzca una expresión para el elemento de matriz $\mel{\vect{p}'}{\vect{x}}{\alpha}$ en términos de una derivada respecto a $\vect{p}'$ de $\braket{\vect{p}'}{\alpha}$.
+\end{enunciado}
+
+\begin{resolucion}
+\subsubsection*{1. Propiedades algebraicas de $\mathcal{B}(\dd\vect{p}') = I + \ii\vect{W}\cdot\dd\vect{p}'$}
+
+Sea el operador de impulso infinitesimal $\mathcal{B}(\dd\vect{p}') = I + \ii\vect{W}\cdot\dd\vect{p}'$, donde $\dd\vect{p}' \in \mathbb{R}^3$ es un incremento infinitesimal de momento y $\vect{W} = (W_x, W_y, W_z)$ es un operador vectorial cuyas tres componentes cartesianas son hermíticas ($W_i^\dagger = W_i$). A primer orden en $\dd\vect{p}'$, se verifican las siguientes propiedades:
+
+\begin{itemize}
+  \item \textbf{Límite identidad ($\dd\vect{p}' \to \vect{0}$):}
+  \[
+  \mathcal{B}(\vect{0}) = I + \ii\vect{W}\cdot\vect{0} = I.
+  \]
+
+  \item \textbf{Unitariedad:} Calculamos $\mathcal{B}^\dagger(\dd\vect{p}')\mathcal{B}(\dd\vect{p}')$ utilizando la hermiticidad de $\vect{W}$ ($\vect{W}^\dagger = \vect{W}$) y despreciando los términos de segundo orden $\mathcal{O}(\abs{\dd\vect{p}'}^2)$:
+  \begin{align*}
+  \mathcal{B}^\dagger(\dd\vect{p}')\mathcal{B}(\dd\vect{p}') &= \bigl(I - \ii\vect{W}^\dagger\cdot\dd\vect{p}'\bigr)\bigl(I + \ii\vect{W}\cdot\dd\vect{p}'\bigr) \\
+  &= I + \ii\bigl(\vect{W} - \vect{W}^\dagger\bigr)\cdot\dd\vect{p}' + \bigl(\vect{W}\cdot\dd\vect{p}'\bigr)^2 \\
+  &= I + \mathcal{O}(\abs{\dd\vect{p}'}^2) \simeq I.
+  \end{align*}
+  Análogamente, $\mathcal{B}(\dd\vect{p}')\mathcal{B}^\dagger(\dd\vect{p}') \simeq I$, lo cual garantiza que el impulso conserva la normalización de los estados.
+
+  \item \textbf{Asociatividad (composición de impulsos sucesivos):} Aplicando dos impulsos infinitesimales $\dd\vect{p}'$ y $\dd\vect{p}''$ y despreciando los términos bilineales de segundo orden:
+  \begin{align*}
+  \mathcal{B}(\dd\vect{p}'')\mathcal{B}(\dd\vect{p}') &= \bigl(I + \ii\vect{W}\cdot\dd\vect{p}''\bigr)\bigl(I + \ii\vect{W}\cdot\dd\vect{p}'\bigr) \\
+  &= I + \ii\vect{W}\cdot(\dd\vect{p}'' + \dd\vect{p}') - \bigl(\vect{W}\cdot\dd\vect{p}''\bigr)\bigl(\vect{W}\cdot\dd\vect{p}'\bigr) \\
+  &= I + \ii\vect{W}\cdot(\dd\vect{p}'' + \dd\vect{p}') + \mathcal{O}(\dd p^2) \simeq \mathcal{B}(\dd\vect{p}'' + \dd\vect{p}'),
+  \end{align*}
+  en concordancia con $\mathcal{B}(\dd\vect{p}'')\mathcal{B}(\dd\vect{p}')\ket{\vect{p}'} = \mathcal{B}(\dd\vect{p}'')\ket{\vect{p}' + \dd\vect{p}'} = \ket{\vect{p}' + \dd\vect{p}' + \dd\vect{p}''}$.
+
+  \item \textbf{Inversibilidad:} El impulso opuesto $\mathcal{B}(-\dd\vect{p}')$ coincide a primer orden con el adjunto y el inverso de $\mathcal{B}(\dd\vect{p}')$:
+  \[
+  \mathcal{B}(-\dd\vect{p}') = I + \ii\vect{W}\cdot(-\dd\vect{p}') = I - \ii\vect{W}\cdot\dd\vect{p}' = \mathcal{B}^\dagger(\dd\vect{p}') = \mathcal{B}^{-1}(\dd\vect{p}'),
+  \]
+  puesto que $\mathcal{B}(\dd\vect{p}')\mathcal{B}(-\dd\vect{p}') = I + (\vect{W}\cdot\dd\vect{p}')^2 \simeq I$.
+\end{itemize}
+
+\subsubsection*{2. Análisis dimensional y expresión de $\vect{W}$}
+
+En $\mathcal{B}(\dd\vect{p}') = I + \ii\vect{W}\cdot\dd\vect{p}'$, el producto $\vect{W}\cdot\dd\vect{p}'$ debe ser adimensional, por lo que las dimensiones de $\vect{W}$ son las del inverso de un momento lineal:
+\[
+[\vect{W}] = [\vect{p}]^{-1} = \left(\frac{\mathsf{M}\mathsf{L}}{\mathsf{T}}\right)^{-1} = \frac{\mathsf{T}}{\mathsf{M}\mathsf{L}}.
+\]
+Para expresar $\vect{W}$ en términos del operador posición $\vect{x}$ ($[\vect{x}] = \mathsf{L}$), debemos dividirlo por una constante fundamental con dimensiones de acción ($\mathsf{M}\mathsf{L}^2\mathsf{T}^{-1}$), a saber, la constante reducida de Planck $\hbar$:
+\[
+\left[\frac{\vect{x}}{\hbar}\right] = \frac{\mathsf{L}}{\mathsf{M}\mathsf{L}^2\mathsf{T}^{-1}} = \frac{\mathsf{T}}{\mathsf{M}\mathsf{L}} = [\vect{W}].
+\]
+Identificamos por tanto $\vect{W} = \frac{\vect{x}}{\hbar}$ (que satisface $\vect{W}^\dagger = \vect{W}$ por ser $\vect{x}$ hermítico y $\hbar \in \mathbb{R}$), resultando:
+\[
+\mathcal{B}(\dd\vect{p}') = I + \frac{\ii \vect{x}\cdot\dd\vect{p}'}{\hbar}.
+\]
+
+\subsubsection*{3. Deducción de las relaciones de conmutación canónicas}
+
+Evaluamos la acción de los productos $\vect{p}\mathcal{B}(\dd\vect{p}')$ y $\mathcal{B}(\dd\vect{p}')\vect{p}$ sobre un autoestado arbitrario $\ket{\vect{p}'}$:
+\begin{align*}
+\vect{p}\mathcal{B}(\dd\vect{p}')\ket{\vect{p}'} &= \vect{p}\ket{\vect{p}' + \dd\vect{p}'} = (\vect{p}' + \dd\vect{p}')\ket{\vect{p}' + \dd\vect{p}'}, \\
+\mathcal{B}(\dd\vect{p}')\vect{p}\ket{\vect{p}'} &= \mathcal{B}(\dd\vect{p}')\vect{p}'\ket{\vect{p}'} = \vect{p}'\ket{\vect{p}' + \dd\vect{p}'}.
+\end{align*}
+Restando ambas expresiones y conservando únicamente términos de primer orden en $\dd\vect{p}'$:
+\[
+\comm{\vect{p}}{\mathcal{B}(\dd\vect{p}')}\ket{\vect{p}'} = \dd\vect{p}'\ket{\vect{p}' + \dd\vect{p}'} = \dd\vect{p}'\bigl(I + \mathcal{O}(\abs{\dd\vect{p}'})\bigr)\ket{\vect{p}'} \simeq \dd\vect{p}'\ket{\vect{p}'}.
+\]
+Dado que los autoestados $\{\ket{\vect{p}'}\}$ forman una base completa, obtenemos la identidad operacional:
+\[
+\comm{\vect{p}}{\mathcal{B}(\dd\vect{p}')} = \dd\vect{p}' I.
+\]
+
+Sustituyendo $\mathcal{B}(\dd\vect{p}') = I + \frac{\ii \vect{x}\cdot\dd\vect{p}'}{\hbar}$ y usando $\comm{\vect{p}}{I} = 0$:
+\[
+\comm{\vect{p}}{I + \frac{\ii \vect{x}\cdot\dd\vect{p}'}{\hbar}} = \frac{\ii}{\hbar}\comm{\vect{p}}{\vect{x}\cdot\dd\vect{p}'} = \dd\vect{p}' I.
+\]
+Escribiendo esta relación en componentes cartesianas ($i, j \in \{1, 2, 3\}$) y eligiendo un desplazamiento infinitesimal puro a lo largo del eje $j$-ésimo, $\dd\vect{p}' = \dd p'_j \hat{\vect{e}}_j$:
+\[
+\frac{\ii}{\hbar}\comm{p_i}{x_j}\dd p'_j = \delta_{ij}\dd p'_j I \implies \comm{p_i}{x_j} = \frac{\hbar}{\ii}\delta_{ij} = -\ii\hbar\delta_{ij}.
+\]
+Por antisimetría del conmutador ($\comm{x_i}{p_j} = -\comm{p_j}{x_i}$), recuperamos exactamente las relaciones de conmutación canónicas:
+\[
+\comm{x_i}{p_j} = \ii\hbar\delta_{ij}.
+\]
+
+\subsubsection*{4. Representación de momentos del operador posición $\mel{\vect{p}'}{\vect{x}}{\alpha}$}
+
+Expandimos un ket arbitrario $\ket{\alpha}$ en la base continua de momentos mediante la relación de cierre $I = \int_{\mathbb{R}^3} \dd^3 p'' \, \ket{\vect{p}''}\bra{\vect{p}''}$ y aplicamos el operador $\mathcal{B}(\dd\vect{p}') = I + \frac{\ii\vect{x}\cdot\dd\vect{p}'}{\hbar}$:
+\begin{align*}
+\left(I + \frac{\ii \vect{x}\cdot\dd\vect{p}'}{\hbar}\right)\ket{\alpha} &= \int_{\mathbb{R}^3} \dd^3 p'' \, \mathcal{B}(\dd\vect{p}')\ket{\vect{p}''}\braket{\vect{p}''}{\alpha} \\
+&= \int_{\mathbb{R}^3} \dd^3 p'' \, \ket{\vect{p}'' + \dd\vect{p}'}\braket{\vect{p}''}{\alpha}.
+\end{align*}
+Realizando el cambio de variable de integración $\tilde{\vect{p}} = \vect{p}'' + \dd\vect{p}'$ ($\dd^3\tilde{p} = \dd^3 p''$) y renombrando nuevamente la variable muda $\tilde{\vect{p}} \to \vect{p}''$:
+\[
+\left(I + \frac{\ii \vect{x}\cdot\dd\vect{p}'}{\hbar}\right)\ket{\alpha} = \int_{\mathbb{R}^3} \dd^3 p'' \, \ket{\vect{p}''}\braket{\vect{p}'' - \dd\vect{p}'}{\alpha}.
+\]
+
+Desarrollamos la función de onda en momentos $\braket{\vect{p}'' - \dd\vect{p}'}{\alpha}$ en serie de Taylor a primer orden en $\dd\vect{p}'$:
+\[
+\braket{\vect{p}'' - \dd\vect{p}'}{\alpha} = \braket{\vect{p}''}{\alpha} - \dd\vect{p}' \cdot \vect{\nabla}_{p''}\braket{\vect{p}''}{\alpha} + \mathcal{O}(\abs{\dd\vect{p}'}^2),
+\]
+donde $\vect{\nabla}_{p''} = \left(\frac{\partial}{\partial p''_x}, \frac{\partial}{\partial p''_y}, \frac{\partial}{\partial p''_z}\right)$. Sustituyendo en la integral y reconociendo $\int_{\mathbb{R}^3} \dd^3 p''\,\ket{\vect{p}''}\braket{\vect{p}''}{\alpha} = \ket{\alpha}$:
+\[
+\ket{\alpha} + \frac{\ii}{\hbar}(\vect{x}\cdot\dd\vect{p}')\ket{\alpha} = \ket{\alpha} - \int_{\mathbb{R}^3} \dd^3 p'' \, \ket{\vect{p}''}\bigl(\dd\vect{p}' \cdot \vect{\nabla}_{p''}\braket{\vect{p}''}{\alpha}\bigr).
+\]
+Cancelando $\ket{\alpha}$ en ambos miembros, multiplicando por $-\ii\hbar$ y teniendo en cuenta que la igualdad se cumple para cualquier dirección arbitraria de $\dd\vect{p}'$, se obtiene:
+\[
+\vect{x}\ket{\alpha} = \int_{\mathbb{R}^3} \dd^3 p'' \, \ket{\vect{p}''}\bigl(\ii\hbar\vect{\nabla}_{p''}\braket{\vect{p}''}{\alpha}\bigr).
+\]
+
+Finalmente, proyectando por la izquierda con el autobra de momento $\bra{\vect{p}'}$ y empleando la ortonormalidad continua $\braket{\vect{p}'}{\vect{p}''} = \delta^{(3)}(\vect{p}' - \vect{p}'')$:
+\begin{align*}
+\mel{\vect{p}'}{\vect{x}}{\alpha} &= \int_{\mathbb{R}^3} \dd^3 p'' \, \braket{\vect{p}'}{\vect{p}''}\bigl(\ii\hbar\vect{\nabla}_{p''}\braket{\vect{p}''}{\alpha}\bigr) \\
+&= \int_{\mathbb{R}^3} \dd^3 p'' \, \delta^{(3)}(\vect{p}' - \vect{p}'')\bigl(\ii\hbar\vect{\nabla}_{p''}\braket{\vect{p}''}{\alpha}\bigr) = \ii\hbar\vect{\nabla}_{p'}\braket{\vect{p}'}{\alpha},
+\end{align*}
+es decir, componente a componente:
+\[
+\mel{\vect{p}'}{x_i}{\alpha} = \ii\hbar\frac{\partial}{\partial p'_i}\braket{\vect{p}'}{\alpha} \qquad (i = x, y, z).
+\]
+
+\begin{nota}
+De forma análoga a las traslaciones espaciales finitas, un impulso (boost) finito $\Delta\vect{p}'$ se construye componiendo $N$ impulsos infinitesimales $\Delta\vect{p}'/N$ en el límite $N \to \infty$:
+\[
+\mathcal{B}(\Delta\vect{p}') = \lim_{N \to \infty} \left(I + \frac{\ii\vect{x}\cdot\Delta\vect{p}'}{N\hbar}\right)^N = \exp\left(\frac{\ii\vect{x}\cdot\Delta\vect{p}'}{\hbar}\right),
+\]
+el cual verifica $\mathcal{B}(\Delta\vect{p}')\ket{\vect{p}'} = \ket{\vect{p}' + \Delta\vect{p}'}$ (en pleno acuerdo con el Problema 1.30). Asimismo, tomando $\ket{\alpha} = \ket{\vect{p}''}$ en el resultado del apartado 4, se recupera el núcleo del operador posición en la representación de momentos: $\mel{\vect{p}'}{\vect{x}}{\vect{p}''} = \ii\hbar\vect{\nabla}_{p'}\delta^{(3)}(\vect{p}' - \vect{p}'')$.
+\end{nota}
+\end{resolucion}
+
+% ------------------------------------------------------------
+%  Problema 1.35
+% ------------------------------------------------------------
+\begin{enunciado}
+\begin{enumerate}
+  \item Verifique las ecuaciones (1.271a) y (1.271b) para el valor esperado de $p$ y $p^2$ a partir del paquete de ondas gaussiano (1.267).
+  \item Evalúe el valor esperado de $p$ y $p^2$ utilizando la función de onda en el espacio de momentos (1.274).
+\end{enumerate}
+\end{enunciado}
+
+\begin{resolucion}
+En los cálculos siguientes todas las integrales impropias se extienden sobre toda la recta real $(-\infty, +\infty)$ y emplearemos las integrales gaussianas estándar para $a > 0$:
+\[
+\int_{-\infty}^{\infty} e^{-a\xi^2}\,\dd\xi = \sqrt{\frac{\pi}{a}}, \qquad
+\int_{-\infty}^{\infty} \xi^2 e^{-a\xi^2}\,\dd\xi = -\frac{\dd}{\dd a}\left(\sqrt{\frac{\pi}{a}}\right) = \frac{\sqrt{\pi}}{2a^{3/2}}.
+\]
+
+  \subsubsection*{(a) Evaluación de $\ev{p}$ y $\ev{p^2}$ en la representación de posiciones}
+
+  La función de onda del paquete gaussiano $\ket{\alpha}$ en el espacio de posiciones viene dada por la ecuación (1.267):
+  \[
+  \psi(x') \equiv \braket{x'}{\alpha} = \frac{1}{\pi^{1/4}\sqrt{d}} \exp\left(\ii k x' - \frac{x'^2}{2d^2}\right),
+  \]
+  cuya densidad de probabilidad $\abs{\psi(x')}^2 = \frac{1}{d\sqrt{\pi}} e^{-x'^2/d^2}$ está normalizada a la unidad ($\int_{-\infty}^{\infty} \abs{\psi(x')}^2\,\dd x' = 1$).
+
+  \textbf{Cálculo de $\ev{p}$:} Insertamos la relación de cierre $I = \int_{-\infty}^{\infty} \dd x'\,\ket{x'}\bra{x'}$ y utilizamos la acción del operador momento en la base de posiciones, $\mel{x'}{p}{\alpha} = -\ii\hbar\frac{\dd}{\dd x'}\braket{x'}{\alpha}$:
+  \[
+  \ev{p} = \int_{-\infty}^{\infty} \dd x'\, \braket{\alpha}{x'}\mel{x'}{p}{\alpha} = -\ii\hbar \int_{-\infty}^{\infty} \dd x'\, \psi^*(x') \frac{\dd\psi(x')}{\dd x'}.
+  \]
+  Calculando la primera derivada espacial de $\psi(x')$:
+  \[
+  \frac{\dd\psi(x')}{\dd x'} = \left(\ii k - \frac{x'}{d^2}\right)\psi(x').
+  \]
+  Sustituyendo esta derivada en la integral del valor esperado:
+  \begin{align*}
+  \ev{p} &= -\ii\hbar \int_{-\infty}^{\infty} \dd x'\, \left(\ii k - \frac{x'}{d^2}\right)\abs{\psi(x')}^2 \\
+  &= \hbar k \int_{-\infty}^{\infty} \dd x'\, \abs{\psi(x')}^2 + \frac{\ii\hbar}{d^2} \int_{-\infty}^{\infty} \dd x'\, x'\abs{\psi(x')}^2.
+  \end{align*}
+  La primera integral es igual a $1$ por normalización. En la segunda integral, $\abs{\psi(x')}^2$ es una función par y $x'$ es impar, por lo que el integrando $x'\abs{\psi(x')}^2$ es impar sobre un intervalo simétrico y su integral se anula idénticamente. Obtenemos así la ecuación (1.271a):
+  \[
+  \ev{p} = \hbar k.
+  \]
+
+  \textbf{Cálculo de $\ev{p^2}$:} Empleando $\mel{x'}{p^2}{\alpha} = -\hbar^2 \frac{\dd^2}{\dd x'^2}\braket{x'}{\alpha}$, el valor esperado cuadrático es:
+  \[
+  \ev{p^2} = \int_{-\infty}^{\infty} \dd x'\, \braket{\alpha}{x'}\mel{x'}{p^2}{\alpha} = -\hbar^2 \int_{-\infty}^{\infty} \dd x'\, \psi^*(x') \frac{\dd^2\psi(x')}{\dd x'^2}.
+  \]
+  Integramos por partes tomando $u = \psi^*(x')$ y $\dd v = \frac{\dd^2\psi(x')}{\dd x'^2}\,\dd x'$:
+  \begin{align*}
+    \int_{-\infty}^{\infty} \dd x'\, \psi^*(x')\frac{\dd^2\psi(x')}{\dd x'^2} & = \left[\psi^*(x')\frac{\dd\psi(x')}{\dd x'}\right]_{-\infty}^{\infty} - \int_{-\infty}^{\infty} \dd x'\, \frac{\dd\psi^*(x')}{\dd x'}\frac{\dd\psi(x')}{\dd x'} =\\
+    & = -\int_{-\infty}^{\infty} \dd x'\, \abs{\frac{\dd\psi(x')}{\dd x'}}^2,
+  \end{align*}
+  donde el término de frontera se anula debido al decaimiento gaussiano de $\psi(x')$ y su derivada cuando $\abs{x'} \to \infty$. A partir de la primera derivada hallada anteriormente, calculamos su módulo al cuadrado:
+  \[
+  \abs{\frac{\dd\psi(x')}{\dd x'}}^2 = \abs{\ii k - \frac{x'}{d^2}}^2 \abs{\psi(x')}^2 = \left(k^2 + \frac{x'^2}{d^4}\right)\abs{\psi(x')}^2.
+  \]
+  Sustituyendo en $\ev{p^2}$ y aplicando la integral gaussiana con $a = 1/d^2$:
+  \begin{align*}
+  \ev{p^2} &= \hbar^2 \int_{-\infty}^{\infty} \dd x'\, \left(k^2 + \frac{x'^2}{d^4}\right)\abs{\psi(x')}^2 \\
+  &= \hbar^2 k^2 \int_{-\infty}^{\infty} \dd x'\, \abs{\psi(x')}^2 + \frac{\hbar^2}{d^5\sqrt{\pi}} \int_{-\infty}^{\infty} \dd x'\, x'^2 e^{-x'^2/d^2} \\
+  &= \hbar^2 k^2 (1) + \frac{\hbar^2}{d^5\sqrt{\pi}}\left(\frac{\sqrt{\pi}}{2}d^3\right) = \hbar^2 k^2 + \frac{\hbar^2}{2d^2},
+  \end{align*}
+  verificando así la ecuación (1.271b).
+
+  \subsubsection*{(b) Evaluación de $\ev{p}$ y $\ev{p^2}$ en la representación de momentos}
+
+  En el espacio de momentos, la función de onda del mismo estado $\ket{\alpha}$ viene dada por la ecuación (1.274):
+  \[
+  \phi(p') \equiv \braket{p'}{\alpha} = \sqrt{\frac{d}{\hbar\sqrt{\pi}}} \exp\left[-\frac{(p' - \hbar k)^2 d^2}{2\hbar^2}\right],
+  \]
+  con densidad de probabilidad $\abs{\phi(p')}^2 = \frac{d}{\hbar\sqrt{\pi}} \exp\left[-\frac{(p' - \hbar k)^2 d^2}{\hbar^2}\right]$.
+
+  Insertamos la relación de cierre $I = \int_{-\infty}^{\infty} \dd p'\,\ket{p'}\bra{p'}$ y utilizamos $p\ket{p'} = p'\ket{p'}$.
+
+  \textbf{Cálculo de $\ev{p}$:}
+  \begin{align*}
+    \ev{p} & = \int_{-\infty}^{\infty} \dd p'\, \braket{\alpha}{p'}\mel{p'}{p}{\alpha} = \int_{-\infty}^{\infty} \dd p'\, p' \abs{\phi(p')}^2 =\\
+    & = \frac{d}{\hbar\sqrt{\pi}} \int_{-\infty}^{\infty} \dd p'\, p' \exp\left[-\frac{(p' - \hbar k)^2 d^2}{\hbar^2}\right].
+  \end{align*}
+  Realizamos el cambio de variable $q = p' - \hbar k$ ($\dd q = \dd p'$):
+  \[
+  \ev{p} = \frac{d}{\hbar\sqrt{\pi}} \int_{-\infty}^{\infty} \dd q\, (q + \hbar k) \exp\left(-\frac{q^2 d^2}{\hbar^2}\right).
+  \]
+  La integral asociada al término $q$ se anula por paridad impar del integrando. Evaluando la segunda integral con $a = d^2/\hbar^2$:
+  \[
+  \ev{p} = \frac{d}{\hbar\sqrt{\pi}} (\hbar k) \sqrt{\frac{\pi\hbar^2}{d^2}} = \hbar k.
+  \]
+
+  \textbf{Cálculo de $\ev{p^2}$:}
+  \begin{align*}
+    \ev{p^2} & = \int_{-\infty}^{\infty} \dd p'\, \braket{\alpha}{p'}\mel{p'}{p^2}{\alpha} = \int_{-\infty}^{\infty} \dd p'\, p'^2 \abs{\phi(p')}^2 =\\
+    & = \frac{d}{\hbar\sqrt{\pi}} \int_{-\infty}^{\infty} \dd p'\, p'^2 \exp\left[-\frac{(p' - \hbar k)^2 d^2}{\hbar^2}\right].
+  \end{align*}
+  Aplicando nuevamente el cambio de variable $q = p' - \hbar k$:
+  \[
+  \ev{p^2} = \frac{d}{\hbar\sqrt{\pi}} \int_{-\infty}^{\infty} \dd q\, \bigl(q^2 + 2\hbar k q + \hbar^2 k^2\bigr) \exp\left(-\frac{q^2 d^2}{\hbar^2}\right).
+  \]
+  El término cruzado $2\hbar k q$ desaparece por ser una función impar integrada sobre $(-\infty, +\infty)$. Evaluando los dos términos pares restantes con $a = d^2/\hbar^2$:
+  \begin{align*}
+  \ev{p^2} &= \frac{d}{\hbar\sqrt{\pi}} \int_{-\infty}^{\infty} \dd q\, q^2 e^{-q^2 d^2/\hbar^2} + \hbar^2 k^2 \left[ \frac{d}{\hbar\sqrt{\pi}} \int_{-\infty}^{\infty} \dd q\, e^{-q^2 d^2/\hbar^2} \right] \\
+  &= \frac{d}{\hbar\sqrt{\pi}} \left(\frac{\sqrt{\pi}}{2}\frac{\hbar^3}{d^3}\right) + \hbar^2 k^2 (1) = \frac{\hbar^2}{2d^2} + \hbar^2 k^2.
+  \end{align*}
+
+\begin{nota}
+Ambos cálculos confirman la invariancia de los valores esperados frente al cambio de representación. A partir de estos resultados se obtiene la varianza en momentos $\ev{(\Delta p)^2} = \ev{p^2} - \ev{p}^2 = \frac{\hbar^2}{2d^2}$, que combinada con la varianza espacial $\ev{(\Delta x)^2} = \frac{d^2}{2}$ satura exactamente la desigualdad de Heisenberg, $\ev{(\Delta x)^2}\ev{(\Delta p)^2} = \frac{\hbar^2}{4}$, demostrando que el paquete de ondas gaussiano es un \textbf{estado de mínima incertidumbre}.
+\end{nota}
+\end{resolucion}
+
+% ------------------------------------------------------------
+%  Problema 1.36
+% ------------------------------------------------------------
+\begin{enunciado}
+\begin{enumerate}
+  \item Demuestre las siguientes relaciones:
+  \begin{enumerate}
+    \item[(i)] $\mel{p'}{x}{\alpha} = \ii\hbar \dfrac{\partial}{\partial p'} \braket{p'}{\alpha}$,
+    \item[(ii)] $\mel{\beta}{x}{\alpha} = \displaystyle\int \dd p' \, \phi_\beta^*(p') \ii\hbar \dfrac{\partial}{\partial p'} \phi_\alpha(p')$,
+  \end{enumerate}
+  donde $\phi_\alpha(p') = \braket{p'}{\alpha}$ y $\phi_\beta(p') = \braket{p'}{\beta}$ son las funciones de onda en el espacio de momentos.
+  \item ¿Cuál es el significado físico de
+  \[
+  \exp\left(\frac{\ii x \Xi}{\hbar}\right),
+  \]
+  donde $x$ es el operador posición y $\Xi$ es un número con dimensiones de momento? Justifique su respuesta.
+\end{enumerate}
+\end{enunciado}
+
+\begin{resolucion}
+\begin{enumerate}
+  \item \textbf{Representación de momentos del operador posición $x$:}
+
+  \begin{enumerate}
+    \item[(i)] Para determinar $\mel{p'}{x}{\alpha}$, evaluamos primero el núcleo continuo $\mel{p'}{x}{p''}$ pasando a la representación de posiciones mediante la relación de cierre $I = \int_{-\infty}^{\infty} \dd x'\,\ket{x'}\bra{x'}$ y utilizando $x\ket{x'} = x'\ket{x'}$:
+    \[
+    \mel{p'}{x}{p''} = \int_{-\infty}^{\infty} \dd x'\, \mel{p'}{x}{x'}\braket{x'}{p''} = \int_{-\infty}^{\infty} \dd x'\, x' \braket{p'}{x'}\braket{x'}{p''}.
+    \]
+    Sustituyendo las funciones de transformación entre posiciones y momentos en una dimensión,
+    \[
+    \braket{x'}{p''} = \frac{1}{\sqrt{2\pi\hbar}} \exp\left(\frac{\ii p'' x'}{\hbar}\right), \qquad
+    \braket{p'}{x'} = \braket{x'}{p'}^* = \frac{1}{\sqrt{2\pi\hbar}} \exp\left(-\frac{\ii p' x'}{\hbar}\right),
+    \]
+    obtenemos:
+    \[
+    \mel{p'}{x}{p''} = \frac{1}{2\pi\hbar} \int_{-\infty}^{\infty} \dd x'\, x' \exp\left[-\frac{\ii(p' - p'')x'}{\hbar}\right].
+    \]
+    Observando que $x' \exp\left[-\frac{\ii(p' - p'')x'}{\hbar}\right] = \ii\hbar \frac{\partial}{\partial p'} \exp\left[-\frac{\ii(p' - p'')x'}{\hbar}\right]$, extraemos el operador diferencial fuera de la integral (en sentido distribucional) y reconocemos la representación integral de la delta de Dirac $\delta(p' - p'') = \frac{1}{2\pi\hbar}\int_{-\infty}^{\infty} \dd x'\, \exp\left[-\frac{\ii(p' - p'')x'}{\hbar}\right]$:
+    \[
+    \mel{p'}{x}{p''} = \ii\hbar \frac{\partial}{\partial p'} \left\{ \frac{1}{2\pi\hbar} \int_{-\infty}^{\infty} \dd x'\, \exp\left[-\frac{\ii(p' - p'')x'}{\hbar}\right] \right\} = \ii\hbar \frac{\partial}{\partial p'}\delta(p' - p'').
+    \]
+
+    Insertamos ahora la relación de cierre en el espacio de momentos $I = \int_{-\infty}^{\infty} \dd p''\,\ket{p''}\bra{p''}$ en el elemento de matriz $\mel{p'}{x}{\alpha}$:
+    \begin{align*}
+    \mel{p'}{x}{\alpha} &= \int_{-\infty}^{\infty} \dd p''\, \mel{p'}{x}{p''}\braket{p''}{\alpha} \\
+    &= \int_{-\infty}^{\infty} \dd p''\, \left[\ii\hbar \frac{\partial}{\partial p'}\delta(p' - p'')\right] \braket{p''}{\alpha} \\
+    &= \ii\hbar \frac{\partial}{\partial p'} \int_{-\infty}^{\infty} \dd p''\, \delta(p' - p'')\braket{p''}{\alpha} = \ii\hbar \frac{\partial}{\partial p'}\braket{p'}{\alpha}.
+    \end{align*}
+
+    \item[(ii)] Para evaluar el elemento de matriz general $\mel{\beta}{x}{\alpha}$ entre dos estados arbitrarios $\ket{\alpha}$ y $\ket{\beta}$, insertamos la relación de cierre $I = \int_{-\infty}^{\infty} \dd p'\,\ket{p'}\bra{p'}$:
+    \[
+    \mel{\beta}{x}{\alpha} = \int_{-\infty}^{\infty} \dd p'\, \braket{\beta}{p'}\mel{p'}{x}{\alpha}.
+    \]
+    Identificando $\braket{\beta}{p'} = \braket{p'}{\beta}^* = \phi_\beta^*(p')$ y aplicando el resultado demostrado en (i), $\mel{p'}{x}{\alpha} = \ii\hbar \frac{\partial}{\partial p'}\phi_\alpha(p')$, se obtiene directamente:
+    \[
+    \mel{\beta}{x}{\alpha} = \int_{-\infty}^{\infty} \dd p'\, \phi_\beta^*(p') \ii\hbar \frac{\partial}{\partial p'}\phi_\alpha(p').
+    \]
+  \end{enumerate}
+
+  \item \textbf{Significado físico del operador $\exp\left(\frac{\ii x \Xi}{\hbar}\right)$:}
+
+  Definimos el operador $\mathcal{B}(\Xi) \equiv \exp\left(\frac{\ii x \Xi}{\hbar}\right)$, donde $\Xi \in \mathbb{R}$ tiene dimensiones de momento lineal. Su significado físico es el de \textbf{operador de traslación finita en el espacio de momentos} (o operador de impulso finito) por una cantidad $\Xi$; es decir, al actuar sobre un autoestado de momento $\ket{p'}$, desplaza su autovalor de $p'$ a $p' + \Xi$:
+  \[
+  \exp\left(\frac{\ii x \Xi}{\hbar}\right)\ket{p'} = \ket{p' + \Xi}.
+  \]
+
+  \textbf{Justificación matemática:}
+  \begin{itemize}
+    \item \textbf{Unitariedad:} Dado que el operador posición $x$ es hermítico ($x^\dagger = x$) y $\Xi$ es un parámetro real, $\mathcal{B}(\Xi)$ es unitario:
+    \[
+    \mathcal{B}^\dagger(\Xi)\mathcal{B}(\Xi) = \exp\left(-\frac{\ii x \Xi}{\hbar}\right)\exp\left(\frac{\ii x \Xi}{\hbar}\right) = I,
+    \]
+    lo que asegura que conserva el producto interno y la normalización de los estados físicos.
+
+    \item \textbf{Desplazamiento del autovalor de momento:} Aplicando la identidad de conmutación $\comm{p}{F(x)} = -\ii\hbar \frac{\partial F(x)}{\partial x}$ (demostrada en el Problema 1.31) a la función operador $F(x) = \exp\left(\frac{\ii x \Xi}{\hbar}\right)$, tenemos:
+    \[
+    \comm{p}{\exp\left(\frac{\ii x \Xi}{\hbar}\right)} = -\ii\hbar \frac{\partial}{\partial x}\exp\left(\frac{\ii x \Xi}{\hbar}\right) = -\ii\hbar \left(\frac{\ii\Xi}{\hbar}\right)\exp\left(\frac{\ii x \Xi}{\hbar}\right) = \Xi \exp\left(\frac{\ii x \Xi}{\hbar}\right).
+    \]
+    Despejando el producto $p\exp\left(\frac{\ii x \Xi}{\hbar}\right) = \exp\left(\frac{\ii x \Xi}{\hbar}\right)(p + \Xi)$ y haciéndolo actuar sobre un autoestado de momento $\ket{p'}$ ($p\ket{p'} = p'\ket{p'}$):
+    \begin{align*}
+    p \left[ \exp\left(\frac{\ii x \Xi}{\hbar}\right)\ket{p'} \right] &= \exp\left(\frac{\ii x \Xi}{\hbar}\right)(p + \Xi)\ket{p'} \\
+    &= \exp\left(\frac{\ii x \Xi}{\hbar}\right)(p' + \Xi)\ket{p'} = (p' + \Xi) \left[ \exp\left(\frac{\ii x \Xi}{\hbar}\right)\ket{p'} \right].
+    \end{align*}
+    Puesto que $\exp\left(\frac{\ii x \Xi}{\hbar}\right)\ket{p'}$ es no nulo (por ser $\mathcal{B}(\Xi)$ unitario) y satisface la ecuación de autovalores del operador $p$ con autovalor $p' + \Xi$, representa un autoestado de momento desplazado en $+\Xi$, es decir, $\ket{p' + \Xi}$ (con la convención estándar de fase).
+  \end{itemize}
+
+  \begin{nota}
+  Esta interpretación admite dos lecturas complementarias en ambas representaciones duales: en el espacio de momentos desplaza la función de onda como $\mel{p'}{\exp\left(\frac{\ii x \Xi}{\hbar}\right)}{\alpha} = \braket{p' - \Xi}{\alpha} = \phi_\alpha(p' - \Xi)$, mientras que en el espacio de posiciones multiplica la función de onda por un factor de onda plana $\mel{x'}{\exp\left(\frac{\ii x \Xi}{\hbar}\right)}{\alpha} = e^{\ii \Xi x' / \hbar}\psi_\alpha(x')$, añadiendo precisamente un momento $\Xi$ a cada componente espacial del estado.
+  \end{nota}
+\end{enumerate}
+\end{resolucion}

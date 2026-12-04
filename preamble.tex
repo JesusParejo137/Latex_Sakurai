@@ -16,6 +16,8 @@
 \usepackage{microtype}
 \usepackage{mathtools}
 \usepackage{bm}
+\usepackage{cancel}
+\usepackage{float}
 
 % Nombres en español: «Tema» en lugar de «Capítulo», «Índice» en lugar de «Índice general»
 \addto\captionsspanish{%
@@ -57,9 +59,9 @@
   \renewcommand{\headrulewidth}{0pt}%
 }
 
-% Qué se escribe en el encabezado
+% Qué se escribe en el encabezado (limpia la marca derecha para que no arrastre "Índice")
 \renewcommand{\chaptermark}[1]{%
-  \markboth{\chaptername\ \thechapter.\ #1}{\chaptername\ \thechapter.\ #1}}
+  \markboth{\chaptername\ \thechapter.\ #1}{}}
 \renewcommand{\sectionmark}[1]{\markright{\thesection.\ #1}}
 
 
@@ -90,15 +92,11 @@
 
 
 % ------------------------------------------------------------
-%  5. Entornos base: Enunciado, Resolución, Nota
-%     (sin colores ni recuadros; se distinguen por la tipografía)
-%     Uso:  \begin{enunciado} ... \end{enunciado}
-%           \begin{resolucion} ... \end{resolucion}   (sin tilde en el código)
-%           \begin{nota}       ... \end{nota}
+%  5. Entornos base:
 % ------------------------------------------------------------
 \usepackage{amsthm}
 
-\newtheoremstyle{enunciado}
+\newtheoremstyle{problema}
   {1.5ex plus .5ex minus .3ex}{1.5ex plus .5ex minus .3ex}
   {\normalfont}{0pt}{\bfseries}{.}{0.6em}{}
 
@@ -106,14 +104,38 @@
   {1.5ex plus .5ex minus .3ex}{1.5ex plus .5ex minus .3ex}
   {\normalfont}{0pt}{\itshape}{.}{0.6em}{}
 
+\newtheoremstyle{ejemplo}
+  {1.5ex plus .5ex minus .3ex}{1.5ex plus .5ex minus .3ex}
+  {\normalfont}{0pt}{\bfseries}{.}{0.6em}{}
+
 \newtheoremstyle{nota}
   {1.5ex plus .5ex minus .3ex}{1.5ex plus .5ex minus .3ex}
   {\normalfont\small}{0pt}{\scshape}{.}{0.6em}{}
 
-\theoremstyle{enunciado}\newtheorem*{enunciado}{Enunciado}
-\theoremstyle{resolucion}\newtheorem*{resolucion}{Resolución}
-\theoremstyle{nota}\newtheorem*{nota}{Nota}
+% Entorno problema numerado por tema (ej. Problema 1.1, Problema 1.2...)
+\theoremstyle{problema}
+\newtheorem{problema}{Problema}[chapter]
 
+% Alias 'enunciado' por compatibilidad
+\let\enunciado\problema
+\let\endenunciado\endproblema
+
+% Entorno resolución base y envoltorio con línea divisoria al final
+\theoremstyle{resolucion}
+\newtheorem*{resolucionBase}{Resolución}
+
+\newenvironment{resolucion}{%
+  \begin{resolucionBase}%
+}{%
+  \end{resolucionBase}%
+  \par\vspace{1.5ex}\noindent\rule{\textwidth}{0.4pt}\par\vspace{1.5ex}%
+}
+
+% Entorno ejemplo numerado por tema (ej. Ejemplo 1.1, Ejemplo 1.2...)
+\theoremstyle{ejemplo}
+\newtheorem{ejemplo}{Ejemplo}[chapter]
+
+\theoremstyle{nota}\newtheorem*{nota}{Nota}
 
 % ------------------------------------------------------------
 %  6. Listas, figuras y enlaces
@@ -153,6 +175,7 @@
 \DeclarePairedDelimiterX{\comm}[2]{[}{]}{#1,#2}            % conmutador
 \DeclarePairedDelimiterX{\acomm}[2]{\{}{\}}{#1,#2}         % anticonmutador
 
+\newcommand{\lambdabar}{{\mkern0.75mu\mathchar '26\mkern -9.75mu\lambda}}
 
 % ------------------------------------------------------------
 %  8. Portada (usa \title, \author y \date definidos en main.tex)
@@ -160,7 +183,7 @@
 \makeatletter
 \renewcommand{\maketitle}{%
   \begin{titlepage}
-    \setcounter{page}{1}%   La portada cuenta como página 1 (derecha)
+    \setcounter{page}{1}%    La portada cuenta como página 1 (derecha)
     \centering
     \vspace*{2cm}
     {\Huge\bfseries\@title\par}
