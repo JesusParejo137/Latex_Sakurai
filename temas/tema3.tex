@@ -1,0 +1,1954 @@
+\chapter*{Tema 3. Teoría del momento angular}
+\markboth{Tema 3. Teoría del momento angular}{Tema 3. Teoría del momento angular}
+\setcounter{chapter}{3}
+\setcounter{section}{0}
+\setcounter{problema}{0}
+\setcounter{ejemplo}{0}
+\addcontentsline{toc}{chapter}{Tema 3. Teoría del momento angular}
+
+\section{Sistemas de espín $\frac{1}{2}$ y rotaciones finitas}
+
+\subsection{Operador rotación para espín $\frac{1}{2}$}
+
+La dimensión mínima $N$ no trivial de un espacio de Hilbert en el que pueden realizarse las relaciones de conmutación del momento angular $\comm{J_i}{J_j} = \ii\hbar\,\epsilon_{ijk} J_k$ es $N = 2$. Como se comprobó en el Problema~1.10, tomando la base ortonormal $\{\ket{+}, \ket{-}\}$ de autoestados de $S_z$, los operadores de espín definidos mediante
+\begin{equation}\label{eq:spin12_operadores}
+\begin{aligned}
+S_x &= \frac{\hbar}{2}\bigl(\ket{+}\bra{-} + \ket{-}\bra{+}\bigr), \\
+S_y &= \frac{\ii\hbar}{2}\bigl(-\ket{+}\bra{-} + \ket{-}\bra{+}\bigr), \\
+S_z &= \frac{\hbar}{2}\bigl(\ket{+}\bra{+} - \ket{-}\bra{-}\bigr),
+\end{aligned}
+\end{equation}
+satisfacen exactamente las reglas de conmutación del momento angular $\comm{S_i}{S_j} = \ii\hbar\,\epsilon_{ijk} S_k$ (sustituyendo $J_k \to S_k$). Estos operadores describen un \textbf{sistema de espín $\frac{1}{2}$}. Aunque a priori nada obliga a que la naturaleza haga uso de esta realización bidimensional mínima, innumerables fenómenos experimentales —desde la espectroscopía atómica y el efecto Stern-Gerlach hasta la resonancia magnética nuclear— confirman que partículas fundamentales como electrones, protones y neutrones poseen precisamente espín $\frac{1}{2}$.
+
+\subsubsection*{1. Transformación de los valores esperados bajo rotaciones finitas}
+
+Para un operador genérico de momento angular $\vect{J}$, una rotación finita de ángulo $\phi$ alrededor del eje $z$ viene descrita por el operador unitario $\mathcal{D}_z(\phi) = \exp\left(-\frac{\ii J_z \phi}{\hbar}\right)$, bajo cuya acción el estado del sistema se transforma como $\ket{\alpha} \to \ket{\alpha}_R = \mathcal{D}_z(\phi)\ket{\alpha}$. Utilizando la fórmula de Baker-Campbell-Hausdorff para evaluar $\mathcal{D}_z^{\dagger}(\phi) J_x \mathcal{D}_z(\phi) = J_x\cos\phi - J_y\sin\phi$, y particularizando para el sistema de espín $\frac{1}{2}$ (donde $\mathcal{D}_z(\phi) = \exp\left(-\frac{\ii S_z \phi}{\hbar}\right)$, véase también el Problema~3.1), los valores esperados de las componentes de espín se transforman según:
+\begin{align}
+\ev{S_x} &\longrightarrow \prescript{}{R}{\mel{\alpha}{S_x}{\alpha}}_R = \mel{\alpha}{\mathcal{D}_z^{\dagger}(\phi) S_x \mathcal{D}_z(\phi)}{\alpha} = \ev{S_x}\cos\phi - \ev{S_y}\sin\phi, \label{eq:spin12_rot_sx} \\
+\ev{S_y} &\longrightarrow \prescript{}{R}{\mel{\alpha}{S_y}{\alpha}}_R = \mel{\alpha}{\mathcal{D}_z^{\dagger}(\phi) S_y \mathcal{D}_z(\phi)}{\alpha} = \ev{S_y}\cos\phi + \ev{S_x}\sin\phi, \label{eq:spin12_rot_sy} \\
+\ev{S_z} &\longrightarrow \prescript{}{R}{\mel{\alpha}{S_z}{\alpha}}_R = \mel{\alpha}{\mathcal{D}_z^{\dagger}(\phi) S_z \mathcal{D}_z(\phi)}{\alpha} = \ev{S_z}, \label{eq:spin12_rot_sz}
+\end{align}
+donde los valores esperados sin subíndice se evalúan respecto al estado original sin rotar $\ket{\alpha}$, y la invariancia de $\ev{S_z}$ se debe a que $\comm{S_z}{\mathcal{D}_z(\phi)} = 0$.
+
+Las relaciones~\eqref{eq:spin12_rot_sx}--\eqref{eq:spin12_rot_sz} demuestran que al aplicar el operador rotación sobre el ket de estado, el vector valor esperado $\ev{\vect{S}}$ gira alrededor del eje $z$ un ángulo $\phi$ exactamente igual que un vector clásico tridimensional. Para una rotación tridimensional arbitraria especificada por una matriz ortogonal $3\times 3$ $R$ ($\sum_l R_{kl} R_{ml} = \delta_{km}$, $\det R = +1$), se verifica de forma compacta:
+\begin{equation}\label{eq:spin12_rot_vector}
+\ev{S_k} \longrightarrow \sum_{l=1}^{3} R_{kl}\ev{S_l}.
+\end{equation}
+Más aún, dado que en la deducción solo intervienen las relaciones de conmutación del álgebra de momento angular, esta propiedad se cumple para cualquier conjunto de generadores $\vect{J}$:
+\begin{equation}\label{eq:j_rot_vector}
+\ev{J_k} \longrightarrow \sum_{l=1}^{3} R_{kl}\ev{J_l},
+\end{equation}
+y, como se mostrará más adelante, define el comportamiento general de todo operador vectorial.
+
+\subsubsection*{2. Comportamiento espinorial del ket de estado}
+
+Aunque los valores esperados de $\vect{S}$ se comportan como vectores clásicos bajo rotaciones, la acción directa del operador rotación sobre el vector de estado $\ket{\alpha}$ exhibe una propiedad puramente cuántica sin análogo clásico. Expandiendo un ket arbitrario $\ket{\alpha}$ en la base de autoestados de $S_z$,
+\[
+\ket{\alpha} = \ket{+}\braket{+}{\alpha} + \ket{-}\braket{-}{\alpha},
+\]
+y aplicando el operador rotación $\mathcal{D}_z(\phi) = \exp\left(-\frac{\ii S_z \phi}{\hbar}\right)$ (recordando que $S_z\ket{\pm} = \pm\frac{\hbar}{2}\ket{\pm}$), obtenemos:
+\begin{equation}\label{eq:spin12_ket_rot}
+\ket{\alpha}_{R_z(\phi)} = \exp\left(-\frac{\ii S_z \phi}{\hbar}\right)\ket{\alpha} = e^{-\ii\phi/2}\ket{+}\braket{+}{\alpha} + e^{+\ii\phi/2}\ket{-}\braket{-}{\alpha}.
+\end{equation}
+
+La aparición del \textbf{semiángulo} $\phi/2$ en los factores de fase tiene una consecuencia fundamental. Si efectuamos una rotación completa de $360^{\circ}$ ($\phi = 2\pi$) alrededor del eje $z$:
+\begin{equation}\label{eq:spin12_2pi}
+\ket{\alpha}_{R_z(2\pi)} = e^{-\ii\pi}\ket{+}\braket{+}{\alpha} + e^{+\ii\pi}\ket{-}\braket{-}{\alpha} = -\Bigl(\ket{+}\braket{+}{\alpha} + \ket{-}\braket{-}{\alpha}\Bigr) = -\ket{\alpha}.
+\end{equation}
+El ket rotado un ángulo de $2\pi$ difiere del ket original en un \textbf{signo menos}; para recuperar el vector de estado inicial con signo positivo es necesario realizar una rotación de $720^{\circ}$ ($\phi = 4\pi$). Un objeto matemático que se transforma de este modo bajo rotaciones pertenece a la representación espinorial de $\mathrm{SU}(2)$ y se denomina \textbf{espinor de dos componentes}.
+
+Obsérvese que este cambio de signo bajo una rotación de $2\pi$ no afecta a los valores esperados de ningún observable físico $A$ en un estado aislado, puesto que $\mel{\alpha}{A}{\alpha}$ contiene tanto al ket $\ket{\alpha}$ como al bra $\bra{\alpha}$, cuyos signos negativos se cancelan mutuamente: $(-\bra{\alpha})A(-\ket{\alpha}) = +\mel{\alpha}{A}{\alpha}$. Sin embargo, como veremos al analizar la precesión del espín mediante interferometría de neutrones, este signo menos es una fase relativa física y directamente observable cuando se superpone coherente e interferométricamente una componente rotada en $2\pi$ con otra componente no rotada del mismo sistema.
+
+\subsection{Precesión de espín revisitada}
+
+Revisamos ahora el fenómeno de precesión del espín bajo un campo magnético uniforme desde la perspectiva de los operadores de rotación finita. Recordemos el hamiltoniano de interacción magnética para un electrón (con momento magnético $\vect{\mu} = -\frac{\abs{e}}{m_e c}\vect{S}$) sometido a un campo magnético uniforme $\vect{B} = B\hat{\vect{z}}$ ($B > 0$):
+\begin{equation}\label{eq:spin_prec_H}
+H = -\left(\frac{e}{m_e c}\right)\vect{S}\cdot\vect{B} = \omega S_z, \qquad \text{donde } \omega \equiv \frac{\abs{e}B}{m_e c}.
+\end{equation}
+El operador de evolución temporal asociado a este hamiltoniano independiente del tiempo viene dado por:
+\begin{equation}\label{eq:spin_prec_U}
+\mathcal{U}(t, 0) = \exp\left(-\frac{\ii H t}{\hbar}\right) = \exp\left(-\frac{\ii S_z \omega t}{\hbar}\right).
+\end{equation}
+
+Comparando~\eqref{eq:spin_prec_U} con el operador de rotación finita alrededor del eje $z$, $\mathcal{D}_z(\phi) = \exp\left(-\frac{\ii S_z \phi}{\hbar}\right)$, observamos que ambos coinciden exactamente al identificar el ángulo de giro con $\phi(t) = \omega t$. Esto explica de inmediato por qué el hamiltoniano~\eqref{eq:spin_prec_H} induce una precesión continua del vector de espín alrededor del eje del campo magnético. Sustituyendo $\phi = \omega t$ en las leyes de transformación de los valores esperados, obtenemos:
+\begin{align}
+\ev{S_x}_t &= \ev{S_x}_{t=0}\cos(\omega t) - \ev{S_y}_{t=0}\sin(\omega t), \label{eq:spin_prec_sx} \\
+\ev{S_y}_t &= \ev{S_y}_{t=0}\cos(\omega t) + \ev{S_x}_{t=0}\sin(\omega t), \label{eq:spin_prec_sy} \\
+\ev{S_z}_t &= \ev{S_z}_{t=0}. \label{eq:spin_prec_sz}
+\end{align}
+En consecuencia, tras un intervalo de tiempo $T = \frac{2\pi}{\omega}$, el vector valor esperado $\ev{\vect{S}}_t$ completa una vuelta entera y recupera su orientación inicial. (Estas relaciones se verifican experimentalmente con gran precisión, por ejemplo, en la precesión de espín de muones polarizados, donde la dirección del espín se analiza mediante la asimetría direccional de los electrones emitidos en su desintegración.)
+
+Analicemos ahora la evolución temporal del propio vector de estado. Partiendo de un estado inicial arbitrario $\ket{\alpha} = \ket{+}\braket{+}{\alpha} + \ket{-}\braket{-}{\alpha}$ en $t_0 = 0$, la aplicación de~\eqref{eq:spin_prec_U} conduce al estado en el instante $t$:
+\begin{equation}\label{eq:spin_prec_ket}
+\ket{\alpha, t_0 = 0; t} = \mathcal{U}(t, 0)\ket{\alpha} = e^{-\ii\omega t/2}\ket{+}\braket{+}{\alpha} + e^{+\ii\omega t/2}\ket{-}\braket{-}{\alpha}.
+\end{equation}
+Al cabo de un período de precesión $t = \frac{2\pi}{\omega}$, las fases valen $e^{\mp\ii\pi} = -1$ y el ket de estado adquiere un signo menos global ($\ket{\alpha, 0; 2\pi/\omega} = -\ket{\alpha}$); es necesario aguardar hasta $t = \frac{4\pi}{\omega}$ para que el ket recupere su signo original. En resumen, \textbf{el período del ket de estado es exactamente el doble que el período de precesión del espín}:
+\begin{equation}\label{eq:spin_prec_periodos}
+\tau_{\text{precesión}} = \frac{2\pi}{\omega}, \qquad \tau_{\text{estado}} = \frac{4\pi}{\omega}.
+\end{equation}
+
+\subsection{Experimento de interferometría de neutrones para estudiar rotaciones de $2\pi$}
+
+Si todos los vectores de estado del universo se multiplicaran simultáneamente por un signo menos, no se produciría ningún efecto físico observable. La única manera de detectar experimentalmente la fase negativa predicha bajo una rotación de $2\pi$ consiste en comparar interferométricamente un estado sin rotar con otro sometido a dicha rotación, mediante la \textbf{interferometría de neutrones}.
+
+Consideremos un haz prácticamente monoenergético de neutrones térmicos que incide sobre un interferómetro monocristalino de silicio y se divide coherentemente en dos trayectorias, el camino $A$ y el camino $B$, como se ilustra en la Figura~\ref{fig:interferometria_neutrones}:
+\begin{itemize}
+  \item El \textbf{camino $A$} atraviesa íntegramente una región libre de campos externos, por lo que su amplitud de probabilidad $c_1$ al llegar a la región de interferencia es independiente del campo magnético.
+  \item El \textbf{camino $B$} atraviesa una región localizada de longitud $l$ en la que actúa un campo magnético estático y uniforme $\vect{B}$ ($B \neq 0$). Como resultado, el ket de espín del neutrón que recorre el camino $B$ experimenta una rotación de ángulo $\omega T$ y adquiere un factor de fase $e^{\mp\ii\omega T/2}$ (según la proyección inicial del espín $\pm\frac{\hbar}{2}$ respecto al eje del campo), donde $T$ es el tiempo de tránsito en la región magnética y $\omega$ es la frecuencia de precesión de Larmor del neutrón:
+  \begin{equation}\label{eq:neutron_omega}
+  \omega = \frac{g_n e B}{m_p c} \qquad (g_n \simeq -1.91),
+  \end{equation}
+  correspondiente al momento magnético del neutrón $\mu_n = \frac{g_n e\hbar}{2m_p c}$.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.65\textwidth]{tema3/T3_2.png}
+  \caption{Esquema del experimento de interferometría de neutrones para detectar el cambio de signo de un espinor bajo una rotación de $2\pi$.}
+  \label{fig:interferometria_neutrones}
+\end{figure}
+
+Cuando ambos haces recombinan en la región de interferencia, la amplitud correspondiente al camino $B$ es
+\begin{equation}\label{eq:neutron_c2}
+c_2(B) = c_2(B = 0)\,e^{\mp\ii\omega T/2},
+\end{equation}
+mientras que la amplitud total es $c_1 + c_2(B)$. En consecuencia, la intensidad observada $\abs{c_1 + c_2(B)}^2$ exhibe una modulación sinusoidal en función del campo aplicado:
+\begin{equation}\label{eq:neutron_intensidad}
+I(B) \propto \abs{c_1}^2 + \abs{c_2(0)}^2 + 2\abs{c_1}\abs{c_2(0)}\cos\left(\mp\frac{\omega T}{2} + \delta\right),
+\end{equation}
+donde $\delta$ representa la diferencia de fase intrínseca entre $c_1$ y $c_2(B = 0)$ en ausencia de campo magnético.
+
+En la realización experimental (Rauch et al., 1975; Werner et al., 1975), el tiempo de vuelo $T = l/v$ en la región magnética se mantiene fijo y se varía la intensidad del campo magnético $B$ (y con ello $\omega$). De acuerdo con~\eqref{eq:neutron_intensidad}, la variación $\Delta\omega$ necesaria para pasar de un máximo de interferencia al siguiente satisface:
+\[
+\frac{\Delta\omega\,T}{2} = 2\pi \implies \Delta\omega = \frac{4\pi}{T},
+\]
+lo cual refleja directamente que se precisa una rotación de $4\pi$ para que el ket de espín regrese a su estado original con el mismo signo. Sustituyendo $\Delta\omega = \frac{\abs{g_n} e \Delta B}{m_p c}$ y expresando el tiempo de tránsito en función de la longitud del trayecto $l$ y de la longitud de onda reducida de De Broglie $\lambdabar = \frac{\hbar}{p} = \frac{\hbar}{m_p v}$ ($T = \frac{l}{v} = \frac{m_p l \lambdabar}{\hbar}$):
+\[
+\frac{\abs{g_n} e \Delta B}{2 m_p c}\left(\frac{m_p l \lambdabar}{\hbar}\right) = 2\pi.
+\]
+Despejando la variación de campo magnético $\Delta B$ entre máximos consecutivos de interferencia, obtenemos la predicción teórica:
+\begin{equation}\label{eq:neutron_deltaB}
+\Delta B = \frac{4\pi\hbar c}{\abs{g_n} e \lambdabar l}.
+\end{equation}
+\begin{nota}
+  Si el ket de espín $\frac{1}{2}$ volviera a sí mismo con signo positivo tras una rotación de $2\pi$, el período angular sería $\Delta\omega = 2\pi/T$ y la separación entre máximos habría sido exactamente la mitad de~\eqref{eq:neutron_deltaB}.
+\end{nota}
+ Las medidas experimentales confirmaron el valor~\eqref{eq:neutron_deltaB} con una precisión superior al $1\%$, verificando de forma directa el carácter espinorial de las partículas de espín $\frac{1}{2}$.
+
+\subsection{Formalismo de dos componentes de Pauli}
+
+Los cálculos con kets de estado de sistemas de espín $\frac{1}{2}$ se simplifican notablemente mediante el \textbf{formalismo de espinores de dos componentes}, introducido por W.~Pauli en 1926. Representando los kets base de $S_z$ como matrices columna (y los bras correspondientes como matrices fila),
+\begin{equation}\label{eq:pauli_base}
+\ket{+} \doteq \begin{pmatrix} 1 \\ 0 \end{pmatrix} \equiv \chi_+, \quad
+\ket{-} \doteq \begin{pmatrix} 0 \\ 1 \end{pmatrix} \equiv \chi_-, \quad
+\bra{+} \doteq \begin{pmatrix} 1 & 0 \end{pmatrix} = \chi_+^{\dagger}, \quad
+\bra{-} \doteq \begin{pmatrix} 0 & 1 \end{pmatrix} = \chi_-^{\dagger},
+\end{equation}
+un estado arbitrario $\ket{\alpha} = \ket{+}\braket{+}{\alpha} + \ket{-}\braket{-}{\alpha}$ queda representado por un \textbf{espinor de dos componentes} $\chi$:
+\begin{equation}\label{eq:pauli_espinor}
+\ket{\alpha} \doteq \begin{pmatrix} \braket{+}{\alpha} \\ \braket{-}{\alpha} \end{pmatrix} \equiv \begin{pmatrix} c_+ \\ c_- \end{pmatrix} = c_+ \chi_+ + c_- \chi_- \equiv \chi, \qquad
+\bra{\alpha} \doteq \chi^{\dagger} = \begin{pmatrix} c_+^* & c_-^* \end{pmatrix},
+\end{equation}
+donde $c_+$ y $c_-$ son coeficientes complejos que satisfacen $\abs{c_+}^2 + \abs{c_-}^2 = 1$ para estados normalizados.
+
+Los elementos de matriz de los operadores de espín $S_k$ ($k = 1, 2, 3$ correspondientes a $x, y, z$) se expresan mediante las \textbf{matrices de Pauli} $\sigma_k$ según $\mel{\pm}{S_k}{\pm'} \equiv \frac{\hbar}{2}(\sigma_k)_{\pm, \pm'}$, de modo que el valor esperado de cualquier componente de espín se calcula matricialmente como:
+\begin{equation}\label{eq:pauli_esperado}
+\ev{S_k} = \mel{\alpha}{S_k}{\alpha} = \sum_{a' = +, -}\sum_{a'' = +, -} \braket{\alpha}{a'}\mel{a'}{S_k}{a''}\braket{a''}{\alpha} = \frac{\hbar}{2}\chi^{\dagger}\sigma_k \chi.
+\end{equation}
+De las expresiones en la base de $S_z$ obtenemos la representación explícita de las tres matrices de Pauli:
+\begin{equation}\label{eq:pauli_matrices}
+\sigma_1 = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \qquad
+\sigma_2 = \begin{pmatrix} 0 & -\ii \\ \ii & 0 \end{pmatrix}, \qquad
+\sigma_3 = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}.
+\end{equation}
+
+\subsubsection*{Propiedades fundamentales de las matrices de Pauli:}
+\begin{itemize}
+  \item \textbf{Propiedad involutiva e anticonmutatividad:} Cada matriz de Pauli es su propia inversa ($\sigma_i^2 = I$, donde $I$ es la matriz identidad $2\times 2$) y dos matrices distintas anticonmutan entre sí ($\sigma_i \sigma_j = -\sigma_j \sigma_i$ para $i \neq j$). Ambas propiedades se condensan en las \textbf{relaciones de anticonmutación}:
+  \begin{equation}\label{eq:pauli_anticonmutacion}
+  \acomm{\sigma_i}{\sigma_j} = \sigma_i \sigma_j + \sigma_j \sigma_i = 2\delta_{ij} I.
+  \end{equation}
+
+  \item \textbf{Relaciones de conmutación:} Realizan explícitamente en dimensión $2$ el álgebra del momento angular:
+  \begin{equation}\label{eq:pauli_conmutacion}
+  \comm{\sigma_i}{\sigma_j} = \sigma_i \sigma_j - \sigma_j \sigma_i = 2\ii\,\epsilon_{ijk}\sigma_k.
+  \end{equation}
+  Sumando~\eqref{eq:pauli_anticonmutacion} y~\eqref{eq:pauli_conmutacion} y dividiendo por $2$, resulta la ley general de multiplicación:
+  \begin{equation}\label{eq:pauli_producto}
+  \sigma_i \sigma_j = \delta_{ij} I + \ii\,\epsilon_{ijk}\sigma_k \qquad (\text{por ejemplo, } \sigma_1\sigma_2 = -\sigma_2\sigma_1 = \ii\sigma_3).
+  \end{equation}
+
+  \item \textbf{Hermiticidad, unimodularidad negativa y traza nula:} Para todo $i \in \{1, 2, 3\}$ se cumple:
+  \begin{equation}\label{eq:pauli_invariantes}
+  \sigma_i^{\dagger} = \sigma_i, \qquad \det(\sigma_i) = -1, \qquad \operatorname{Tr}(\sigma_i) = 0.
+  \end{equation}
+\end{itemize}
+
+Dado un vector tridimensional arbitrario $\vect{a} = (a_1, a_2, a_3)$, definimos el operador matricial $2\times 2$:
+\begin{equation}\label{eq:pauli_sigma_a}
+\vect{\sigma}\cdot\vect{a} \equiv \sum_{k=1}^{3} a_k \sigma_k = \begin{pmatrix} a_3 & a_1 - \ii a_2 \\ a_1 + \ii a_2 & -a_3 \end{pmatrix}.
+\end{equation}
+\begin{align}
+(\vect{\sigma}\cdot\vect{a})(\vect{\sigma}\cdot\vect{b}) &= \sum_{j, k} \bigl(\delta_{jk} I + \ii\,\epsilon_{jkl}\sigma_l\bigr) a_j b_k \nonumber \\
+&= (\vect{a}\cdot\vect{b})I + \ii\vect{\sigma}\cdot(\vect{a}\times\vect{b}). \label{eq:pauli_identidad_ab}
+\end{align}
+En particular, cuando $\vect{b} = \vect{a}$ y $\vect{a} \in \mathbb{R}^3$ posee componentes reales ($\vect{a}\times\vect{a} = \vect{0}$), se obtiene:
+\begin{equation}\label{eq:pauli_norma}
+(\vect{\sigma}\cdot\vect{a})^2 = \abs{\vect{a}}^2 I.
+\end{equation}
+
+\subsection{Rotaciones en el formalismo de dos componentes}
+
+En la representación de dos componentes de Pauli, el operador de rotación finita un ángulo $\phi$ alrededor de un eje unitario $\hat{\vect{n}} = (n_x, n_y, n_z)$ ($\abs{\hat{\vect{n}}} = 1$, $n_i \in \mathbb{R}$) viene representado por la matriz $2\times 2$:
+\begin{equation}\label{eq:pauli_rot_def}
+\mathcal{D}^{(1/2)}(\hat{\vect{n}}, \phi) = \exp\left(-\frac{\ii\vect{S}\cdot\hat{\vect{n}}\,\phi}{\hbar}\right) \doteq \exp\left(-\frac{\ii\vect{\sigma}\cdot\hat{\vect{n}}\,\phi}{2}\right).
+\end{equation}
+Aplicando~\eqref{eq:pauli_norma} al vector unitario $\hat{\vect{n}}$, se verifica $(\vect{\sigma}\cdot\hat{\vect{n}})^2 = I$, por lo que las potencias sucesivas de $\vect{\sigma}\cdot\hat{\vect{n}}$ alternan según la paridad del exponente:
+\begin{equation}\label{eq:pauli_potencias_n}
+(\vect{\sigma}\cdot\hat{\vect{n}})^n =
+\begin{cases}
+I & \text{si } n \text{ es par}, \\
+\vect{\sigma}\cdot\hat{\vect{n}} & \text{si } n \text{ es impar}.
+\end{cases}
+\end{equation}
+Desarrollando en serie de Taylor la exponencial matricial~\eqref{eq:pauli_rot_def} y agrupando los términos pares e impares:
+\begin{align}
+\exp\left(-\frac{\ii\vect{\sigma}\cdot\hat{\vect{n}}\,\phi}{2}\right)
+= & \left[I - \frac{(\vect{\sigma}\cdot\hat{\vect{n}})^2}{2!}\left(\frac{\phi}{2}\right)^2 + \frac{(\vect{\sigma}\cdot\hat{\vect{n}})^4}{4!}\left(\frac{\phi}{2}\right)^4 - \cdots\right] \nonumber \\
+&- \ii\left[(\vect{\sigma}\cdot\hat{\vect{n}})\frac{\phi}{2} - \frac{(\vect{\sigma}\cdot\hat{\vect{n}})^3}{3!}\left(\frac{\phi}{2}\right)^3 + \cdots\right] \nonumber \\
+= & I\cos\left(\frac{\phi}{2}\right) - \ii(\vect{\sigma}\cdot\hat{\vect{n}})\sin\left(\frac{\phi}{2}\right). \label{eq:pauli_euler_rot}
+\end{align}
+Escribiendo~\eqref{eq:pauli_euler_rot} en forma matricial explícita mediante~\eqref{eq:pauli_sigma_a}:
+\begin{equation}\label{eq:pauli_rot_matriz}
+\exp\left(-\frac{\ii\vect{\sigma}\cdot\hat{\vect{n}}\,\phi}{2}\right) =
+\begin{pmatrix}
+\cos\dfrac{\phi}{2} - \ii n_z\sin\dfrac{\phi}{2} & (-\ii n_x - n_y)\sin\dfrac{\phi}{2} \\[1.5ex]
+(-\ii n_x + n_y)\sin\dfrac{\phi}{2} & \cos\dfrac{\phi}{2} + \ii n_z\sin\dfrac{\phi}{2}
+\end{pmatrix}.
+\end{equation}
+
+Bajo una rotación finita $(\hat{\vect{n}}, \phi)$, el espinor de dos componentes $\chi$ se transforma mediante multiplicación matricial por la izquierda:
+\begin{equation}\label{eq:pauli_chi_rot}
+\chi \longrightarrow \chi_R = \exp\left(-\frac{\ii\vect{\sigma}\cdot\hat{\vect{n}}\,\phi}{2}\right)\chi.
+\end{equation}
+Por el contrario, las matrices de Pauli $\sigma_k$ son matrices numéricas fijas que permanecen invariantes bajo rotaciones; estrictamente hablando, $\vect{\sigma}$ no es un vector tridimensional, sino que es la terna de valores esperados $\chi^{\dagger}\vect{\sigma}\chi$ la que se transforma como un vector bajo rotaciones:
+\begin{equation}\label{eq:pauli_vector_rot}
+\chi^{\dagger}\sigma_k \chi \longrightarrow \chi_R^{\dagger}\sigma_k \chi_R = \sum_{l=1}^{3} R_{kl}\bigl(\chi^{\dagger}\sigma_l \chi\bigr),
+\end{equation}
+lo cual puede comprobarse explícitamente para una rotación alrededor del eje $z$ mediante la identidad matricial:
+\begin{equation}\label{eq:pauli_rot_s1}
+\exp\left(\frac{\ii\sigma_3 \phi}{2}\right)\sigma_1\exp\left(-\frac{\ii\sigma_3 \phi}{2}\right) = \sigma_1\cos\phi - \sigma_2\sin\phi.
+\end{equation}
+Asimismo, evaluando~\eqref{eq:pauli_euler_rot} en $\phi = 2\pi$, se recupera de inmediato el cambio de signo de los espinores bajo una rotación completa de $360^{\circ}$:
+\begin{equation}\label{eq:pauli_2pi}
+\left.\exp\left(-\frac{\ii\vect{\sigma}\cdot\hat{\vect{n}}\,\phi}{2}\right)\right|_{\phi = 2\pi} = -I \qquad \text{para todo } \hat{\vect{n}}.
+\end{equation}
+
+\subsubsection*{Aplicación: construcción geométrica del autoespinor de $\vect{\sigma}\cdot\hat{\vect{n}}$}
+
+Como aplicación instructiva de la matriz de rotación~\eqref{eq:pauli_rot_matriz}, construyamos el autoespinor $\chi$ de $\vect{\sigma}\cdot\hat{\vect{n}}$ con autovalor $+1$ ($\vect{\sigma}\cdot\hat{\vect{n}}\,\chi = \chi$), es decir, la representación en dos componentes del ket $\ket{\vect{S}\cdot\hat{\vect{n}}; +}$ tal que $\vect{S}\cdot\hat{\vect{n}}\ket{\vect{S}\cdot\hat{\vect{n}}; +} = +\frac{\hbar}{2}\ket{\vect{S}\cdot\hat{\vect{n}}; +}$, donde $\hat{\vect{n}} = (\sin\beta\cos\alpha, \sin\beta\sin\alpha, \cos\beta)$ viene especificado por sus ángulos polar $\beta$ y azimutal $\alpha$.
+
+En lugar de resolver directamente el sistema algebraico de autovalores (véase el Problema~1.11), partimos del autoespinor con espín hacia arriba según el eje $z$, $\chi_+ = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$, y efectuamos dos rotaciones sucesivas (Figura~\ref{fig:autoespinor_rotacion}):
+\begin{enumerate}
+  \item Rotamos primero un ángulo $\beta$ alrededor del eje $y$, llevando la dirección $\hat{\vect{z}}$ al plano $xz$ con inclinación polar $\beta$.
+  \item Rotamos a continuación un ángulo $\alpha$ alrededor del eje $z$, llevando el eje inclinado exactamente hasta la dirección $\hat{\vect{n}}$.
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\textwidth]{tema3/T3_3.png}
+  \caption{Construcción del autoespinor de $\vect{\sigma}\cdot\hat{\vect{n}}$ mediante dos rotaciones sucesivas: primero un ángulo $\beta$ alrededor del eje $y$ y después un ángulo $\alpha$ alrededor del eje $z$.}
+  \label{fig:autoespinor_rotacion}
+\end{figure}
+
+En el formalismo espinorial, esta secuencia de rotaciones equivale a aplicar $\exp\left(-\frac{\ii\sigma_2 \beta}{2}\right)$ sobre $\begin{pmatrix} 1 \\ 0 \end{pmatrix}$, seguido de $\exp\left(-\frac{\ii\sigma_3 \alpha}{2}\right)$:
+\begin{align}
+\chi &= \left[I\cos\left(\frac{\alpha}{2}\right) - \ii\sigma_3\sin\left(\frac{\alpha}{2}\right)\right]\left[I\cos\left(\frac{\beta}{2}\right) - \ii\sigma_2\sin\left(\frac{\beta}{2}\right)\right]\begin{pmatrix} 1 \\ 0 \end{pmatrix} \nonumber \\
+&= \begin{pmatrix} \cos\dfrac{\alpha}{2} - \ii\sin\dfrac{\alpha}{2} & 0 \\[1.5ex] 0 & \cos\dfrac{\alpha}{2} + \ii\sin\dfrac{\alpha}{2} \end{pmatrix}
+\begin{pmatrix} \cos\dfrac{\beta}{2} & -\sin\dfrac{\beta}{2} \\[1.5ex] \sin\dfrac{\beta}{2} & \cos\dfrac{\beta}{2} \end{pmatrix}
+\begin{pmatrix} 1 \\ 0 \end{pmatrix} \nonumber \\
+&= \begin{pmatrix} e^{-\ii\alpha/2} & 0 \\ 0 & e^{+\ii\alpha/2} \end{pmatrix}
+\begin{pmatrix} \cos\dfrac{\beta}{2} \\[1ex] \sin\dfrac{\beta}{2} \end{pmatrix}
+= \begin{pmatrix} \cos\dfrac{\beta}{2}\,e^{-\ii\alpha/2} \\[1.5ex] \sin\dfrac{\beta}{2}\,e^{+\ii\alpha/2} \end{pmatrix}. \label{eq:pauli_autoespinor_n}
+\end{align}
+Este resultado coincide completamente con la solución obtenida en el Problema~1.11, $\begin{pmatrix} \cos(\beta/2) \\ \sin(\beta/2)e^{\ii\alpha} \end{pmatrix}$, salvo por el factor de fase global $e^{-\ii\alpha/2}$ común a ambas componentes, el cual carece de significado físico observable.
+
+\section{$\mathrm{SO}(3)$, $\mathrm{SU}(2)$ y rotaciones de Euler}
+
+\subsection{Grupo ortogonal}
+
+El enfoque más elemental para describir una rotación en el espacio tridimensional consiste en especificar la dirección de su eje de giro mediante un vector unitario $\hat{\vect{n}}$ (definido por sus ángulos polar y azimutal) y el ángulo de rotación $\phi$, o de forma equivalente mediante las tres componentes cartesianas del vector $\hat{\vect{n}}\phi$. En consecuencia, se requieren exactamente \textbf{tres parámetros reales independientes} para caracterizar una rotación general. Sin embargo, esta parametrización resulta poco práctica para estudiar la composición de rotaciones sucesivas, puesto que dos rotaciones finitas alrededor de ejes distintos no conmutan y sus vectores $\hat{\vect{n}}\phi$ no se suman vectorialmente.
+
+Resulta mucho más conveniente representar las rotaciones mediante matrices reales $3\times 3$ ortogonales $R$, ya que el efecto de aplicar rotaciones sucesivas se obtiene directamente mediante el producto matricial. Una matriz real $3\times 3$ posee inicialmente $9$ entradas reales, pero la condición de ortogonalidad
+\begin{equation}\label{eq:so3_ortogonalidad}
+R R^{T} = R^{T} R = I
+\end{equation}
+impone $6$ ecuaciones independientes (dado que $R R^{T}$ es una matriz simétrica $3\times 3$ con $6$ componentes independientes). Por tanto, el número de parámetros reales independientes de $R$ es $9 - 6 = 3$, en acuerdo con la descripción geométrica elemental.
+
+El conjunto de todas las matrices reales $3\times 3$ ortogonales propias ($\det R = +1$) dotado del producto matricial habitual constituye un \textbf{grupo}, pues satisface los cuatro axiomas siguientes:
+\begin{enumerate}
+  \item \textbf{Cierre:} El producto de dos matrices ortogonales propias es otra matriz ortogonal propia:
+  \begin{equation}\label{eq:so3_cierre}
+  (R_1 R_2)(R_1 R_2)^{T} = R_1 R_2 R_2^{T} R_1^{T} = I, \qquad \det(R_1 R_2) = (\det R_1)(\det R_2) = +1.
+  \end{equation}
+
+  \item \textbf{Asociatividad:} El producto matricial es asociativo:
+  \begin{equation}\label{eq:so3_asociatividad}
+  R_1(R_2 R_3) = (R_1 R_2)R_3.
+  \end{equation}
+
+  \item \textbf{Existencia de elemento neutro (identidad):} La matriz identidad $3\times 3$, que corresponde físicamente a la ausencia de rotación, pertenece al conjunto y cumple:
+  \begin{equation}\label{eq:so3_identidad}
+  R I = I R = R.
+  \end{equation}
+
+  \item \textbf{Existencia de elemento inverso:} Para cada matriz $R$, existe una matriz inversa $R^{-1} = R^{T}$ (que representa la rotación en sentido opuesto alrededor del mismo eje) dentro del conjunto tal que:
+  \begin{equation}\label{eq:so3_inversa}
+  R R^{-1} = R^{-1} R = I.
+  \end{equation}
+\end{enumerate}
+Este grupo recibe el nombre de $\mathrm{SO}(3)$, donde $\mathrm{S}$ indica \emph{especial} ($\det R = +1$, excluyendo reflexiones impropias con $\det R = -1$ presentes en $\mathrm{O}(3)$), $\mathrm{O}$ indica \emph{ortogonal} y $3$ denota la dimensión espacial.
+
+\subsection{Grupo unitario unimodular}
+
+En el formalismo de espinores de dos componentes, toda rotación espacial queda representada por una matriz compleja $2\times 2$ unitaria y unimodular que actúa sobre el espinor $\chi = \binom{c_+}{c_-}$. La unitariedad garantiza que la norma del espinor $\abs{c_+}^2 + \abs{c_-}^2 = 1$ se conserve bajo rotaciones, mientras que la unimodularidad exige que su determinante sea igual a $+1$.
+
+La forma más general de una matriz $2\times 2$ unitaria y unimodular puede escribirse en términos de dos números complejos $a$ y $b$ como:
+\begin{equation}\label{eq:su2_matriz}
+U(a, b) = \begin{pmatrix} a & b \\ -b^* & a^* \end{pmatrix},
+\end{equation}
+sujetos a la condición de unimodularidad ($\det U = +1$):
+\begin{equation}\label{eq:su2_unimodular}
+\det U(a, b) = \abs{a}^2 + \abs{b}^2 = 1.
+\end{equation}
+Dado que $a$ y $b$ aportan cuatro parámetros reales sujetos a la ligadura real~\eqref{eq:su2_unimodular}, la matriz $U(a, b)$ posee exactamente $4 - 1 = 3$ parámetros reales independientes. Comprobamos explícitamente su unitariedad:
+\begin{equation}\label{eq:su2_unitaria}
+U(a, b)^{\dagger} U(a, b) =
+\begin{pmatrix} a^* & -b \\ b^* & a \end{pmatrix}
+\begin{pmatrix} a & b \\ -b^* & a^* \end{pmatrix}
+= \begin{pmatrix} \abs{a}^2 + \abs{b}^2 & 0 \\ 0 & \abs{a}^2 + \abs{b}^2 \end{pmatrix} = I.
+\end{equation}
+
+Comparando la expresión espinorial de una rotación $\exp\left(-\frac{\ii\vect{\sigma}\cdot\hat{\vect{n}}\,\phi}{2}\right)$ con~\eqref{eq:su2_matriz}, identificamos directamente:
+\begin{equation}\label{eq:su2_cayley_klein}
+\begin{aligned}
+  \operatorname{Re}(a) = \cos\left(\frac{\phi}{2}\right),& \qquad
+  \operatorname{Im}(a) = -n_z\sin\left(\frac{\phi}{2}\right),\\
+  \operatorname{Re}(b) = -n_y\sin\left(\frac{\phi}{2}\right),& \qquad
+  \operatorname{Im}(b) = -n_x\sin\left(\frac{\phi}{2}\right),
+\end{aligned}
+\end{equation}
+de donde se verifica de inmediato $\abs{a}^2 + \abs{b}^2 = \cos^2(\phi/2) + (n_x^2 + n_y^2 + n_z^2)\sin^2(\phi/2) = 1$. Recíprocamente, toda matriz de la forma~\eqref{eq:su2_matriz} con $\abs{a}^2 + \abs{b}^2 = 1$ representa una rotación tridimensional. Los números complejos $a$ y $b$ se denominan \textbf{parámetros de Cayley-Klein} y fueron introducidos originalmente en la mecánica clásica para describir el movimiento de giróscopos y sólidos rígidos.
+
+Sin recurrir a su interpretación geométrica, puede comprobarse directamente que las matrices~\eqref{eq:su2_matriz} forman un grupo bajo el producto matricial habitual. En efecto, el producto de dos matrices de este tipo es otra matriz de la misma estructura:
+\begin{equation}\label{eq:su2_producto}
+U(a_1, b_1) U(a_2, b_2) =
+\begin{pmatrix} a_1 & b_1 \\ -b_1^* & a_1^* \end{pmatrix}
+\begin{pmatrix} a_2 & b_2 \\ -b_2^* & a_2^* \end{pmatrix}
+= U\bigl(a_1 a_2 - b_1 b_2^*,\, a_1 b_2 + b_1 a_2^*\bigr),
+\end{equation}
+(obsérvese que en el esbozo aparecía $a_2^* b_1$ con el orden invertido, equivalente al ser escalares complejos conmutativos) y preserva la unimodularidad:
+\begin{equation}\label{eq:su2_producto_unimod}
+\abs{a_1 a_2 - b_1 b_2^*}^2 + \abs{a_1 b_2 + b_1 a_2^*}^2 = \bigl(\abs{a_1}^2 + \abs{b_1}^2\bigr)\bigl(\abs{a_2}^2 + \abs{b_2}^2\bigr) = 1.
+\end{equation}
+El elemento neutro es $U(1, 0) = I$, la asociatividad está garantizada por el producto matricial y la matriz inversa viene dada por:
+\begin{equation}\label{eq:su2_inversa}
+U^{-1}(a, b) = U(a^*, -b).
+\end{equation}
+Este grupo se denomina $\mathrm{SU}(2)$ ($\mathrm{S}$ por \emph{especial}, $\mathrm{U}$ por \emph{unitario} y $2$ por la dimensión matricial). Si se relaja la condición de unimodularidad ($\det U = +1$), se obtiene el grupo $\mathrm{U}(2)$ de todas las matrices unitarias $2\times 2$, caracterizado por cuatro parámetros reales independientes:
+\begin{equation}\label{eq:u2_matriz}
+U = e^{\ii\gamma}\begin{pmatrix} a & b \\ -b^* & a^* \end{pmatrix}, \qquad \abs{a}^2 + \abs{b}^2 = 1, \quad \gamma \in \mathbb{R},
+\end{equation}
+del cual $\mathrm{SU}(2)$ constituye un subgrupo propio (correspondiente a $\gamma = 0$).
+
+\textbf{Relación entre $\mathrm{SU}(2)$ y $\mathrm{SO}(3)$: homomorfismo dos a uno}
+
+Dado que tanto $\mathrm{SO}(3)$ como $\mathrm{SU}(2)$ describen rotaciones en el espacio tridimensional y ambos dependen de tres parámetros reales independientes, podría pensarse erróneamente que ambos grupos son isomorfos (es decir, que existe una correspondencia biunívoca entre sus elementos). Esta conclusión es falsa. Consideremos una rotación de ángulo $\phi = 2\pi$ y otra de ángulo $\phi = 4\pi$ alrededor de cualquier eje: en $\mathrm{SO}(3)$, ambas vienen representadas por la misma matriz identidad $3\times 3$; sin embargo, en $\mathrm{SU}(2)$ corresponden respectivamente a $-I_{2\times 2}$ y a $+I_{2\times 2}$.
+
+De manera general, las dos matrices opuestas $U(a, b)$ y $U(-a, -b) = -U(a, b)$ en $\mathrm{SU}(2)$ proyectan sobre una única matriz ortogonal $R \in \mathrm{SO}(3)$ (ya que en la ley de transformación vectorial $\chi^{\dagger}\sigma_k \chi \to \chi^{\dagger} U^{\dagger}\sigma_k U \chi$, el signo global de $U$ se cancela). Existe por tanto un \textbf{homomorfismo suprayectivo dos a uno} (recubrimiento doble) de $\mathrm{SU}(2)$ sobre $\mathrm{SO}(3)$: para cada $R \in \mathrm{SO}(3)$, su imagen en $\mathrm{SU}(2)$ es doblemente valuada ($\pm U$). En las proximidades de la identidad ambos grupos poseen la misma álgebra de Lie, por lo que se dice que $\mathrm{SU}(2)$ y $\mathrm{SO}(3)$ son \textbf{localmente isomorfos}.
+
+\subsection{Rotaciones de Euler}
+
+Una rotación tridimensional arbitraria de un sólido rígido puede descomponerse en una secuencia de tres rotaciones sucesivas caracterizadas por los tres \textbf{ángulos de Euler} $(\alpha, \beta, \gamma)$. Partiendo de unos ejes solidarios al cuerpo $(x_{\text{cuerpo}}, y_{\text{cuerpo}}, z_{\text{cuerpo}})$ inicialmente coincidentes con los ejes fijos del laboratorio $(x, y, z)$, el procedimiento consta de los siguientes tres pasos (Figura~\ref{fig:rotaciones_euler}):
+\begin{enumerate}
+  \item \textbf{Primera rotación $R_z(\alpha)$:} Se gira el cuerpo un ángulo $\alpha$ en sentido antihorario (visto desde el semieje positivo $z$) alrededor del eje fijo $z$. Como resultado, los ejes $x$ e $y$ del cuerpo pasan a ocupar nuevas posiciones en el plano $xy$, que denominamos ejes $x'$ e $y'$.
+  \item \textbf{Segunda rotación $R_{y'}(\beta)$:} Se gira el cuerpo un ángulo $\beta$ alrededor del nuevo eje solidario $y'$. Como consecuencia, el eje $z$ del cuerpo abandona la vertical y pasa a formar un ángulo polar $\beta$ con el eje fijo $z$; denominamos $z'$ a este nuevo eje solidario.
+  \item \textbf{Tercera rotación $R_{z'}(\gamma)$:} Finalmente, se gira el cuerpo un ángulo $\gamma$ alrededor del eje solidario $z'$, llevando el eje $y'$ a su orientación definitiva $y''$.
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.5\textwidth]{tema3/T3_4.png}
+  \caption{Secuencia de las tres rotaciones de Euler $(\alpha, \beta, \gamma)$ alrededor de los ejes $z$, $y'$ y $z'$.}
+  \label{fig:rotaciones_euler}
+\end{figure}
+
+En términos de matrices ortogonales $3\times 3$, la rotación total resultante viene dada por el producto ordenado de las tres operaciones:
+\begin{equation}\label{eq:euler_cuerpo}
+R(\alpha, \beta, \gamma) \equiv R_{z'}(\gamma) R_{y'}(\beta) R_z(\alpha).
+\end{equation}
+
+\begin{nota}
+La mayoría de los textos de mecánica clásica (por ejemplo, Goldstein) definen la segunda rotación alrededor del eje $x'$ del cuerpo en lugar del eje $y'$. En mecánica cuántica se evita dicha convención porque, al elegir la representación estándar en la que los elementos de matriz de $J_y$ son imaginarios puros, la rotación alrededor del eje $y$ posee elementos de matriz \textbf{puramente reales}, simplificando notablemente los cálculos.
+\end{nota}
+
+La expresión~\eqref{eq:euler_cuerpo} resulta incómoda en mecánica cuántica porque involucra rotaciones alrededor de ejes solidarios móviles ($y'$ y $z'$), mientras que las expresiones simples de los operadores de momento angular corresponden a los ejes fijos del espacio ($x, y, z$). Para expresar~\eqref{eq:euler_cuerpo} exclusivamente en términos de rotaciones respecto a ejes fijos, observemos que la rotación alrededor del eje $y'$ puede realizarse en tres etapas equivalentes:
+\begin{equation}\label{eq:euler_yp}
+R_{y'}(\beta) = R_z(\alpha) R_y(\beta) R_z^{-1}(\alpha).
+\end{equation}
+Geométricamente, $R_z^{-1}(\alpha)$ devuelve el eje móvil $y'$ hasta hacerlo coincidir con el eje fijo $y$; a continuación, $R_y(\beta)$ efectúa el giro de ángulo $\beta$ alrededor del eje fijo $y$; por último, $R_z(\alpha)$ restituye el eje del cuerpo a la dirección $y'$. El efecto neto es idéntico a $R_{y'}(\beta)$ (en ambos casos el eje $y'$ permanece invariante y el eje $z$ del cuerpo acaba con ángulo polar $\beta$ y ángulo azimutal $\alpha$ respecto a los ejes fijos). De manera completamente análoga, la rotación alrededor del eje móvil $z'$ se relaciona con la rotación alrededor del eje fijo $z$ mediante:
+\begin{equation}\label{eq:euler_zp}
+R_{z'}(\gamma) = R_{y'}(\beta) R_z(\gamma) R_{y'}^{-1}(\beta).
+\end{equation}
+
+Sustituyendo~\eqref{eq:euler_yp} y~\eqref{eq:euler_zp} en~\eqref{eq:euler_cuerpo} y utilizando que las rotaciones alrededor de un mismo eje conmutan ($R_z^{-1}(\alpha) R_z(\gamma) R_z(\alpha) = R_z(\gamma)$), obtenemos:
+\begin{align}
+R(\alpha, \beta, \gamma)
+&= R_{y'}(\beta) R_z(\gamma) R_{y'}^{-1}(\beta) R_{y'}(\beta) R_z(\alpha) \nonumber \\
+&= R_z(\alpha) R_y(\beta) R_z^{-1}(\alpha) R_z(\gamma) R_z(\alpha) \nonumber \\
+&= R_z(\alpha) R_y(\beta) R_z(\gamma). \label{eq:euler_fijos}
+\end{align}
+De este modo, la rotación de Euler queda expresada íntegramente mediante rotaciones alrededor de los ejes fijos del laboratorio (nótese el orden invertido de los ángulos $\alpha$ y $\gamma$ respecto a~\eqref{eq:euler_cuerpo}).
+
+\subsubsection*{Aplicación a sistemas de espín $\frac{1}{2}$}
+
+Al producto de matrices ortogonales~\eqref{eq:euler_fijos} le corresponde en el espacio de Hilbert de un sistema de espín $\frac{1}{2}$ el producto de operadores unitarios de rotación:
+\begin{equation}\label{eq:euler_operador_D}
+\mathcal{D}(\alpha, \beta, \gamma) = \mathcal{D}_z(\alpha)\mathcal{D}_y(\beta)\mathcal{D}_z(\gamma)
+= \exp\left(-\frac{\ii J_z \alpha}{\hbar}\right)\exp\left(-\frac{\ii J_y \beta}{\hbar}\right)\exp\left(-\frac{\ii J_z \gamma}{\hbar}\right).
+\end{equation}
+En el formalismo espinorial de dos componentes ($J_k \doteq \frac{\hbar}{2}\sigma_k$), su representación matricial $2\times 2$ explícita se obtiene multiplicando las tres matrices correspondientes:
+\begin{align}
+\mathcal{D}^{(1/2)}(\alpha, \beta, \gamma)
+&\doteq \exp\left(-\frac{\ii\sigma_3 \alpha}{2}\right)\exp\left(-\frac{\ii\sigma_2 \beta}{2}\right)\exp\left(-\frac{\ii\sigma_3 \gamma}{2}\right) \nonumber \\
+&= \begin{pmatrix} e^{-\ii\alpha/2} & 0 \\ 0 & e^{+\ii\alpha/2} \end{pmatrix}
+\begin{pmatrix} \cos\dfrac{\beta}{2} & -\sin\dfrac{\beta}{2} \\[1.5ex] \sin\dfrac{\beta}{2} & \cos\dfrac{\beta}{2} \end{pmatrix}
+\begin{pmatrix} e^{-\ii\gamma/2} & 0 \\ 0 & e^{+\ii\gamma/2} \end{pmatrix} \nonumber \\
+&= \begin{pmatrix}
+e^{-\ii(\alpha + \gamma)/2}\cos\dfrac{\beta}{2} & -e^{-\ii(\alpha - \gamma)/2}\sin\dfrac{\beta}{2} \\[1.5ex]
+e^{+\ii(\alpha - \gamma)/2}\sin\dfrac{\beta}{2} & e^{+\ii(\alpha + \gamma)/2}\cos\dfrac{\beta}{2}
+\end{pmatrix}. \label{eq:euler_matriz_spin12}
+\end{align}
+Esta matriz $2\times 2$ es manifiestamente unitaria y unimodular ($\det \mathcal{D}^{(1/2)} = \cos^2(\beta/2) + \sin^2(\beta/2) = +1$). Recíprocamente, toda matriz unitaria y unimodular $U(a, b) \in \mathrm{SU}(2)$ puede escribirse en la forma de ángulos de Euler~\eqref{eq:euler_matriz_spin12} identificando $a = e^{-\ii(\alpha + \gamma)/2}\cos(\beta/2)$ y $b = -e^{-\ii(\alpha - \gamma)/2}\sin(\beta/2)$.
+
+Como se señaló anteriormente, todos los elementos de matriz de la segunda rotación $\exp(-\ii\sigma_2 \beta/2)$ —la única de las tres que posee elementos fuera de la diagonal— son puramente reales gracias a haber elegido el eje $y'$ en la definición de los ángulos de Euler. La matriz~\eqref{eq:euler_matriz_spin12} constituye la \textbf{representación irreducible $j = \frac{1}{2}$} del operador de rotación $\mathcal{D}(\alpha, \beta, \gamma)$, cuyos elementos matriciales se denotan por:
+\begin{equation}\label{eq:euler_wigner_d}
+\mathcal{D}_{m'm}^{(1/2)}(\alpha, \beta, \gamma) = \mel{j = \tfrac{1}{2}, m'}{\exp\left(-\frac{\ii J_z \alpha}{\hbar}\right)\exp\left(-\frac{\ii J_y \beta}{\hbar}\right)\exp\left(-\frac{\ii J_z \gamma}{\hbar}\right)}{j = \tfrac{1}{2}, m},
+\end{equation}
+con $m, m' \in \{+\frac{1}{2}, -\frac{1}{2}\}$. En la Sección~3.5 estudiaremos la generalización de estas matrices de rotación para valores arbitrarios de $j$.
+
+\section{Operador densidad y colectividades puras frente a mezcladas}
+
+\subsection{Haces polarizados frente a no polarizados}
+
+El formalismo de la mecánica cuántica desarrollado hasta ahora realiza predicciones estadísticas sobre una \textbf{colectividad pura} (\emph{pure ensemble}), es decir, una colección de sistemas físicos preparados de forma idéntica, todos ellos descritos por un único ket de estado común $\ket{\alpha}$.
+
+\begin{ejemplo}
+\textbf{Haz polarizado tras un selector de Stern-Gerlach.}
+Consideremos el haz de átomos de plata que emerge hacia arriba de un aparato de Stern-Gerlach (SG) en el que se ha bloqueado la componente inferior. Todos los átomos del haz emergente tienen su espín orientado en la dirección determinada por la inhomogeneidad del campo magnético $\vect{B}$ del filtro. Si tomamos el eje $z$ paralelo a dicha dirección, todos los miembros de la colectividad quedan caracterizados por el único estado $\ket{+}$ en la base propia de $S_z$.
+\end{ejemplo}
+
+Sin embargo, el formalismo basado exclusivamente en kets individuales resulta insuficiente para describir colectividades de sistemas cuánticos en las que no todos los miembros han sido preparados en el mismo estado; por ejemplo, una colección en la que el $60\%$ de los sistemas están descritos por $\ket{\alpha}$ y el $40\%$ restante por otro estado $\ket{\beta}$.
+
+\begin{ejemplo}
+\textbf{Haz no polarizado emergente de un horno.}
+Consideremos un haz de átomos de plata que emerge directamente de un horno caliente antes de atravesar cualquier filtro de Stern-Gerlach. Por simetría esférica, las orientaciones de espín de los átomos son completamente aleatorias y no existe ninguna dirección privilegiada asociada a la colectividad. En el formalismo de estados puros, el ket más general de un sistema de espín $\frac{1}{2}$ es
+\begin{equation}\label{eq:dens_ket_general}
+\ket{\alpha} = c_+\ket{+} + c_-\ket{-},
+\end{equation}
+el cual no puede describir un conjunto de átomos con orientación aleatoria, puesto que~\eqref{eq:dens_ket_general} representa siempre un estado cuyo espín apunta en una dirección definida $\hat{\vect{n}}$ de ángulos polar $\beta$ y azimutal $\alpha$ determinados por la relación (véase la Ec.~(3.70)):
+\begin{equation}\label{eq:dens_cociente_c}
+\frac{c_+}{c_-} = \frac{\cos(\beta/2)}{e^{\ii\alpha}\sin(\beta/2)}.
+\end{equation}
+\end{ejemplo}
+
+Para describir estadísticamente este tipo de situaciones introducimos el concepto de \textbf{fracción de población} o \textbf{peso de probabilidad}. Una colectividad de átomos de plata con orientaciones de espín completamente aleatorias puede concebirse como una colección en la que el $50\%$ de sus miembros se encuentran en el estado $\ket{+}$ y el $50\%$ restante en el estado $\ket{-}$, lo cual especificamos asignando las fracciones de población:
+\begin{equation}\label{eq:dens_pesos_aleatorios}
+w_+ = 0.5, \qquad w_- = 0.5.
+\end{equation}
+Dado que no existe ninguna dirección espacial preferente para dicho haz, esta misma colectividad puede interpretarse de forma totalmente equivalente como una mezcla $50:50$ de $\ket{S_x; +}$ y $\ket{S_x; -}$ (o de los autoestados a lo largo de cualquier otro eje), extremo que quedará demostrado rigurosamente mediante el formalismo del operador densidad.
+
+\begin{nota}
+Es fundamental observar que $w_+$ y $w_-$ son simplemente dos números reales no negativos ($\sum_i w_i = 1$) que carecen por completo de información sobre la fase relativa entre $\ket{+}$ y $\ket{-}$. Esta situación constituye una \textbf{mezcla incoherente} de estados con espín hacia arriba y hacia abajo, y debe distinguirse netamente de una \textbf{superposición lineal coherente}, como por ejemplo
+\begin{equation}\label{eq:dens_superposicion_coherente}
+\frac{1}{\sqrt{2}}\ket{+} + \frac{1}{\sqrt{2}}\ket{-},
+\end{equation}
+donde la relación de fase definida entre $\ket{+}$ y $\ket{-}$ determina una orientación precisa del espín en el plano $xy$ (concretamente, en la dirección $+x$). En general, nunca deben confundirse las probabilidades clásicas de población $w_+$ y $w_-$ con los módulos al cuadrado $\abs{c_+}^2$ y $\abs{c_-}^2$ de las amplitudes cuánticas de probabilidad de un estado puro.
+\end{nota}
+
+Esta discusión ilustra los dos casos límite extremos de una colectividad cuántica:
+\begin{itemize}
+  \item \textbf{Colectividad completamente aleatoria (haz no polarizado):} Todos los estados ortogonales de una base participan con igual peso estadístico (por ejemplo, el haz directamente salido del horno).
+  \item \textbf{Colectividad pura (haz completamente polarizado):} Todos los miembros del conjunto están descritos por un único ket de estado $\ket{\alpha}$ ($w_\alpha = 1$, y cero para cualquier estado ortogonal).
+\end{itemize}
+
+\begin{ejemplo}
+\textbf{Diferencia experimental mediante un aparato de Stern-Gerlach rotable.}
+Supongamos un aparato de Stern-Gerlach cuya dirección del gradiente de campo magnético $\vect{B}$ puede rotarse arbitrariamente:
+\begin{itemize}
+  \item Si se hace incidir un \textbf{haz completamente no polarizado}, siempre emergen dos haces de igual intensidad relativa ($50\%$ y $50\%$), con total independencia de la orientación espacial del aparato.
+  \item Si se hace incidir un \textbf{haz polarizado} con espín orientado según un ángulo $\beta$ respecto a la dirección del campo magnético inhomogéneo $\vect{B}$, las intensidades relativas de los dos haces emergentes varían con la orientación del aparato como
+  \[
+  I_+ = \cos^2\left(\frac{\beta}{2}\right) \qquad \text{e} \qquad I_- = \sin^2\left(\frac{\beta}{2}\right),
+  \]
+  anulándose completamente uno de los haces cuando $\beta = 0$ o $\beta = \pi$.
+\end{itemize}
+\end{ejemplo}
+
+La situación intermedia general entre una colectividad completamente aleatoria y una colectividad pura se denomina \textbf{colectividad mezclada} (\emph{mixed ensemble}), en la que una fracción $w_1$ de los miembros está caracterizada por un ket normalizado $\ket{\alpha^{(1)}}$, otra fracción $w_2$ por $\ket{\alpha^{(2)}}$, y así sucesivamente ($\sum_i w_i = 1$). En este caso se dice que el haz está \textbf{parcialmente polarizado}.
+
+\begin{ejemplo}
+\textbf{Haz parcialmente polarizado con estados no ortogonales.}
+Consideremos un haz de átomos en el que el $70\%$ de los miembros se encuentran en el estado $\ket{\alpha} = \ket{S_x; +}$ (espín según $+x$) y el $30\%$ restante en el estado $\ket{\beta} = \ket{+}$ (espín según $+z$). Nótese que los distintos kets $\ket{\alpha^{(i)}}$ que conforman una colectividad mezclada \textbf{no tienen por qué ser ortogonales entre sí}; únicamente se exige que cada uno de ellos esté debidamente normalizado ($\braket{\alpha^{(i)}}{\alpha^{(i)}} = 1$) para representar un estado físico observable.
+\end{ejemplo}
+
+\subsection{Media de la colectividad y operador densidad}
+
+Introducimos ahora el formalismo del \textbf{operador densidad}, desarrollado por J.~von Neumann en 1927, que permite describir de manera unificada tanto colectividades puras como colectividades mezcladas en un espacio de Hilbert de dimensión arbitraria $N$.
+
+Por definición, en una colectividad pura todos los miembros del sistema están caracterizados por un mismo ket normalizado $\ket{\alpha}$. Por el contrario, en una \textbf{colectividad mezclada}, una fracción de los miembros con peso de población $w_1$ está descrita por el ket normalizado $\ket{\alpha^{(1)}}$, otra fracción con peso $w_2$ por $\ket{\alpha^{(2)}}$, y así sucesivamente. Estas fracciones de población son números reales no negativos ($w_i \geq 0$) sujetos a la condición de normalización:
+\begin{equation}\label{eq:dens_norm_pesos}
+\sum_i w_i = 1.
+\end{equation}
+Es importante subrayar que los estados $\ket{\alpha^{(1)}}, \ket{\alpha^{(2)}}, \dots$ no tienen por qué ser ortogonales entre sí, ni el número de términos en la suma~\eqref{eq:dens_norm_pesos} tiene por qué coincidir con la dimensión $N$ del espacio de kets (pudiendo ser mayor, menor o igual que $N$).
+
+\subsubsection*{1. Media de la colectividad}
+
+Cuando se realiza un gran número de medidas de un observable físico $A$ sobre una colectividad mezclada, el valor promedio obtenido se denomina \textbf{media de la colectividad} de $A$ y se define como el promedio ponderado de los valores esperados cuánticos correspondientes a cada subcolectividad pura:
+\begin{equation}\label{eq:dens_media_colectividad}
+[A] \equiv \sum_i w_i \mel{\alpha^{(i)}}{A}{\alpha^{(i)}} = \sum_i \sum_{a'} w_i \abs{\braket{a'}{\alpha^{(i)}}}^2 a',
+\end{equation}
+donde $\{\ket{a'}\}$ denota el conjunto completo de autoestados de $A$ con autovalores $a'$. Obsérvese que en~\eqref{eq:dens_media_colectividad} intervienen dos niveles conceptualmente distintos de probabilidad:
+\begin{itemize}
+  \item \textbf{Probabilidad mecano-cuántica $\abs{\braket{a'}{\alpha^{(i)}}}^2$:} Es la probabilidad intrínseca de obtener el autovalor $a'$ al medir el observable $A$ sobre un sistema preparado en el estado puro $\ket{\alpha^{(i)}}$. Su resultado es fundamentalmente indeterminado antes de efectuar la medida.
+  \item \textbf{Probabilidad estadística clásica $w_i$:} Es la fracción relativa de miembros de la colectividad que han sido preparados en el estado $\ket{\alpha^{(i)}}$. Refleja nuestra ignorancia clásica sobre el estado individual seleccionado al azar antes de la medida.
+\end{itemize}
+
+\subsubsection*{2. Definición y propiedades del operador densidad}
+
+Introduciendo una base ortonormal arbitraria $\{\ket{b'}\}$ mediante la relación de cierre $\sum_{b'} \ket{b'}\bra{b'} = I$ dos veces en~\eqref{eq:dens_media_colectividad}, podemos reescribir la media de la colectividad como:
+\begin{align}
+[A] &= \sum_i w_i \sum_{b'} \sum_{b''} \braket{\alpha^{(i)}}{b'}\mel{b'}{A}{b''}\braket{b''}{\alpha^{(i)}} \nonumber \\
+&= \sum_{b'} \sum_{b''} \left(\sum_i w_i \braket{b''}{\alpha^{(i)}}\braket{\alpha^{(i)}}{b'}\right)\mel{b'}{A}{b''}. \label{eq:dens_media_base}
+\end{align}
+En esta expresión queda factorizada la información que depende exclusivamente de la preparación estadística de la colectividad y no del observable $A$ medido. Esto motiva la definición del \textbf{operador densidad} $\rho$:
+\begin{equation}\label{eq:dens_operador_def}
+\rho \equiv \sum_i w_i \ket{\alpha^{(i)}}\bra{\alpha^{(i)}}.
+\end{equation}
+En la base $\{\ket{b'}\}$, los elementos de la correspondiente \textbf{matriz densidad} vienen dados por:
+\begin{equation}\label{eq:dens_matriz_elementos}
+\mel{b''}{\rho}{b'} = \sum_i w_i \braket{b''}{\alpha^{(i)}}\braket{\alpha^{(i)}}{b'}.
+\end{equation}
+Sustituyendo~\eqref{eq:dens_matriz_elementos} en~\eqref{eq:dens_media_base}, la media de la colectividad de cualquier observable $A$ adopta una forma extraordinariamente compacta:
+\begin{equation}\label{eq:dens_traza_A}
+[A] = \sum_{b'} \sum_{b''} \mel{b''}{\rho}{b'}\mel{b'}{A}{b''} = \sum_{b''} \mel{b''}{\rho A}{b''} = \operatorname{Tr}(\rho A).
+\end{equation}
+Dado que la traza de un operador es invariante bajo cambios de base unitarios, $\operatorname{Tr}(\rho A)$ puede evaluarse en cualquier representación que resulte conveniente.
+
+El operador densidad satisface tres propiedades fundamentales:
+\begin{enumerate}
+  \item \textbf{Hermiticidad ($\rho^{\dagger} = \rho$):} Como los pesos $w_i$ son reales y cada proyector $\ket{\alpha^{(i)}}\bra{\alpha^{(i)}}$ es autoadjunto, resulta inmediato que:
+  \begin{equation}\label{eq:dens_hermiticidad}
+  \rho^{\dagger} = \sum_i w_i^* \bigl(\ket{\alpha^{(i)}}\bra{\alpha^{(i)}}\bigr)^{\dagger} = \sum_i w_i \ket{\alpha^{(i)}}\bra{\alpha^{(i)}} = \rho.
+  \end{equation}
+
+  \item \textbf{Normalización ($\operatorname{Tr}(\rho) = 1$):} Evaluando la traza en una base ortonormal $\{\ket{b'}\}$ y suponiendo normalizados los estados $\ket{\alpha^{(i)}}$ ($\braket{\alpha^{(i)}}{\alpha^{(i)}} = 1$):
+  \begin{equation}\label{eq:dens_traza_uno}
+  \operatorname{Tr}(\rho) = \sum_{b'} \mel{b'}{\rho}{b'} = \sum_i w_i \sum_{b'} \braket{\alpha^{(i)}}{b'}\braket{b'}{\alpha^{(i)}} = \sum_i w_i \braket{\alpha^{(i)}}{\alpha^{(i)}} = \sum_i w_i = 1.
+  \end{equation}
+
+  \item \textbf{Positividad ($\rho \geq 0$):} Para todo ket $\ket{\phi}$, $\mel{\phi}{\rho}{\phi} = \sum_i w_i \abs{\braket{\phi}{\alpha^{(i)}}}^2 \geq 0$, lo que asegura que todos los autovalores de $\rho$ son reales y no negativos.
+\end{enumerate}
+
+\begin{ejemplo}
+\textbf{Número de parámetros independientes en un sistema de espín $\frac{1}{2}$.}
+Para un sistema de dimensión $N = 2$, una matriz hermítica $2\times 2$ general queda determinada por $N^2 = 4$ parámetros reales independientes. Al imponer la condición de normalización $\operatorname{Tr}(\rho) = 1$, se fija uno de ellos, por lo que únicamente \textbf{tres parámetros reales independientes} caracterizan por completo el operador densidad de una colectividad de espín $\frac{1}{2}$. Concretamente, basta conocer las medias de la colectividad $[S_x]$, $[S_y]$ y $[S_z]$ para reconstruir de forma unívoca la matriz densidad $\rho$ (véase el Problema~3.13), independientemente de cuán compleja haya sido la mezcla de estados puros utilizada para prepararla.
+\end{ejemplo}
+
+\subsubsection*{3. Caracterización de colectividades puras frente a mezcladas}
+
+En una \textbf{colectividad pura}, todo el peso estadístico recae sobre un único estado $\ket{\alpha^{(n)}}$, es decir, $w_i = \delta_{in}$, por lo que el operador densidad se reduce a un único proyector:
+\begin{equation}\label{eq:dens_pura}
+\rho = \ket{\alpha^{(n)}}\bra{\alpha^{(n)}}.
+\end{equation}
+En consecuencia, el operador densidad de una colectividad pura es \textbf{idempotente}:
+\begin{equation}\label{eq:dens_idempotente}
+\rho^2 = \ket{\alpha^{(n)}}\braket{\alpha^{(n)}}{\alpha^{(n)}}\bra{\alpha^{(n)}} = \ket{\alpha^{(n)}}\bra{\alpha^{(n)}} = \rho \iff \rho(\rho - I) = 0,
+\end{equation}
+de donde se sigue que todos los autovalores de $\rho$ son $1$ (con multiplicidad $1$) o $0$ (con multiplicidad $N - 1$). En su base propia, la matriz densidad de una colectividad pura adopta la forma diagonal:
+\begin{equation}\label{eq:dens_diagonal_pura}
+\rho \doteq \begin{pmatrix}
+0 & 0 & 0 & \cdots & 0 \\
+0 & 1 & 0 & \cdots & 0 \\
+0 & 0 & 0 & \cdots & 0 \\
+\vdots & \vdots & \vdots & \ddots & \vdots \\
+0 & 0 & 0 & \cdots & 0
+\end{pmatrix} \qquad (\text{forma diagonal}),
+\end{equation}
+y satisface la condición necesaria y suficiente de pureza:
+\begin{equation}\label{eq:dens_traza_rho2_pura}
+\operatorname{Tr}(\rho^2) = 1.
+\end{equation}
+Por el contrario, para cualquier \textbf{colectividad mezclada} (no pura), se cumple estrictamente (véase el Problema~3.11):
+\begin{equation}\label{eq:dens_traza_rho2_mezcla}
+\frac{1}{N} \leq \operatorname{Tr}(\rho^2) < 1,
+\end{equation}
+alcanzándose la cota inferior $1/N$ únicamente en la colectividad completamente aleatoria ($\rho = \frac{1}{N}I$).
+
+\subsubsection*{4. Construcción explícita de matrices densidad en sistemas de espín $\frac{1}{2}$}
+
+Para construir la matriz densidad en una base ortonormal $\{\ket{b'}\}$, descomponemos cada proyector $\ket{\alpha^{(i)}}\bra{\alpha^{(i)}}$ mediante la relación de cierre:
+\begin{equation}\label{eq:dens_proyector_base}
+\ket{\alpha^{(i)}}\bra{\alpha^{(i)}} = \sum_{b'} \sum_{b''} \ket{b'}\braket{b'}{\alpha^{(i)}}\braket{\alpha^{(i)}}{b''}\bra{b''}.
+\end{equation}
+Matricialmente, $\ket{\alpha^{(i)}}\bra{\alpha^{(i)}}$ se obtiene como el producto exterior de la matriz columna de componentes $\braket{b'}{\alpha^{(i)}}$ por la matriz fila conjugada $\braket{\alpha^{(i)}}{b''} = \braket{b''}{\alpha^{(i)}}^*$, sumando finalmente todas las contribuciones ponderadas por los pesos $w_i$. Veamos cuatro ejemplos fundamentales en la base propia de $S_z$ ($\ket{+} \doteq \binom{1}{0}$, $\ket{-} \doteq \binom{0}{1}$):
+
+\begin{ejemplo}
+\textbf{Haz completamente polarizado en la dirección $+z$ (colectividad pura).}
+Todos los miembros se encuentran en el estado $\ket{+}$ ($w_+ = 1$):
+\begin{equation}\label{eq:dens_ej1}
+\rho = \ket{+}\bra{+} \doteq \begin{pmatrix} 1 \\ 0 \end{pmatrix}\begin{pmatrix} 1 & 0 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}.
+\end{equation}
+\end{ejemplo}
+
+\begin{ejemplo}
+\textbf{Haz completamente polarizado en las direcciones $\pm x$ (colectividades puras).}
+Utilizando $\ket{S_x; \pm} = \frac{1}{\sqrt{2}}\bigl(\ket{+} \pm \ket{-}\bigr) \doteq \frac{1}{\sqrt{2}}\binom{1}{\pm 1}$:
+\begin{equation}\label{eq:dens_ej2}
+\rho = \ket{S_x; \pm}\bra{S_x; \pm} \doteq \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ \pm 1 \end{pmatrix} \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & \pm 1 \end{pmatrix} = \frac{1}{2}\begin{pmatrix} 1 & \pm 1 \\ \pm 1 & 1 \end{pmatrix}.
+\end{equation}
+\end{ejemplo}
+
+\begin{ejemplo}
+\textbf{Haz completamente no polarizado (colectividad totalmente aleatoria).}
+Puede describirse como una mezcla incoherente al $50\%$ de espín hacia arriba y hacia abajo respecto al eje $z$:
+\begin{equation}\label{eq:dens_ej3_z}
+\rho = \frac{1}{2}\ket{+}\bra{+} + \frac{1}{2}\ket{-}\bra{-} \doteq \frac{1}{2}\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} + \frac{1}{2}\begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} \frac{1}{2} & 0 \\ 0 & \frac{1}{2} \end{pmatrix} = \frac{1}{2}I.
+\end{equation}
+Si construimos el operador densidad como una mezcla incoherente al $50\%$ de $\ket{S_x; +}$ y $\ket{S_x; -}$, obtenemos exactamente la misma matriz:
+\begin{equation}\label{eq:dens_ej3_x}
+\rho = \frac{1}{2}\ket{S_x; +}\bra{S_x; +} + \frac{1}{2}\ket{S_x; -}\bra{S_x; -} \doteq \frac{1}{2}\begin{pmatrix} \frac{1}{2} & \frac{1}{2} \\ \frac{1}{2} & \frac{1}{2} \end{pmatrix} + \frac{1}{2}\begin{pmatrix} \frac{1}{2} & -\frac{1}{2} \\ -\frac{1}{2} & \frac{1}{2} \end{pmatrix} = \begin{pmatrix} \frac{1}{2} & 0 \\ 0 & \frac{1}{2} \end{pmatrix}.
+\end{equation}
+Esto demuestra rigurosamente que ambos preparados físicos son indistinguibles mediante cualquier medida cuántica. Además, como $\rho = \frac{1}{2}I$ y $\operatorname{Tr}(S_k) = 0$ ($k = x, y, z$), resulta:
+\[
+[S_x] = \operatorname{Tr}(\rho S_x) = \frac{1}{2}\operatorname{Tr}(S_x) = 0, \qquad [S_y] = 0, \qquad [S_z] = 0 \implies [\vect{S}] = \vect{0},
+\]
+confirmando la ausencia de una dirección privilegiada.
+\end{ejemplo}
+
+\begin{ejemplo}
+\textbf{Haz parcialmente polarizado (colectividad mezclada).}
+Consideremos una mezcla en proporción $3:1$ de una colectividad pura con espín según $+z$ ($w(S_z+) = 0.75 = \frac{3}{4}$) y otra con espín según $+x$ ($w(S_x+) = 0.25 = \frac{1}{4}$). Ponderando las matrices obtenidas en los Ejemplos~1 y~2:
+\begin{equation}\label{eq:dens_ej4}
+\rho = \frac{3}{4}\ket{+}\bra{+} + \frac{1}{4}\ket{S_x; +}\bra{S_x; +} \doteq \frac{3}{4}\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} + \frac{1}{4}\begin{pmatrix} \frac{1}{2} & \frac{1}{2} \\ \frac{1}{2} & \frac{1}{2} \end{pmatrix} = \begin{pmatrix} \frac{7}{8} & \frac{1}{8} \\ \frac{1}{8} & \frac{1}{8} \end{pmatrix}.
+\end{equation}
+Calculando las medias de la colectividad de las tres componentes de espín mediante $[S_k] = \operatorname{Tr}(\rho S_k) = \frac{\hbar}{2}\operatorname{Tr}(\rho\sigma_k)$, obtenemos:
+\begin{align*}
+  [S_x] & = \frac{\hbar}{2}\operatorname{Tr}\left[\begin{pmatrix} \frac{7}{8} & \frac{1}{8} \\ \frac{1}{8} & \frac{1}{8} \end{pmatrix}\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}\right] = \frac{\hbar}{8},\\
+  [S_y] & = \frac{\hbar}{2}\operatorname{Tr}\left[\begin{pmatrix} \frac{7}{8} & \frac{1}{8} \\ \frac{1}{8} & \frac{1}{8} \end{pmatrix}\begin{pmatrix} 0 & -\ii \\ \ii & 0 \end{pmatrix}\right] = 0,\\
+  [S_z] & = \frac{\hbar}{2}\operatorname{Tr}\left[\begin{pmatrix} \frac{7}{8} & \frac{1}{8} \\ \frac{1}{8} & \frac{1}{8} \end{pmatrix}\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}\right] = \frac{3\hbar}{8}.
+\end{align*}
+\end{ejemplo}
+
+
+
+
+
+
+\newpage
+%==============================================================
+% PROBLEMAS RESUELTOS
+%==============================================================
+\section{Problemas}
+
+% ------------------------------------------------------------
+%  Problema 3.1
+% ------------------------------------------------------------
+\begin{enunciado}
+Utilice la forma específica de $S_x$ dada en (3.25) para evaluar (3.23) y demuestre que $S_x$ rota como se espera un ángulo $\phi$ alrededor del eje $z$.
+\end{enunciado}
+
+\begin{resolucion}
+Partimos de las representaciones de los operadores de espín $S_x$, $S_y$ y $S_z$ en la base ortonormal $\{\ket{+}, \ket{-}\}$ de autoestados de $S_z$ (con $S_z\ket{\pm} = \pm\frac{\hbar}{2}\ket{\pm}$):
+\[
+S_x = \frac{\hbar}{2}\bigl(\ket{+}\bra{-} + \ket{-}\bra{+}\bigr), \quad
+S_y = \frac{\hbar}{2}\bigl(-\ii\ket{+}\bra{-} + \ii\ket{-}\bra{+}\bigr), \quad
+S_z = \frac{\hbar}{2}\bigl(\ket{+}\bra{+} - \ket{-}\bra{-}\bigr).
+\]
+
+La acción del operador unitario de rotación alrededor del eje $z$, $\mathcal{D}_z(\phi) = \exp\left(-\frac{\ii S_z \phi}{\hbar}\right)$, y de su adjunto sobre los autoestados de $S_z$ consiste en reemplazar $S_z$ por su autovalor correspondiente:
+\[
+\exp\left(\frac{\ii S_z \phi}{\hbar}\right)\ket{\pm} = e^{\pm\ii\phi/2}\ket{\pm}, \qquad
+\bra{\pm}\exp\left(-\frac{\ii S_z \phi}{\hbar}\right) = \bra{\pm}e^{\mp\ii\phi/2}.
+\]
+
+Evaluamos ahora la transformación de semejanza (3.23), $\mathcal{D}_z^{\dagger}(\phi) S_x \mathcal{D}_z(\phi)$, sustituyendo la forma explícita de $S_x$:
+\begin{align*}
+\exp\left(\frac{\ii S_z \phi}{\hbar}\right) S_x \exp\left(-\frac{\ii S_z \phi}{\hbar}\right)
+&= \frac{\hbar}{2}\exp\left(\frac{\ii S_z \phi}{\hbar}\right)\bigl(\ket{+}\bra{-} + \ket{-}\bra{+}\bigr)\exp\left(-\frac{\ii S_z \phi}{\hbar}\right) \\
+&= \frac{\hbar}{2}\Bigl[\bigl(e^{+\ii\phi/2}\ket{+}\bigr)\bigl(\bra{-}e^{+\ii\phi/2}\bigr) + \bigl(e^{-\ii\phi/2}\ket{-}\bigr)\bigl(\bra{+}e^{-\ii\phi/2}\bigr)\Bigr] \\
+&= \frac{\hbar}{2}\Bigl(e^{+\ii\phi}\ket{+}\bra{-} + e^{-\ii\phi}\ket{-}\bra{+}\Bigr).
+\end{align*}
+
+Aplicando la fórmula de Euler $e^{\pm\ii\phi} = \cos\phi \pm \ii\sin\phi$ y agrupando los términos proporcionales a $\cos\phi$ y $\sin\phi$:
+\begin{align*}
+\exp\left(\frac{\ii S_z \phi}{\hbar}\right) S_x \exp\left(-\frac{\ii S_z \phi}{\hbar}\right)
+&= \frac{\hbar}{2}\Bigl[(\cos\phi + \ii\sin\phi)\ket{+}\bra{-} + (\cos\phi - \ii\sin\phi)\ket{-}\bra{+}\Bigr] \\
+&= \frac{\hbar}{2}\bigl(\ket{+}\bra{-} + \ket{-}\bra{+}\bigr)\cos\phi - \frac{\hbar}{2}\bigl(-\ii\ket{+}\bra{-} + \ii\ket{-}\bra{+}\bigr)\sin\phi \\
+&= S_x \cos\phi - S_y \sin\phi.
+\end{align*}
+(Si se evalúa la rotación activa $\mathcal{D}_z(\phi) S_x \mathcal{D}_z^{\dagger}(\phi) = \exp\left(-\frac{\ii S_z \phi}{\hbar}\right) S_x \exp\left(\frac{\ii S_z \phi}{\hbar}\right)$, basta reemplazar $\phi \to -\phi$, obteniendo $S_x \cos\phi + S_y \sin\phi$.) En ambos casos, el operador de espín $S_x$ se transforma exactamente como la componente $x$ de un vector tridimensional bajo una rotación de ángulo $\phi$ alrededor del eje $z$.
+\end{resolucion}
+
+% ------------------------------------------------------------
+%  Problema 3.2
+% ------------------------------------------------------------
+\begin{enunciado}
+Halle los autovalores y autovectores de $\sigma_y = \begin{pmatrix} 0 & -\ii \\ \ii & 0 \end{pmatrix}$. Suponga que un electrón se encuentra en el estado de espín $\begin{pmatrix} \alpha \\ \beta \end{pmatrix}$. Si se mide $S_y$, ¿cuál es la probabilidad de obtener el resultado $\hbar/2$?
+\end{enunciado}
+
+\begin{resolucion}
+\subsubsection*{1. Autovalores y autovectores normalizados de $\sigma_y$}
+
+Planteamos la ecuación característica $\det(\sigma_y - \lambda I) = 0$ para determinar los autovalores $\lambda$:
+\[
+\det(\sigma_y - \lambda I) =
+\begin{vmatrix}
+-\lambda & -\ii \\
+\ii & -\lambda
+\end{vmatrix}
+= \lambda^2 - (-\ii)(\ii) = \lambda^2 - 1 = 0 \implies \lambda_{\pm} = \pm 1,
+\]
+en concordancia con que $S_y = \frac{\hbar}{2}\sigma_y$ posee autovalores $\pm\frac{\hbar}{2}$.
+
+Para hallar el autovector $v = \begin{pmatrix} v_1 \\ v_2 \end{pmatrix}$ asociado a cada autovalor $\lambda_{\pm}$, resolvemos el sistema homogéneo $(\sigma_y - \lambda_{\pm} I)v = 0$:
+\[
+\begin{pmatrix}
+-\lambda_{\pm} & -\ii \\
+\ii & -\lambda_{\pm}
+\end{pmatrix}
+\begin{pmatrix}
+v_1 \\ v_2
+\end{pmatrix}
+=
+\begin{pmatrix}
+0 \\ 0
+\end{pmatrix}
+\implies -\lambda_{\pm} v_1 - \ii v_2 = 0 \implies v_2 = \ii\lambda_{\pm} v_1.
+\]
+Eligiendo $v_1 \in \mathbb{R}_{>0}$ e imponiendo la condición de normalización $\abs{v_1}^2 + \abs{v_2}^2 = v_1^2(1 + \lambda_{\pm}^2) = 2v_1^2 = 1 \implies v_1 = \frac{1}{\sqrt{2}}$, los autoestados normalizados de $\sigma_y$ (y de $S_y$) en la base de $S_z$ son:
+\[
+\ket{S_y; +} \doteq \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ \ii \end{pmatrix} \quad (\lambda_+ = +1), \qquad
+\ket{S_y; -} \doteq \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -\ii \end{pmatrix} \quad (\lambda_- = -1).
+\]
+
+\subsubsection*{2. Probabilidad de obtener $+\hbar/2$ al medir $S_y$}
+
+Sea $\ket{\psi} \doteq \begin{pmatrix} \alpha \\ \beta \end{pmatrix}$ un estado de espín normalizado ($\abs{\alpha}^2 + \abs{\beta}^2 = 1$). De acuerdo con el postulado de medida de Born, la probabilidad de obtener el resultado $+\hbar/2$ al medir $S_y$ viene dada por el módulo al cuadrado de la amplitud de proyección $\braket{S_y; +}{\psi}$:
+\[
+\braket{S_y; +}{\psi} = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & -\ii \end{pmatrix}\begin{pmatrix} \alpha \\ \beta \end{pmatrix} = \frac{\alpha - \ii\beta}{\sqrt{2}}.
+\]
+Calculando el módulo al cuadrado y empleando $\abs{\alpha}^2 + \abs{\beta}^2 = 1$ junto con $\ii(\alpha^*\beta - \alpha\beta^*) = -2\operatorname{Im}(\alpha^*\beta)$:
+\begin{align*}
+P\!\left(S_y = +\frac{\hbar}{2}\right) &= \abs{\braket{S_y; +}{\psi}}^2 = \frac{1}{2}(\alpha^* + \ii\beta^*)(\alpha - \ii\beta) \\
+&= \frac{1}{2}\Bigl[\abs{\alpha}^2 + \abs{\beta}^2 - \ii(\alpha^*\beta - \alpha\beta^*)\Bigr] = \frac{1}{2}\Bigl[1 + 2\operatorname{Im}(\alpha^*\beta)\Bigr] = \frac{1}{2} + \operatorname{Im}(\alpha^*\beta).
+\end{align*}
+(Comprobación inmediata: para $\ket{\psi} = \ket{S_y; +}$, se tiene $\alpha = \frac{1}{\sqrt{2}}$ y $\beta = \frac{\ii}{\sqrt{2}}$, de modo que $\operatorname{Im}(\alpha^*\beta) = \frac{1}{2}$ y $P(+\hbar/2) = 1$; para $\ket{\psi} = \ket{S_y; -}$, $\operatorname{Im}(\alpha^*\beta) = -\frac{1}{2}$ y $P(+\hbar/2) = 0$.)
+
+\begin{nota}
+De forma complementaria, el valor esperado de $S_y$ en el estado $\ket{\psi}$ resulta:
+\[
+\ev{S_y} = \mel{\psi}{S_y}{\psi} = \frac{\hbar}{2}\begin{pmatrix} \alpha^* & \beta^* \end{pmatrix}\begin{pmatrix} 0 & -\ii \\ \ii & 0 \end{pmatrix}\begin{pmatrix} \alpha \\ \beta \end{pmatrix} = \frac{\ii\hbar}{2}(\beta^*\alpha - \alpha^*\beta) = \hbar\operatorname{Im}(\alpha^*\beta),
+\]
+lo que concuerda exactamente con $\ev{S_y} = \left(+\frac{\hbar}{2}\right)P(+\hbar/2) + \left(-\frac{\hbar}{2}\right)\bigl[1 - P(+\hbar/2)\bigr] = \hbar\bigl[P(+\hbar/2) - \frac{1}{2}\bigr]$.
+\end{nota}
+\end{resolucion}
+
+% ------------------------------------------------------------
+%  Problema 3.3
+% ------------------------------------------------------------
+\begin{enunciado}
+Halle, mediante construcción explícita utilizando las matrices de Pauli, los autovalores del hamiltoniano
+\[
+H = -\frac{2\mu}{\hbar}\vect{S}\cdot\vect{B}
+\]
+para una partícula de espín $\frac{1}{2}$ en presencia de un campo magnético $\vect{B} = B_x\hat{\vect{x}} + B_y\hat{\vect{y}} + B_z\hat{\vect{z}}$.
+\end{enunciado}
+
+\begin{resolucion}
+Para una partícula de espín $\frac{1}{2}$, el operador vector de espín se representa en la base de autoestados de $S_z$ mediante las matrices de Pauli según $\vect{S} \doteq \frac{\hbar}{2}\vect{\sigma}$, donde
+\[
+\sigma_x = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \qquad
+\sigma_y = \begin{pmatrix} 0 & -\ii \\ \ii & 0 \end{pmatrix}, \qquad
+\sigma_z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}.
+\]
+
+Sustituyendo esta representación en el hamiltoniano de interacción magnética, obtenemos su matriz $2\times 2$ explícita:
+\begin{align*}
+H &\doteq -\mu\bigl(B_x \sigma_x + B_y \sigma_y + B_z \sigma_z\bigr) \\
+&= -\mu\left[
+B_x\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} +
+B_y\begin{pmatrix} 0 & -\ii \\ \ii & 0 \end{pmatrix} +
+B_z\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}
+\right] \\
+&= \mu\begin{pmatrix}
+-B_z & -B_x + \ii B_y \\
+-B_x - \ii B_y & B_z
+\end{pmatrix}.
+\end{align*}
+
+Para determinar los autovalores de energía $\lambda$ de $H$, planteamos la ecuación característica:
+\begin{align*}
+    0 & = \det(H - \lambda I) =
+    \begin{vmatrix}
+    -\mu B_z - \lambda & \mu(-B_x + \ii B_y) \\
+    \mu(-B_x - \ii B_y) & \mu B_z - \lambda
+    \end{vmatrix} =\\
+    & = -(\mu B_z + \lambda)(\mu B_z - \lambda) - \mu^2(B_x + \ii B_y)(B_x - \ii B_y) = \lambda^2 - \mu^2\bigl(B_x^2 + B_y^2 + B_z^2\bigr) \\
+\end{align*}
+Definiendo el módulo del campo magnético $B \equiv \abs{\vect{B}} = \sqrt{B_x^2 + B_y^2 + B_z^2}$, despejamos directamente los dos autovalores de energía:
+\[
+\lambda^2 = \mu^2B^2 \:\implies\: \lambda_{\pm} = \pm\mu B.
+\]
+Como era de esperar por invariancia rotacional, el espectro de energía depende únicamente de la magnitud del campo magnético $B$ y no de su orientación espacial.
+\end{resolucion}
+
+% ------------------------------------------------------------
+%  Problema 3.4
+% ------------------------------------------------------------
+\begin{enunciado}
+Considere la matriz $2\times 2$ definida por
+\[
+U = \frac{a_0 + \ii\vect{\sigma}\cdot\vect{a}}{a_0 - \ii\vect{\sigma}\cdot\vect{a}},
+\]
+donde $a_0$ es un número real y $\vect{a}$ es un vector tridimensional con componentes reales.
+\begin{enumerate}
+  \item Demuestre que $U$ es unitaria y unimodular.
+  \item En general, una matriz unitaria y unimodular de tamaño $2\times 2$ representa una rotación en tres dimensiones. Halle el eje y el ángulo de rotación apropiados para $U$ en términos de $a_0$, $a_1$, $a_2$ y $a_3$.
+\end{enumerate}
+\end{enunciado}
+
+\begin{resolucion}
+Definimos el operador $A \equiv a_0 I + \ii\vect{\sigma}\cdot\vect{a}$, donde $I$ es la matriz identidad $2\times 2$. Dado que $a_0 \in \mathbb{R}$, las componentes $a_k \in \mathbb{R}$ ($k = 1, 2, 3$) y las matrices de Pauli son hermíticas ($\sigma_k^{\dagger} = \sigma_k$), el operador hermítico conjugado de $A$ es:
+\[
+A^{\dagger} = a_0 I - \ii\vect{\sigma}\cdot\vect{a}.
+\]
+Obsérvese que $A$ y $A^{\dagger}$ conmutan entre sí ($\comm{A}{A^{\dagger}} = 0$), por lo que el cociente $U = A(A^{\dagger})^{-1} = (A^{\dagger})^{-1}A$ está definido sin ambigüedad de orden (siempre que $(a_0, \vect{a}) \neq (0, \vect{0})$).
+
+Aplicando la identidad de las matrices de Pauli
+\[
+(\vect{\sigma}\cdot\vect{a})(\vect{\sigma}\cdot\vect{b}) = (\vect{a}\cdot\vect{b})I + \ii\vect{\sigma}\cdot(\vect{a}\times\vect{b})
+\]
+para $\vect{b} = \vect{a}$, tenemos $(\vect{\sigma}\cdot\vect{a})^2 = \abs{\vect{a}}^2 I$, de modo que:
+\[
+A A^{\dagger} = A^{\dagger} A = \bigl(a_0 I + \ii\vect{\sigma}\cdot\vect{a}\bigr)\bigl(a_0 I - \ii\vect{\sigma}\cdot\vect{a}\bigr) = a_0^2 I + (\vect{\sigma}\cdot\vect{a})^2 = \bigl(a_0^2 + \abs{\vect{a}}^2\bigr)I \equiv \alpha^2 I,
+\]
+donde $\alpha^2 \equiv a_0^2 + a_1^2 + a_2^2 + a_3^2 > 0$.
+\subsubsection*{(a) Demostración de que $U$ es unitaria y unimodular:}
+
+  \begin{itemize}
+    \item \textbf{Unitariedad ($U U^{\dagger} = U^{\dagger} U = I$):} Utilizando que la operación de adjunción conmuta con la inversión matricial, $\bigl[(A^{\dagger})^{-1}\bigr]^{\dagger} = (A^{\dagger\dagger})^{-1} = A^{-1}$, calculamos:
+    \begin{align*}
+        U U^{\dagger} & = \bigl[A(A^{\dagger})^{-1}\bigr]\bigl[A(A^{\dagger})^{-1}\bigr]^{\dagger} = A(A^{\dagger})^{-1} A^{-1} A^{\dagger} = A\bigl(A A^{\dagger}\bigr)^{-1} A^{\dagger}\\
+        & = A\left(\frac{1}{\alpha^2}I\right)A^{\dagger} = \frac{A A^{\dagger}}{\alpha^2} = I.
+    \end{align*}
+    De forma análoga $U^{\dagger} U = I$, lo que prueba que $U$ es unitaria (esta construcción corresponde a la \emph{transformada de Cayley} del operador hermítico $H \equiv \vect{\sigma}\cdot\vect{a}$).
+
+    \item \textbf{Unimodularidad ($\det U = +1$):} Escribiendo explícitamente la representación matricial $2\times 2$ de $A$ y $A^{\dagger}$ en la base de $\sigma_z$,
+    \[
+    A = \begin{pmatrix} a_0 + \ii a_3 & \ii a_1 + a_2 \\ \ii a_1 - a_2 & a_0 - \ii a_3 \end{pmatrix}, \qquad
+    A^{\dagger} = \begin{pmatrix} a_0 - \ii a_3 & -\ii a_1 - a_2 \\ -\ii a_1 + a_2 & a_0 + \ii a_3 \end{pmatrix},
+    \]
+    calculamos ambos determinantes:
+    \begin{align*}
+    \det A &= (a_0 + \ii a_3)(a_0 - \ii a_3) - (\ii a_1 + a_2)(\ii a_1 - a_2) = a_0^2 + a_3^2 + a_1^2 + a_2^2 = \alpha^2, \\
+    \det A^{\dagger} &= (a_0 - \ii a_3)(a_0 + \ii a_3) - (-\ii a_1 - a_2)(-\ii a_1 + a_2) = a_0^2 + a_3^2 + a_1^2 + a_2^2 = \alpha^2.
+    \end{align*}
+    (También se deduce inmediatamente de $\det(a_0 I \pm \ii H) = a_0^2 \pm \ii a_0\operatorname{Tr}(H) - \det H = a_0^2 + \abs{\vect{a}}^2 = \alpha^2$, al ser $\operatorname{Tr}(H) = \sum_k a_k\operatorname{Tr}(\sigma_k) = 0$.) Por tanto:
+    \[
+    \det U = \det\bigl[A(A^{\dagger})^{-1}\bigr] = \frac{\det A}{\det A^{\dagger}} = \frac{\alpha^2}{\alpha^2} = +1,
+    \]
+    confirmando que $U \in \mathrm{SU}(2)$ es unimodular.
+  \end{itemize}
+
+\subsubsection*{(b) Eje y ángulo de rotación asociados a $U$:}
+
+  Para expresar $U$ en forma explícita, eliminamos la inversa matricial multiplicando numerador y denominador por $A$:
+  \[
+  U = A(A^{\dagger})^{-1} = A^2 A^{-1}(A^{\dagger})^{-1} = A^2 (A^{\dagger} A)^{-1} = \frac{1}{\alpha^2}A^2.
+  \]
+  Calculando el cuadrado de $A$ mediante $(\vect{\sigma}\cdot\vect{a})^2 = \abs{\vect{a}}^2 I$,
+  \[
+  A^2 = \bigl(a_0 I + \ii\vect{\sigma}\cdot\vect{a}\bigr)^2 = \bigl(a_0^2 - \abs{\vect{a}}^2\bigr)I + 2\ii a_0(\vect{\sigma}\cdot\vect{a}),
+  \]
+  obtenemos directamente la descomposición de $U$ en la base $\{I, \vect{\sigma}\}$:
+  \[
+  U = \frac{a_0^2 - \abs{\vect{a}}^2}{\alpha^2}I + \ii\left(\frac{2a_0\abs{\vect{a}}}{\alpha^2}\right)\left(\vect{\sigma}\cdot\frac{\vect{a}}{\abs{\vect{a}}}\right)
+  = \frac{1}{\alpha^2}
+  \begin{pmatrix}
+  a_0^2 - \abs{\vect{a}}^2 + 2\ii a_0 a_3 & 2a_0 a_2 + 2\ii a_0 a_1 \\
+  -2a_0 a_2 + 2\ii a_0 a_1 & a_0^2 - \abs{\vect{a}}^2 - 2\ii a_0 a_3
+  \end{pmatrix},
+  \]
+  donde $\abs{\vect{a}} = \sqrt{a_1^2 + a_2^2 + a_3^2}$ y $\alpha^2 = a_0^2 + \abs{\vect{a}}^2$.
+
+  Comparamos esta expresión con la representación espinorial estándar de una rotación espacial de ángulo $\phi$ alrededor del vector unitario $\hat{\vect{n}} = (n_x, n_y, n_z)$ (parametrización de Cayley-Klein):
+  \begin{align*}   
+    \mathcal{D}^{(1/2)}(\hat{\vect{n}}, \phi) & = \exp\left(-\frac{\ii\vect{\sigma}\cdot\hat{\vect{n}}\,\phi}{2}\right)
+    = I\cos\left(\frac{\phi}{2}\right) - \ii(\vect{\sigma}\cdot\hat{\vect{n}})\sin\left(\frac{\phi}{2}\right)\\
+    & = \begin{pmatrix}
+    \cos\dfrac{\phi}{2} - \ii n_z\sin\dfrac{\phi}{2} & (-n_y - \ii n_x)\sin\dfrac{\phi}{2} \\[1.5ex]
+    (n_y - \ii n_x)\sin\dfrac{\phi}{2} & \cos\dfrac{\phi}{2} + \ii n_z\sin\dfrac{\phi}{2}
+    \end{pmatrix}.
+  \end{align*}
+
+  Igualando término a término (restringiendo $\phi \in [0, 2\pi)$ de modo que $\sin(\phi/2) \geq 0$):
+  \[
+  \cos\left(\frac{\phi}{2}\right) = \frac{a_0^2 - \abs{\vect{a}}^2}{a_0^2 + \abs{\vect{a}}^2}, \qquad
+  \sin\left(\frac{\phi}{2}\right) = \sqrt{1 - \cos^2\left(\frac{\phi}{2}\right)} = \frac{2\abs{a_0}\abs{\vect{a}}}{a_0^2 + \abs{\vect{a}}^2}.
+  \]
+  De aquí se desprende que $\tan\left(\frac{\phi}{4}\right) = \frac{\abs{\vect{a}}}{\abs{a_0}}$ (para $a_0 > 0$, $\sin(\phi/2) = \frac{2a_0\abs{\vect{a}}}{a_0^2 + \abs{\vect{a}}^2}$), de modo que el \textbf{ángulo de rotación} $\phi$ viene dado por:
+  \[
+  \phi = 2\arccos\left(\frac{a_0^2 - \abs{\vect{a}}^2}{a_0^2 + \abs{\vect{a}}^2}\right) = 4\arctan\left(\frac{\abs{\vect{a}}}{a_0}\right) \quad (\text{para } a_0 > 0).
+  \]
+
+  Finalmente, identificando los coeficientes de $\sigma_x$, $\sigma_y$ y $\sigma_z$ (para $a_0 > 0$, donde $\sin(\phi/2) = \frac{2a_0\abs{\vect{a}}}{\alpha^2} > 0$), obtenemos las componentes del \textbf{eje unitario de rotación} $\hat{\vect{n}}$:
+  \[
+  -n_x\sin\left(\frac{\phi}{2}\right) = \frac{2a_0 a_1}{\alpha^2} \implies n_x = -\frac{a_1}{\abs{\vect{a}}}, \qquad
+  n_y = -\frac{a_2}{\abs{\vect{a}}}, \qquad
+  n_z = -\frac{a_3}{\abs{\vect{a}}},
+  \]
+  es decir,
+  \[
+  \hat{\vect{n}} = -\frac{\vect{a}}{\abs{\vect{a}}} = -\frac{a_1\hat{\vect{x}} + a_2\hat{\vect{y}} + a_3\hat{\vect{z}}}{\sqrt{a_1^2 + a_2^2 + a_3^2}} \qquad (a_0 > 0),
+  \]
+  mientras que si $a_0 < 0$ el signo de $\sin(\phi/2) = \frac{2\abs{a_0}\abs{\vect{a}}}{\alpha^2}$ invierte el sentido del eje a $\hat{\vect{n}} = +\frac{\vect{a}}{\abs{\vect{a}}}$.
+\end{resolucion}
+
+% ------------------------------------------------------------
+%  Problema 3.5
+% ------------------------------------------------------------
+\begin{enunciado}
+El hamiltoniano dependiente del espín de un sistema electrón-positrón en presencia de un campo magnético uniforme en la dirección $z$ puede escribirse como
+\[
+H = A\vect{S}^{(e^-)}\cdot\vect{S}^{(e^+)} + \left(\frac{eB}{mc}\right)\left(S_z^{(e^-)} - S_z^{(e^+)}\right).
+\]
+Suponga que la función de espín del sistema viene dada por $\chi_+^{(e^-)}\chi_-^{(e^+)}$.
+\begin{enumerate}
+  \item ¿Es esta una autofunción de $H$ en el límite $A \to 0$, $\frac{eB}{mc} \neq 0$? Si lo es, ¿cuál es el autovalor de energía? Si no lo es, ¿cuál es el valor esperado de $H$?
+  \item El mismo problema cuando $\frac{eB}{mc} \to 0$, $A \neq 0$.
+\end{enumerate}
+\end{enunciado}
+
+\begin{resolucion}
+Representamos el estado producto de espín del sistema electrón-positrón en la base desacoplada $\{ \ket{\pm}_{e^-} \otimes \ket{\pm}_{e^+} \}$ como
+\[
+\chi_{\text{total}} = \chi_+^{(e^-)}\chi_-^{(e^+)} \doteq \ket{+} \otimes \ket{-} \equiv \ket{+-},
+\]
+donde el primer índice corresponde al electrón ($e^-$) y el segundo al positrón ($e^+$), satisfaciendo las relaciones de autovalores individuales:
+\[
+S_z^{(e^-)}\ket{+-} = +\frac{\hbar}{2}\ket{+-}, \qquad S_z^{(e^+)}\ket{+-} = -\frac{\hbar}{2}\ket{+-}.
+\]
+
+\begin{enumerate}
+  \item \textbf{Límite $A \to 0$, $\frac{eB}{mc} \neq 0$ (interacción Zeeman dominante):}
+
+  En este régimen el hamiltoniano se reduce exclusivamente al término magnético:
+  \[
+  H = \left(\frac{eB}{mc}\right)\left(S_z^{(e^-)} - S_z^{(e^+)}\right).
+  \]
+  Aplicando $H$ sobre el estado $\ket{+-}$, obtenemos directamente:
+  \[
+  H\ket{+-} = \left(\frac{eB}{mc}\right)\left[\frac{\hbar}{2} - \left(-\frac{\hbar}{2}\right)\right]\ket{+-} = \frac{eB\hbar}{mc}\ket{+-}.
+  \]
+  Por consiguiente, $\ket{+-}$ \textbf{sí es una autofunción} de $H$, con autovalor de energía
+  \[
+  E = \frac{eB\hbar}{mc} = \hbar\omega \qquad \left(\omega \equiv \frac{eB}{mc}\right).
+  \]
+  (Bajo evolución temporal, $\ket{+-; t} = e^{-\ii\omega t}\ket{+-}$, recuperando el estado inicial tras un período $T = \frac{2\pi}{\omega}$, lo cual refleja que el estado posee proyección nula $m_s = 0$ pero diferencia de momentos magnéticos opuestos.)
+
+  \item \textbf{Límite $\frac{eB}{mc} \to 0$, $A \neq 0$ (acoplamiento hiperfino dominante):}
+
+  En ausencia de campo externo, el hamiltoniano viene dado únicamente por el acoplamiento espín-espín:
+  \[
+  H = A\vect{S}^{(e^-)}\cdot\vect{S}^{(e^+)} = A\left(S_x^{(e^-)} S_x^{(e^+)} + S_y^{(e^-)} S_y^{(e^+)} + S_z^{(e^-)} S_z^{(e^+)}\right).
+  \]
+  Recordando la acción de las componentes transversales $S_x$ y $S_y$ sobre los autoestados de $S_z$ ($S_x\ket{\pm} = \frac{\hbar}{2}\ket{\mp}$ y $S_y\ket{\pm} = \pm\frac{\ii\hbar}{2}\ket{\mp}$), evaluamos cada término por separado sobre $\ket{+-}$:
+  \begin{align*}
+  S_x^{(e^-)} S_x^{(e^+)}\ket{+-} &= \bigl(S_x^{(e^-)}\ket{+}\bigr) \otimes \bigl(S_x^{(e^+)}\ket{-}\bigr) = \left(\frac{\hbar}{2}\ket{-}\right) \otimes \left(\frac{\hbar}{2}\ket{+}\right) = +\frac{\hbar^2}{4}\ket{-+}, \\
+  S_y^{(e^-)} S_y^{(e^+)}\ket{+-} &= \bigl(S_y^{(e^-)}\ket{+}\bigr) \otimes \bigl(S_y^{(e^+)}\ket{-}\bigr) = \left(+\frac{\ii\hbar}{2}\ket{-}\right) \otimes \left(-\frac{\ii\hbar}{2}\ket{+}\right) = +\frac{\hbar^2}{4}\ket{-+}, \\
+  S_z^{(e^-)} S_z^{(e^+)}\ket{+-} &= \bigl(S_z^{(e^-)}\ket{+}\bigr) \otimes \bigl(S_z^{(e^+)}\ket{-}\bigr) = \left(+\frac{\hbar}{2}\ket{+}\right) \otimes \left(-\frac{\hbar}{2}\ket{-}\right) = -\frac{\hbar^2}{4}\ket{+-}.
+  \end{align*}
+  De forma equivalente, mediante operadores escalera $S_{\pm} = S_x \pm \ii S_y$, se tiene:
+  \[
+  \vect{S}^{(e^-)}\cdot\vect{S}^{(e^+)} = S_z^{(e^-)} S_z^{(e^+)} + \frac{1}{2}\bigl(S_+^{(e^-)} S_-^{(e^+)} + S_-^{(e^-)} S_+^{(e^+)}\bigr),
+  \]
+  donde $S_+^{(e^-)}\ket{+} = 0$ y $S_-^{(e^-)} S_+^{(e^+)}\ket{+-} = \hbar^2\ket{-+}$.
+
+  Sumando las tres contribuciones, resulta:
+  \[
+  H\ket{+-} = A\left(\frac{\hbar^2}{4}\ket{-+} + \frac{\hbar^2}{4}\ket{-+} - \frac{\hbar^2}{4}\ket{+-}\right) = \frac{A\hbar^2}{4}\Bigl(2\ket{-+} - \ket{+-}\Bigr).
+  \]
+  Dado que $H\ket{+-}$ contiene una componente no nula según el estado ortogonal $\ket{-+}$, concluimos que $\ket{+-}$ \textbf{no es una autofunción} de $H$.
+  
+  Los autoestados de $\vect{S}^{(e^-)}\cdot\vect{S}^{(e^+)}$ con $m_s = 0$ son las combinaciones:
+  \begin{itemize}
+    \item Simétrica triplete: $\frac{1}{\sqrt{2}}(\ket{+-} + \ket{-+})$.
+    \item Antisimétrica singlete: $\frac{1}{\sqrt{2}}(\ket{+-} - \ket{-+})$.
+  \end{itemize}
+  Calculamos finalmente el valor esperado de $H$ en el estado normalizado $\ket{+-}$, utilizando la ortonormalidad $\braket{+-}{-+} = 0$ y $\braket{+-}{+-} = 1$:
+  \[
+  \ev{H} = \mel{+-}{H}{+-} = \frac{A\hbar^2}{4}\Bigl(2\braket{+-}{-+} - \braket{+-}{+-}\Bigr) = -\frac{A\hbar^2}{4}.
+  \]
+\end{enumerate}
+\end{resolucion}
+
+% ------------------------------------------------------------
+%  Problema 3.6
+% ------------------------------------------------------------
+\begin{enunciado}
+Considere una partícula de espín $1$. Evalúe los elementos de matriz de
+\[
+S_z(S_z + \hbar)(S_z - \hbar) \qquad \text{y} \qquad S_x(S_x + \hbar)(S_x - \hbar).
+\]
+\end{enunciado}
+
+\begin{resolucion}
+Una partícula de espín $s = 1$ se describe en un espacio de Hilbert complejo de dimensión $2s + 1 = 3$, generado por la base ortonormal estándar de autoestados simultáneos de $\vect{S}^2$ y $S_z$, que denotamos como $\{\ket{+} \equiv \ket{1, 1},\; \ket{0} \equiv \ket{1, 0},\; \ket{-} \equiv \ket{1, -1}\}$. Estos estados satisfacen:
+\[
+\vect{S}^2\ket{1, m} = \hbar^2 s(s + 1)\ket{1, m} = 2\hbar^2\ket{1, m}, \qquad
+S_z\ket{1, m} = \hbar m\ket{1, m} \quad (m \in \{+1, 0, -1\}),
+\]
+es decir,
+\[
+S_z\ket{+} = +\hbar\ket{+}, \qquad S_z\ket{0} = 0, \qquad S_z\ket{-} = -\hbar\ket{-}.
+\]
+
+\subsubsection*{1. Evaluación de $S_z(S_z + \hbar I)(S_z - \hbar I)$}
+
+Factorizando el producto de los dos últimos términos como $S_z(S_z + \hbar I)(S_z - \hbar I) = S_z(S_z^2 - \hbar^2 I)$ (donde $I$ es el operador identidad) y evaluando su acción sobre cada vector de la base propia de $S_z$, obtenemos:
+\begin{align*}
+S_z(S_z^2 - \hbar^2 I)\ket{+} &= \hbar(\hbar^2 - \hbar^2)\ket{+} = 0, \\
+S_z(S_z^2 - \hbar^2 I)\ket{0} &= 0(0^2 - \hbar^2)\ket{0} = 0, \\
+S_z(S_z^2 - \hbar^2 I)\ket{-} &= -\hbar\bigl[(-\hbar)^2 - \hbar^2\bigr]\ket{-} = 0.
+\end{align*}
+Puesto que el operador anula a todos los vectores de una base completa del espacio de estados, se trata del operador idénticamente nulo:
+\[
+S_z(S_z + \hbar I)(S_z - \hbar I) = 0 \Rightarrow \mel{1, m'}{S_z(S_z + \hbar I)(S_z - \hbar I)}{1, m} = 0,\; \forall\, m, m' \in \{+1, 0, -1\}.
+\]
+
+\subsubsection*{2. Evaluación de $S_x(S_x + \hbar I)(S_x - \hbar I)$}
+
+Por isotropía del espacio tridimensional, el operador $S_x$ posee exactamente el mismo espectro de autovalores $\{+\hbar, 0, -\hbar\}$ que $S_z$ (ambos están relacionados mediante una transformación unitaria de rotación $\mathcal{D}_y(\pi/2)$), por lo que su polinomio característico también se anula idénticamente. Podemos comprobarlo explícitamente por dos vías equivalentes:
+
+\begin{itemize}
+  \item \textbf{Mediante operadores escalera:} Expresamos $S_x = \frac{1}{2}(S_+ + S_-)$, donde $S_{\pm} = S_x \pm \ii S_y$ actúan sobre la base de $S_z$ según $S_{\pm}\ket{1, m} = \hbar\sqrt{2 - m(m \pm 1)}\ket{1, m \pm 1}$:
+  \begin{align*}
+  S_+\ket{+} &= 0, & S_+\ket{0} &= \sqrt{2}\hbar\ket{+}, & S_+\ket{-} &= \sqrt{2}\hbar\ket{0}, \\
+  S_-\ket{+} &= \sqrt{2}\hbar\ket{0}, & S_-\ket{0} &= \sqrt{2}\hbar\ket{-}, & S_-\ket{-} &= 0.
+  \end{align*}
+  Calculando la acción de $S_x^2 = \frac{1}{4}(S_+^2 + S_-^2 + S_+ S_- + S_- S_+)$ sobre cada ket base:
+  \begin{align*}
+  S_x^2\ket{+} &= \frac{1}{4}\bigl(0 + 2\hbar^2\ket{-} + 2\hbar^2\ket{+} + 0\bigr) = \frac{\hbar^2}{2}\bigl(\ket{+} + \ket{-}\bigr), \\
+  S_x^2\ket{0} &= \frac{1}{4}\bigl(0 + 0 + 2\hbar^2\ket{0} + 2\hbar^2\ket{0}\bigr) = \hbar^2\ket{0}, \\
+  S_x^2\ket{-} &= \frac{1}{4}\bigl(2\hbar^2\ket{+} + 0 + 0 + 2\hbar^2\ket{-}\bigr) = \frac{\hbar^2}{2}\bigl(\ket{+} + \ket{-}\bigr).
+  \end{align*}
+  Aplicando ahora $S_x$ sobre los vectores resultantes (notando que $S_x\ket{+} = \frac{\hbar}{\sqrt{2}}\ket{0}$, $S_x\ket{0} = \frac{\hbar}{\sqrt{2}}(\ket{+} + \ket{-})$ y $S_x\ket{-} = \frac{\hbar}{\sqrt{2}}\ket{0}$):
+  \begin{align*}
+  S_x^3\ket{+} &= \frac{\hbar^2}{2}S_x\bigl(\ket{+} + \ket{-}\bigr) = \frac{\hbar^2}{2}\left(\frac{\hbar}{\sqrt{2}}\ket{0} + \frac{\hbar}{\sqrt{2}}\ket{0}\right) = \frac{\hbar^3}{\sqrt{2}}\ket{0} = \hbar^2 S_x\ket{+}, \\
+  S_x^3\ket{0} &= \hbar^2 S_x\ket{0}, \\
+  S_x^3\ket{-} &= \frac{\hbar^2}{2}S_x\bigl(\ket{+} + \ket{-}\bigr) = \frac{\hbar^3}{\sqrt{2}}\ket{0} = \hbar^2 S_x\ket{-}.
+  \end{align*}
+  Por tanto, $S_x^3 = \hbar^2 S_x$ en todo el espacio de estados, de modo que $S_x(S_x + \hbar I)(S_x - \hbar I) = S_x^3 - \hbar^2 S_x = 0$.
+
+  \item \textbf{Mediante representación matricial en la base de $S_z$:} Usando $S_x \doteq \frac{\hbar}{\sqrt{2}}\begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}$, tenemos:
+  \[
+  S_x^2 \doteq \frac{\hbar^2}{2}\begin{pmatrix} 1 & 0 & 1 \\ 0 & 2 & 0 \\ 1 & 0 & 1 \end{pmatrix} \implies
+  S_x^3 \doteq \frac{\hbar^3}{2\sqrt{2}}\begin{pmatrix} 0 & 2 & 0 \\ 2 & 0 & 2 \\ 0 & 2 & 0 \end{pmatrix} = \frac{\hbar^3}{\sqrt{2}}\begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix} = \hbar^2 S_x.
+  \]
+\end{itemize}
+
+En consecuencia, todos los elementos de matriz de ambos operadores son idénticamente nulos en cualquier base:
+\[
+\mel{1, m'}{S_z(S_z + \hbar I)(S_z - \hbar I)}{1, m} = 0, \qquad \mel{1, m'}{S_x(S_x + \hbar I)(S_x - \hbar I)}{1, m} = 0.
+\]
+\end{resolucion}
+
+% ------------------------------------------------------------
+%  Problema 3.7
+% ------------------------------------------------------------
+\begin{enunciado}
+Sea el hamiltoniano de un cuerpo rígido
+\[
+H = \frac{1}{2}\left(\frac{K_1^2}{I_1} + \frac{K_2^2}{I_2} + \frac{K_3^2}{I_3}\right),
+\]
+donde $\vect{K}$ es el momento angular en el sistema de referencia del cuerpo. A partir de esta expresión, obtenga la ecuación de movimiento de Heisenberg para $\vect{K}$ y halle después las ecuaciones de movimiento de Euler en el límite de correspondencia.
+\end{enunciado}
+
+\begin{resolucion}
+\subsubsection*{1. Ecuaciones de movimiento de Heisenberg para $\vect{K}$}
+
+En la imagen de Heisenberg, la evolución temporal de un operador independiente explícitamente del tiempo viene gobernada por la ecuación de Heisenberg:
+\[
+\dv{\vect{K}}{t} = \frac{1}{\ii\hbar}\comm{\vect{K}}{H} = \frac{\ii}{\hbar}\comm{H}{\vect{K}}.
+\]
+Nótese un aspecto fundamental: las componentes $K_1, K_2, K_3$ son las proyecciones del momento angular sobre los \textbf{ejes solidarios al cuerpo en rotación} (rotaciones pasivas de los ejes), por lo que satisfacen las relaciones de conmutación anómalas (con signo opuesto respecto a las componentes en el sistema fijo del laboratorio):
+\[
+\comm{K_i}{K_j} = -\ii\hbar\,\epsilon_{ijk} K_k \implies \comm{K_1}{K_2} = -\ii\hbar K_3, \quad \comm{K_2}{K_3} = -\ii\hbar K_1, \quad \comm{K_3}{K_1} = -\ii\hbar K_2.
+\]
+
+Evaluamos en primer lugar la derivada temporal de la primera componente $K_1$. Como $\comm{K_1}{K_1^2} = 0$, la ecuación de Heisenberg se reduce a:
+\[
+\dv{K_1}{t} = \frac{1}{\ii\hbar}\comm{K_1}{\frac{1}{2}\left(\frac{K_1^2}{I_1} + \frac{K_2^2}{I_2} + \frac{K_3^2}{I_3}\right)} = \frac{1}{2\ii\hbar}\left(\frac{1}{I_2}\comm{K_1}{K_2^2} + \frac{1}{I_3}\comm{K_1}{K_3^2}\right).
+\]
+Aplicando la regla del producto ($\comm{A}{B^2} = B\comm{A}{B} + \comm{A}{B}B$) junto con las reglas de conmutación ($\comm{K_1}{K_2} = -\ii\hbar K_3$ y $\comm{K_1}{K_3} = +\ii\hbar K_2$):
+\begin{align*}
+\comm{K_1}{K_2^2} &= K_2\comm{K_1}{K_2} + \comm{K_1}{K_2}K_2 = -\ii\hbar\bigl(K_2 K_3 + K_3 K_2\bigr), \\
+\comm{K_1}{K_3^2} &= K_3\comm{K_1}{K_3} + \comm{K_1}{K_3}K_3 = +\ii\hbar\bigl(K_3 K_2 + K_2 K_3\bigr).
+\end{align*}
+Sustituyendo ambas expresiones en la ecuación para $\dv{K_1}{t}$ y agrupando términos en función del anticonmutador $\acomm{K_2}{K_3} \equiv K_2 K_3 + K_3 K_2$:
+\begin{equation*}
+\dv{K_1}{t} = \frac{1}{2\ii\hbar}\left[-\frac{\ii\hbar}{I_2}\bigl(K_2 K_3 + K_3 K_2\bigr) + \frac{\ii\hbar}{I_3}\bigl(K_2 K_3 + K_3 K_2\bigr)\right] = \frac{I_2 - I_3}{2 I_2 I_3}\acomm{K_2}{K_3}.
+\end{equation*}
+
+Por permutación cíclica de los índices $(1 \to 2 \to 3 \to 1)$, obtenemos de inmediato las ecuaciones para las otras dos componentes de $\vect{K}$:
+\begin{equation*}
+\dv{K_2}{t} = \frac{I_3 - I_1}{2 I_3 I_1}\acomm{K_3}{K_1},\qquad \dv{K_3}{t} = \frac{I_1 - I_2}{2 I_1 I_2}\acomm{K_1}{K_2}.
+\end{equation*}
+
+\subsubsection*{2. Ecuaciones de Euler en el límite de correspondencia}
+
+En el \textbf{límite de correspondencia} ($\hbar \to 0$, números cuánticos grandes), los conmutadores se desprecian frente a los productos de observables y los operadores $K_i$ pasan a comportarse como variables dinámicas clásicas conmutativas ($K_i K_j = K_j K_i$), de modo que el anticonmutador se reduce a:
+\[
+\acomm{K_i}{K_j} = K_i K_j + K_j K_i \longrightarrow 2 K_i K_j.
+\]
+Sustituyendo $\acomm{K_i}{K_j} \to 2 K_i K_j$ e introduciendo las velocidades angulares principales del sólido rígido mediante $K_i = I_i \omega_i$ ($i = 1, 2, 3$), obtenemos:
+\begin{align*}
+\dv{K_1}{t} &= \frac{I_2 - I_3}{I_2 I_3} K_2 K_3 = (I_2 - I_3)\omega_2\omega_3, \\
+\dv{K_2}{t} &= \frac{I_3 - I_1}{I_3 I_1} K_3 K_1 = (I_3 - I_1)\omega_3\omega_1, \\
+\dv{K_3}{t} &= \frac{I_1 - I_2}{I_1 I_2} K_1 K_2 = (I_1 - I_2)\omega_1\omega_2.
+\end{align*}
+Reescribiendo $\dv{K_i}{t} = I_i\dv{\omega_i}{t}$, recuperamos exactamente las \textbf{ecuaciones de movimiento de Euler} de la mecánica clásica para la rotación libre de un cuerpo rígido:
+\begin{align*}
+I_1\dv{\omega_1}{t} + (I_3 - I_2)\omega_2\omega_3 &= 0, \\
+I_2\dv{\omega_2}{t} + (I_1 - I_3)\omega_3\omega_1 &= 0, \\
+I_3\dv{\omega_3}{t} + (I_2 - I_1)\omega_1\omega_2 &= 0.
+\end{align*}
+\end{resolucion}
+
+% ------------------------------------------------------------
+%  Problema 3.8
+% ------------------------------------------------------------
+\begin{enunciado}
+Sea $U = e^{\ii G_3 \alpha} e^{\ii G_2 \beta} e^{\ii G_3 \gamma}$, donde $(\alpha, \beta, \gamma)$ son los ángulos de Euler. Para que $U$ represente una rotación $(\alpha, \beta, \gamma)$, ¿cuáles son las reglas de conmutación satisfechas por los operadores $G_k$? Relacione $\vect{G}$ con los operadores de momento angular.
+\end{enunciado}
+
+\begin{resolucion}
+En primer lugar, los generadores $G_k$ ($k = 1, 2, 3$) deben ser hermíticos ($G_k^{\dagger} = G_k$) para que el operador $U(\alpha, \beta, \gamma) = e^{\ii G_3 \alpha} e^{\ii G_2 \beta} e^{\ii G_3 \gamma}$ sea unitario ($U^{\dagger} U = I$) para ángulos reales arbitrarios $(\alpha, \beta, \gamma)$.
+
+Comparando $U(\alpha, \beta, \gamma)$ con la expresión estándar de una rotación de Euler en términos de rotaciones alrededor de los ejes fijos $z$ e $y$ (Ec.~(3.90)),
+\[
+\mathcal{D}(\alpha, \beta, \gamma) = \mathcal{D}_z(\alpha)\mathcal{D}_y(\beta)\mathcal{D}_z(\gamma)
+= \exp\left(-\frac{\ii J_z \alpha}{\hbar}\right)\exp\left(-\frac{\ii J_y \beta}{\hbar}\right)\exp\left(-\frac{\ii J_z \gamma}{\hbar}\right),
+\]
+identificamos directamente los generadores $G_2 = -\frac{J_y}{\hbar}$ y $G_3 = -\frac{J_z}{\hbar}$, y por isotropía del espacio tridimensional:
+\[
+G_k = -\frac{J_k}{\hbar} \iff \vect{G} = -\frac{\vect{J}}{\hbar}.
+\]
+Sustituyendo $G_i = -J_i / \hbar$ en las relaciones de conmutación del momento angular $\comm{J_i}{J_j} = \ii\hbar\,\epsilon_{ijk} J_k$, los operadores $G_k$ satisfacen las reglas de conmutación del álgebra de Lie $\mathfrak{su}(2)$ (con convención de signo negativo):
+\[
+\comm{G_i}{G_j} = -\ii\,\epsilon_{ijk} G_k.
+\]
+
+\subsubsection*{Deducción de las relaciones mediante la aproximación infinitesimal}
+
+Partimos de la propiedad geométrica de las rotaciones en $\mathbb{R}^3$ (Ec.~(3.9)):
+\[
+U_x(\varepsilon) U_y(\varepsilon) - U_y(\varepsilon) U_x(\varepsilon) = U_z(\varepsilon^2) - I,
+\]
+donde $U_x(\varepsilon) = e^{-\ii G_3 \pi/2} e^{\ii G_2 \varepsilon} e^{\ii G_3 \pi/2} \equiv e^{\ii G_1 \varepsilon}$, $U_y(\varepsilon) = e^{\ii G_2 \varepsilon}$ y $U_z(\varepsilon) = e^{\ii G_3 \varepsilon}$ representan rotaciones infinitesimales de ángulo $\varepsilon$ alrededor de los ejes $1, 2$ y $3$, respectivamente. Al componer dos rotaciones infinitesimales alrededor de los ejes $1$ y $2$ en distinto orden, la diferencia hasta orden $\varepsilon^2$ equivale a una rotación infinitesimal de ángulo $\varepsilon^2$ alrededor del eje $3$.
+
+Desarrollando cada exponencial en serie de potencias hasta segundo orden en $\varepsilon$:
+\[
+\exp(\ii G_k \varepsilon) = I + \ii G_k \varepsilon - \frac{1}{2}G_k^2 \varepsilon^2 + \mathcal{O}(\varepsilon^3),
+\]
+la composición de las dos rotaciones resulta:
+\begin{align*}
+\exp(\ii G_1 \varepsilon)\exp(\ii G_2 \varepsilon)
+&= \left(I + \ii G_1 \varepsilon - \frac{1}{2}G_1^2 \varepsilon^2\right)\left(I + \ii G_2 \varepsilon - \frac{1}{2}G_2^2 \varepsilon^2\right) + \mathcal{O}(\varepsilon^3) \\
+&= I + \ii(G_1 + G_2)\varepsilon - \frac{1}{2}\bigl(G_1^2 + G_2^2 + 2G_1 G_2\bigr)\varepsilon^2 + \mathcal{O}(\varepsilon^3).
+\end{align*}
+Restando el producto en orden inverso, los términos lineales y los cuadrados se cancelan:
+\[
+\exp(\ii G_1 \varepsilon)\exp(\ii G_2 \varepsilon) - \exp(\ii G_2 \varepsilon)\exp(\ii G_1 \varepsilon)
+= -\bigl(G_1 G_2 - G_2 G_1\bigr)\varepsilon^2 + \mathcal{O}(\varepsilon^3)
+= -\comm{G_1}{G_2}\varepsilon^2 + \mathcal{O}(\varepsilon^3).
+\]
+Por otro lado, la rotación alrededor del eje $3$ de ángulo $\varepsilon^2$ es:
+\[
+U_z(\varepsilon^2) - I = \exp(\ii G_3 \varepsilon^2) - I = +\ii G_3 \varepsilon^2 + \mathcal{O}(\varepsilon^4).
+\]
+Igualando los coeficientes de $\varepsilon^2$ en ambos miembros, obtenemos $\comm{G_1}{G_2} = -\ii G_3$. Permutando cíclicamente los índices $(1, 2, 3)$, se concluye:
+\[
+\comm{G_i}{G_j} = -\ii\,\epsilon_{ijk} G_k, \qquad \text{con } G_k = -\frac{J_k}{\hbar}.
+\]
+\end{resolucion}
+
+% ------------------------------------------------------------
+%  Problema 3.9
+% ------------------------------------------------------------
+\begin{enunciado}
+¿Cuál es el significado de la siguiente ecuación:
+\[
+U^{-1} A_k U = \sum_l R_{kl} A_l,
+\]
+donde las tres componentes de $\vect{A}$ son matrices? A partir de esta ecuación, demuestre que los elementos de matriz $\mel{m}{A_k}{n}$ se transforman como vectores.
+\end{enunciado}
+
+\begin{resolucion}
+\subsubsection*{1. Significado físico y algebraico de la ecuación}
+
+En esta expresión, $A_l$ ($l = 1, 2, 3$) representa las tres componentes cartesianas de un operador vectorial $\vect{A}$ antes de realizar la rotación, $U \equiv \mathcal{D}(R)$ es el operador unitario ($U^{-1} = U^{\dagger}$) que implementa una rotación tridimensional $R$ en el espacio de Hilbert del sistema, y $R_{kl}$ son los elementos de la matriz ortogonal $3\times 3$ asociada a dicha rotación ($R \in \mathrm{SO}(3)$).
+
+El término de la izquierda, $A'_k \equiv U^{-1} A_k U = U^{\dagger} A_k U$, corresponde a la componente $k$-ésima del operador vectorial transformado bajo la rotación (en la imagen de Heisenberg de las transformaciones unitarias, donde los estados permanecen fijos y evolucionan los operadores). Por tanto, la identidad
+\begin{equation}\label{eq:prob39_operador_vectorial}
+U^{-1} A_k U = \sum_{l=1}^{3} R_{kl} A_l
+\end{equation}
+establece la conexión entre los operadores sin rotar y los operadores rotados, definiendo precisamente lo que significa que $\vect{A}$ sea un \textbf{operador vectorial}: bajo una rotación espacial $R$, las componentes del operador transformado $A'_k = U^{-1} A_k U$ se expresan como la misma combinación lineal de las componentes originales $A_l$ que las componentes de un vector clásico tridimensional $V'_k = \sum_{l=1}^{3} R_{kl} V_l$.
+
+\subsubsection*{2. Transformación vectorial de los elementos de matriz $\mel{m}{A_k}{n}$}
+
+Tomemos dos estados cualesquiera $\ket{m}$ y $\ket{n}$ del espacio de Hilbert. Al someter el sistema a la rotación $R$ (en la imagen de Schrödinger, en la que los estados se transforman según $\ket{m} \to \ket{m}_R = U\ket{m}$ y $\ket{n} \to \ket{n}_R = U\ket{n}$, mientras que los operadores permanecen fijos), los elementos de matriz del operador $A_k$ entre los estados rotados son:
+\[
+\mel{m}{A_k}{n}_R \equiv \prescript{}{R}{\mel{m}{A_k}{n}}_R = \mel{m}{U^{\dagger} A_k U}{n} = \mel{m}{U^{-1} A_k U}{n},
+\]
+donde hemos utilizado la unitariedad de $U$ ($U^{\dagger} = U^{-1}$).
+
+Sustituyendo la relación~\eqref{eq:prob39_operador_vectorial} en el interior del producto escalar y aplicando la linealidad de los elementos de matriz (extrayendo los coeficientes numéricos $R_{kl}$ fuera del braket), obtenemos:
+\begin{align}
+\mel{m}{A_k}{n}_R &= \mel{m}{\left(\sum_{l=1}^{3} R_{kl} A_l\right)}{n} \nonumber \\
+&= \sum_{l=1}^{3} R_{kl} \mel{m}{A_l}{n}. \label{eq:prob39_elementos_matriz}
+\end{align}
+
+Comparando~\eqref{eq:prob39_elementos_matriz} con la ley de transformación de un vector clásico tridimensional $\vect{V}$ bajo una rotación $R$,
+\[
+V'_k = \sum_{l=1}^{3} R_{kl} V_l,
+\]
+concluimos que, para cada par fijo de estados $(\ket{m}, \ket{n})$, las tres cantidades complejas $\bigl(\mel{m}{A_1}{n}, \mel{m}{A_2}{n}, \mel{m}{A_3}{n}\bigr)$ se transforman exactamente como las componentes cartesianas de un vector tridimensional bajo rotaciones. (En particular, para $\ket{m} = \ket{n} = \ket{\alpha}$, se recupera que los valores esperados $\ev{A_k}$ se transforman como vectores clásicos.)
+\end{resolucion}
+
+% ------------------------------------------------------------
+%  Problema 3.10
+% ------------------------------------------------------------
+\begin{enunciado}
+Considere una secuencia de rotaciones de Euler representada por
+\begin{align*}
+\mathcal{D}^{(1/2)}(\alpha, \beta, \gamma) &= \exp\left(-\frac{\ii\sigma_3 \alpha}{2}\right)\exp\left(-\frac{\ii\sigma_2 \beta}{2}\right)\exp\left(-\frac{\ii\sigma_3 \gamma}{2}\right) \\
+&= \begin{pmatrix}
+e^{-\ii(\alpha + \gamma)/2}\cos\dfrac{\beta}{2} & -e^{-\ii(\alpha - \gamma)/2}\sin\dfrac{\beta}{2} \\[1.5ex]
+e^{\ii(\alpha - \gamma)/2}\sin\dfrac{\beta}{2} & e^{\ii(\alpha + \gamma)/2}\cos\dfrac{\beta}{2}
+\end{pmatrix}.
+\end{align*}
+Debido a las propiedades de grupo de las rotaciones, esperamos que esta secuencia de operaciones sea equivalente a una única rotación alrededor de algún eje un ángulo $\theta$. Halle $\theta$.
+\end{enunciado}
+
+\begin{resolucion}
+\subsubsection*{Equivalencia directa mediante igualación de trazas}
+
+Por una parte, una única rotación de ángulo $\theta$ alrededor de un eje unitario $\hat{\vect{n}} = (n_x, n_y, n_z)$ viene representada en el espacio de espinores de dos componentes por la matriz (Ec.~(3.63)):
+\begin{align*}
+\mathcal{D}^{(1/2)}(\hat{\vect{n}}, \theta) & = \exp\left(-\frac{\ii\vect{\sigma}\cdot\hat{\vect{n}}\,\theta}{2}\right)
+= I\cos\left(\frac{\theta}{2}\right) - \ii(\vect{\sigma}\cdot\hat{\vect{n}})\sin\left(\frac{\theta}{2}\right)\\
+& = \begin{pmatrix}
+\cos\dfrac{\theta}{2} - \ii n_z\sin\dfrac{\theta}{2} & (-\ii n_x - n_y)\sin\dfrac{\theta}{2} \\[1.5ex]
+(-\ii n_x + n_y)\sin\dfrac{\theta}{2} & \cos\dfrac{\theta}{2} + \ii n_z\sin\dfrac{\theta}{2}
+\end{pmatrix}.
+\end{align*}
+
+Por otra parte, la secuencia de rotaciones de Euler $\mathcal{D}^{(1/2)}(\alpha, \beta, \gamma)$ se obtiene multiplicando los tres factores exponenciales correspondientes mediante $\exp(-\ii\sigma_k \phi/2) = I\cos(\phi/2) - \ii\sigma_k\sin(\phi/2)$:
+\begin{align*}
+\mathcal{D}^{(1/2)}(\alpha, \beta, \gamma)
+&= \begin{pmatrix} e^{-\ii\alpha/2} & 0 \\ 0 & e^{\ii\alpha/2} \end{pmatrix}
+\begin{pmatrix} \cos\dfrac{\beta}{2} & -\sin\dfrac{\beta}{2} \\[1.5ex] \sin\dfrac{\beta}{2} & \cos\dfrac{\beta}{2} \end{pmatrix}
+\begin{pmatrix} e^{-\ii\gamma/2} & 0 \\ 0 & e^{\ii\gamma/2} \end{pmatrix} \\
+&= \begin{pmatrix}
+e^{-\ii(\alpha + \gamma)/2}\cos\dfrac{\beta}{2} & -e^{-\ii(\alpha - \gamma)/2}\sin\dfrac{\beta}{2} \\[1.5ex]
+e^{\ii(\alpha - \gamma)/2}\sin\dfrac{\beta}{2} & e^{\ii(\alpha + \gamma)/2}\cos\dfrac{\beta}{2}
+\end{pmatrix}.
+\end{align*}
+
+Para que $\mathcal{D}^{(1/2)}(\hat{\vect{n}}, \theta) = \mathcal{D}^{(1/2)}(\alpha, \beta, \gamma)$, ambas matrices deben ser idénticas entrada a entrada; en particular, sus trazas deben coincidir:
+\[
+\operatorname{Tr}\bigl[\mathcal{D}^{(1/2)}(\hat{\vect{n}}, \theta)\bigr] = \operatorname{Tr}\bigl[\mathcal{D}^{(1/2)}(\alpha, \beta, \gamma)\bigr].
+\]
+Evaluando ambos miembros (recordando que $\operatorname{Tr}(\sigma_k) = 0$):
+\[
+2\cos\left(\frac{\theta}{2}\right) = \Bigl[e^{-\ii(\alpha + \gamma)/2} + e^{\ii(\alpha + \gamma)/2}\Bigr]\cos\left(\frac{\beta}{2}\right) = 2\cos\left(\frac{\alpha + \gamma}{2}\right)\cos\left(\frac{\beta}{2}\right).
+\]
+Dividiendo entre $2$ y despejando el ángulo equivalente $\theta$, obtenemos:
+\[
+\cos\left(\frac{\theta}{2}\right) = \cos\left(\frac{\alpha + \gamma}{2}\right)\cos\left(\frac{\beta}{2}\right)
+\implies
+\theta = 2\arccos\left[\cos\left(\frac{\alpha + \gamma}{2}\right)\cos\left(\frac{\beta}{2}\right)\right].
+\]
+
+\subsubsection*{Parametrización de Cayley-Klein y eje equivalente}
+
+De forma complementaria, comparando $\mathcal{D}^{(1/2)}(\alpha, \beta, \gamma)$ con la parametrización general de Cayley-Klein de una matriz unitaria y unimodular de $\mathrm{SU}(2)$,
+\[
+U(a, b) = \begin{pmatrix} a & b \\ -b^* & a^* \end{pmatrix} \qquad \bigl(\abs{a}^2 + \abs{b}^2 = 1\bigr),
+\]
+identificamos los parámetros complejos $a$ y $b$ (con el signo negativo en el exponente propio de $\exp(-\ii\vect{\sigma}\cdot\hat{\vect{n}}\,\phi/2)$):
+\[
+a = e^{-\ii(\alpha + \gamma)/2}\cos\left(\frac{\beta}{2}\right), \qquad
+b = -e^{-\ii(\alpha - \gamma)/2}\sin\left(\frac{\beta}{2}\right).
+\]
+Separando las partes real e imaginaria de $a$ y $b$ e igualando con $\mathcal{D}^{(1/2)}(\hat{\vect{n}}, \theta) = I\cos(\theta/2) - \ii\sin(\theta/2)(n_x\sigma_1 + n_y\sigma_2 + n_z\sigma_3)$, quedan determinados simultáneamente el ángulo $\theta$ y las componentes del eje unitario equivalente $\hat{\vect{n}} = (n_x, n_y, n_z)$:
+\begin{align*}
+\cos\left(\frac{\theta}{2}\right) &= \operatorname{Re}(a) = \cos\left(\frac{\alpha + \gamma}{2}\right)\cos\left(\frac{\beta}{2}\right), \\
+n_x\sin\left(\frac{\theta}{2}\right) &= -\operatorname{Im}(b) = -\sin\left(\frac{\alpha - \gamma}{2}\right)\sin\left(\frac{\beta}{2}\right), \\
+n_y\sin\left(\frac{\theta}{2}\right) &= -\operatorname{Re}(b) = \cos\left(\frac{\alpha - \gamma}{2}\right)\sin\left(\frac{\beta}{2}\right), \\
+n_z\sin\left(\frac{\theta}{2}\right) &= -\operatorname{Im}(a) = \sin\left(\frac{\alpha + \gamma}{2}\right)\cos\left(\frac{\beta}{2}\right).
+\end{align*}
+\end{resolucion}
+
+% ------------------------------------------------------------
+%  Problema 3.11
+% ------------------------------------------------------------
+\begin{enunciado}
+Utilice la desigualdad triangular (1.147) y la definición (3.100) del operador densidad $\rho$ para demostrar que $0 \leq \operatorname{Tr}(\rho^2) \leq 1$.
+\end{enunciado}
+
+\begin{resolucion}
+\subsubsection*{Cota inferior: $\operatorname{Tr}(\rho^2) \geq 0$}
+
+Sea $\{\ket{b'}\}$ una base ortonormal completa del espacio de Hilbert. Evaluando los elementos diagonales de $\rho^2$ mediante la relación de cierre $\sum_{b''} \ket{b''}\bra{b''} = I$, obtenemos:
+\[
+\mel{b'}{\rho^2}{b'} = \sum_{b''} \mel{b'}{\rho}{b''} \mel{b''}{\rho}{b'} = \sum_{b''} \abs{\mel{b'}{\rho}{b''}}^2,
+\]
+donde hemos empleado la hermiticidad del operador densidad ($\mel{b''}{\rho}{b'} = \mel{b'}{\rho}{b''}^*$). Sumando sobre todos los elementos diagonales, la traza de $\rho^2$ resulta ser una suma de cuadrados de módulos complejos, por lo que es necesariamente no negativa:
+\begin{equation}\label{eq:prob311_cota_inf}
+\operatorname{Tr}(\rho^2) = \sum_{b'} \mel{b'}{\rho^2}{b'} = \sum_{b'} \sum_{b''} \abs{\mel{b'}{\rho}{b''}}^2 \geq 0.
+\end{equation}
+
+\subsubsection*{Cota superior: $\operatorname{Tr}(\rho^2) \leq 1$}
+
+Sustituimos ahora la definición (3.100) del operador densidad como suma ponderada de proyectores sobre los estados normalizados de la colectividad, $\rho = \sum_i w_i \ket{\alpha^{(i)}}\bra{\alpha^{(i)}}$ (donde $w_i \geq 0$, $\sum_i w_i = 1$ y $\braket{\alpha^{(i)}}{\alpha^{(i)}} = 1$):
+\begin{align*}
+\operatorname{Tr}(\rho^2)
+&= \sum_{b'} \mel{b'}{\left(\sum_i w_i \ket{\alpha^{(i)}}\bra{\alpha^{(i)}}\right)\left(\sum_j w_j \ket{\alpha^{(j)}}\bra{\alpha^{(j)}}\right)}{b'} \\
+&= \sum_{i, j} w_i w_j \braket{\alpha^{(i)}}{\alpha^{(j)}} \left(\sum_{b'} \braket{\alpha^{(j)}}{b'}\braket{b'}{\alpha^{(i)}}\right).
+\end{align*}
+Aplicando de nuevo la relación de cierre $\sum_{b'} \ket{b'}\bra{b'} = I$, el factor entre paréntesis se reduce a $\braket{\alpha^{(j)}}{\alpha^{(i)}} = \braket{\alpha^{(i)}}{\alpha^{(j)}}^*$, de modo que:
+\[
+\operatorname{Tr}(\rho^2) = \sum_{i, j} w_i w_j \abs{\braket{\alpha^{(i)}}{\alpha^{(j)}}}^2.
+\]
+Aplicando la desigualdad de Cauchy-Schwarz (1.147) a cada par de estados normalizados de la colectividad,
+\[
+\abs{\braket{\alpha^{(i)}}{\alpha^{(j)}}}^2 \leq \braket{\alpha^{(i)}}{\alpha^{(i)}}\braket{\alpha^{(j)}}{\alpha^{(j)}} = 1 \cdot 1 = 1,
+\]
+y teniendo en cuenta que los pesos de población son reales no negativos ($w_i w_j \geq 0$) y están normalizados ($\sum_i w_i = 1$), obtenemos:
+\begin{equation}\label{eq:prob311_cota_sup}
+\operatorname{Tr}(\rho^2) \leq \sum_{i, j} w_i w_j \cdot 1 = \left(\sum_i w_i\right)\left(\sum_j w_j\right) = 1 \cdot 1 = 1.
+\end{equation}
+La igualdad $\operatorname{Tr}(\rho^2) = 1$ se alcanza si y solo si todos los kets $\ket{\alpha^{(i)}}$ con peso no nulo son colineales (salvo fase), es decir, cuando la colectividad es pura.
+
+Combinando~\eqref{eq:prob311_cota_inf} y~\eqref{eq:prob311_cota_sup}, queda rigurosamente demostrado que:
+\[
+0 \leq \operatorname{Tr}(\rho^2) \leq 1.
+\]
+\end{resolucion}
+% ------------------------------------------------------------
+%  Problema 3.12
+% ------------------------------------------------------------
+\begin{enunciado}
+Una gran colección de partículas de espín $\frac{1}{2}$ se encuentra en una mezcla de los dos estados $\ket{S_z; +}$ y $\ket{S_z; -}$. La fracción de partículas en el estado $\ket{S_z; +}$ es $a$. Halle los promedios de conjunto $[S_x]$, $[S_y]$ y $[S_z]$ en términos de $a$. Confirme que su expresión proporciona las respuestas esperadas para $a = 0$ y $a = 1$.
+\end{enunciado}
+
+\begin{resolucion}
+\subsubsection*{1. Construcción del operador y la matriz densidad}
+
+La colectividad está formada por una mezcla incoherente de los autoestados de $S_z$, $\ket{+} \equiv \ket{S_z; +}$ y $\ket{-} \equiv \ket{S_z; -}$, con pesos estadísticos (fracciones de población)
+\[
+w_+ = a, \qquad w_- = 1 - a \qquad (0 \leq a \leq 1),
+\]
+que cumplen la condición de normalización $w_+ + w_- = a + (1 - a) = 1$.
+
+Aplicando la definición del operador densidad $\rho = \sum_i w_i \ket{\alpha^{(i)}}\bra{\alpha^{(i)}}$, obtenemos:
+\[
+\rho = w_+ \ket{+}\bra{+} + w_- \ket{-}\bra{-} = a\ket{+}\bra{+} + (1 - a)\ket{-}\bra{-}.
+\]
+En la base propia estándar de $S_z$ ($\ket{+} \doteq \binom{1}{0}$, $\ket{-} \doteq \binom{0}{1}$), la matriz densidad viene dada por:
+\[
+\rho \doteq a\begin{pmatrix} 1 \\ 0 \end{pmatrix}\begin{pmatrix} 1 & 0 \end{pmatrix} + (1 - a)\begin{pmatrix} 0 \\ 1 \end{pmatrix}\begin{pmatrix} 0 & 1 \end{pmatrix}
+= a\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} + (1 - a)\begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}
+= \begin{pmatrix} a & 0 \\ 0 & 1 - a \end{pmatrix},
+\]
+la cual verifica manifiestamente la hermiticidad ($\rho^{\dagger} = \rho$) y la normalización $\operatorname{Tr}(\rho) = a + (1 - a) = 1$.
+
+\subsubsection*{2. Cálculo de los promedios de conjunto $[S_x]$, $[S_y]$ y $[S_z]$}
+
+Para un sistema de espín $\frac{1}{2}$, los operadores de espín se relacionan con las matrices de Pauli mediante $S_k \doteq \frac{\hbar}{2}\sigma_k$ ($k = x, y, z$). Evaluando el promedio de conjunto $[S_k] = \operatorname{Tr}(\rho S_k) = \frac{\hbar}{2}\operatorname{Tr}(\rho\sigma_k)$ para cada componente:
+\begin{align*}
+[S_x] &= \frac{\hbar}{2}\operatorname{Tr}\left[\begin{pmatrix} a & 0 \\ 0 & 1 - a \end{pmatrix}\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}\right]
+= \frac{\hbar}{2}\operatorname{Tr}\begin{pmatrix} 0 & a \\ 1 - a & 0 \end{pmatrix} = 0, \\[1ex]
+[S_y] &= \frac{\hbar}{2}\operatorname{Tr}\left[\begin{pmatrix} a & 0 \\ 0 & 1 - a \end{pmatrix}\begin{pmatrix} 0 & -\ii \\ \ii & 0 \end{pmatrix}\right]
+= \frac{\hbar}{2}\operatorname{Tr}\begin{pmatrix} 0 & -\ii a \\ \ii(1 - a) & 0 \end{pmatrix} = 0, \\[1ex]
+[S_z] &= \frac{\hbar}{2}\operatorname{Tr}\left[\begin{pmatrix} a & 0 \\ 0 & 1 - a \end{pmatrix}\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}\right]
+= \frac{\hbar}{2}\operatorname{Tr}\begin{pmatrix} a & 0 \\ 0 & -(1 - a) \end{pmatrix} = \frac{\hbar}{2}\bigl[a - (1 - a)\bigr] = \frac{\hbar}{2}(2a - 1).
+\end{align*}
+
+\subsubsection*{3. Verificación en los casos límite}
+
+\begin{itemize}
+  \item \textbf{Caso $a = 0$ (colectividad pura en $\ket{-}$):}
+  Todos los miembros del conjunto están preparados en el estado $\ket{-}$ (como el haz que emerge hacia abajo de un aparato de Stern-Gerlach con la salida superior bloqueada). Sustituyendo $a = 0$ en nuestras expresiones generales, resulta:
+  \[
+  [S_x] = 0, \qquad [S_y] = 0, \qquad [S_z] = \frac{\hbar}{2}(2\cdot 0 - 1) = -\frac{\hbar}{2} = \mel{-}{S_z}{-},
+  \]
+  coincidiendo exactamente con los valores esperados cuánticos $\ev{S_k}_- = \mel{-}{S_k}{-}$ para un haz completamente polarizado en la dirección $-z$.
+
+  \item \textbf{Caso $a = 1$ (colectividad pura en $\ket{+}$):}
+  Todos los miembros del conjunto se encuentran en el estado $\ket{+}$ (como el haz que emerge hacia arriba de un aparato de Stern-Gerlach con la salida inferior bloqueada). Sustituyendo $a = 1$, obtenemos:
+  \[
+  [S_x] = 0, \qquad [S_y] = 0, \qquad [S_z] = \frac{\hbar}{2}(2\cdot 1 - 1) = +\frac{\hbar}{2} = \mel{+}{S_z}{+},
+  \]
+  reproduciendo exactamente los valores esperados $\ev{S_k}_+ = \mel{+}{S_k}{+}$ de un haz completamente polarizado en la dirección $+z$.
+
+  \item \textbf{Observación adicional ($a = \frac{1}{2}$, haz completamente no polarizado):}
+  Para una mezcla equitativa $50:50$ ($a = \frac{1}{2}$), se obtiene $[S_x] = [S_y] = [S_z] = 0$, confirmando la ausencia de polarización neta en cualquier dirección del espacio.
+\end{itemize}
+\end{resolucion}
+% ------------------------------------------------------------
+%  Problema 3.13
+% ------------------------------------------------------------
+\begin{enunciado}
+\begin{enumerate}
+  \item Considere un conjunto puro de sistemas de espín $\frac{1}{2}$ preparados de forma idéntica. Suponga que se conocen los valores esperados $\ev{S_x}$ y $\ev{S_z}$, así como el signo de $\ev{S_y}$. Muestre cómo podemos determinar el vector de estado. ¿Por qué es innecesario conocer la magnitud de $\ev{S_y}$?
+  \item Considere un conjunto mixto de sistemas de espín $\frac{1}{2}$. Suponga que se conocen todos los promedios de conjunto $[S_x]$, $[S_y]$ y $[S_z]$. Muestre cómo podemos construir la matriz densidad $2\times 2$ que caracteriza al conjunto.
+\end{enumerate}
+\end{enunciado}
+
+\begin{resolucion}
+\subsubsection*{(a) Colectividad pura}
+
+En un conjunto puro, todos los sistemas físicos se encuentran descritos por un único ket normalizado $\ket{\alpha}$. Todo estado puro de espín $\frac{1}{2}$ corresponde al autoestado con autovalor $+\frac{\hbar}{2}$ de la componente de espín $\vect{S}\cdot\hat{\vect{n}}$ a lo largo de alguna dirección unitaria $\hat{\vect{n}}$ caracterizada por sus ángulos polar $\beta \in [0, \pi]$ y azimutal $\alpha \in [0, 2\pi)$ (véanse el Problema~1.11 y la Ec.~(3.70)):
+\[
+\ket{\alpha} = \ket{\vect{S}\cdot\hat{\vect{n}}; +} = \cos\left(\frac{\beta}{2}\right)\ket{+} + e^{\ii\alpha}\sin\left(\frac{\beta}{2}\right)\ket{-},
+\]
+salvo una fase global irrelevante físicamente.
+
+Calculamos los valores esperados de las tres componentes cartesianas de espín en el estado $\ket{\alpha}$:
+\begin{align*}
+\ev{S_z} &= \mel{\alpha}{S_z}{\alpha} = \frac{\hbar}{2}\left[\cos^2\left(\frac{\beta}{2}\right) - \sin^2\left(\frac{\beta}{2}\right)\right] = \frac{\hbar}{2}\cos\beta, \\
+\ev{S_x} &= \mel{\alpha}{S_x}{\alpha} = \frac{\hbar}{2}\bigl(e^{\ii\alpha} + e^{-\ii\alpha}\bigr)\cos\left(\frac{\beta}{2}\right)\sin\left(\frac{\beta}{2}\right) = \frac{\hbar}{2}\cos\alpha\sin\beta, \\
+\ev{S_y} &= \mel{\alpha}{S_y}{\alpha} = \frac{\hbar}{2\ii}\bigl(e^{\ii\alpha} - e^{-\ii\alpha}\bigr)\cos\left(\frac{\beta}{2}\right)\sin\left(\frac{\beta}{2}\right) = \frac{\hbar}{2}\sin\alpha\sin\beta.
+\end{align*}
+(Nota: en el esbozo inicial y en la solución impresa del libro aparece un signo negativo en $\ev{S_y}$ debido al orden invertido $-e^{\ii\alpha} + e^{-\ii\alpha}$ al dividir por $2\ii$; con el convenio estándar $S_y = \frac{\hbar}{2}\sigma_y$, se tiene $\mel{+}{S_y}{-} = -\frac{\ii\hbar}{2}$ y $\mel{-}{S_y}{+} = +\frac{\ii\hbar}{2}$, por lo que $\ev{S_y} = \frac{\hbar}{2\ii}(e^{\ii\alpha} - e^{-\ii\alpha})\cos(\frac{\beta}{2})\sin(\frac{\beta}{2}) = +\frac{\hbar}{2}\sin\alpha\sin\beta$.)
+
+A partir de estas expresiones determinamos unívocamente ambos ángulos:
+\begin{enumerate}
+  \item Dado que $\beta \in [0, \pi]$, la función $\cos\beta$ es inyectiva en dicho intervalo y $\sin\beta = \sqrt{1 - \cos^2\beta} \geq 0$. Por tanto, $\ev{S_z}$ determina directamente $\beta$:
+  \[
+  \cos\beta = \frac{2\ev{S_z}}{\hbar} \implies \beta = \arccos\left(\frac{2\ev{S_z}}{\hbar}\right), \qquad \sin\beta = \sqrt{1 - \left(\frac{2\ev{S_z}}{\hbar}\right)^2}.
+  \]
+
+  \item Sustituyendo $\sin\beta$ en la expresión de $\ev{S_x}$ (para $\beta \neq 0, \pi$, donde $\alpha$ es irrelevante), obtenemos el coseno del ángulo azimutal:
+  \[
+  \cos\alpha = \frac{\ev{S_x}}{\frac{\hbar}{2}\sin\beta} = \frac{\ev{S_x}}{\sqrt{(\hbar/2)^2 - \ev{S_z}^2}}.
+  \]
+  Conocer $\cos\alpha$ fija el ángulo $\alpha \in [0, 2\pi)$ salvo una ambigüedad de signo entre $\alpha$ y $2\pi - \alpha$ (ambos poseen el mismo coseno, pero senos opuestos). Dado que $\sin\beta > 0$, el signo de $\ev{S_y} = \frac{\hbar}{2}\sin\alpha\sin\beta$ coincide con el signo de $\sin\alpha$, lo que permite discriminar de manera unívoca entre ambos valores y determinar completamente $\alpha$.
+\end{enumerate}
+
+\textbf{¿Por qué es innecesario conocer la magnitud de $\ev{S_y}$?} Porque en un \textbf{estado puro} de espín $\frac{1}{2}$, el vector de polarización $\ev{\vect{S}}$ tiene módulo fijo e igual a $\frac{\hbar}{2}$:
+\[
+\ev{S_x}^2 + \ev{S_y}^2 + \ev{S_z}^2 = \left(\frac{\hbar}{2}\right)^2\bigl(\cos^2\alpha\sin^2\beta + \sin^2\alpha\sin^2\beta + \cos^2\beta\bigr) = \frac{\hbar^2}{4}.
+\]
+En consecuencia, la magnitud de $\ev{S_y}$ queda automáticamente fijada por $\abs{\ev{S_y}} = \sqrt{\frac{\hbar^2}{4} - \ev{S_x}^2 - \ev{S_z}^2}$, y solo se requiere su signo para fijar la orientación en el plano $xy$.
+
+\subsubsection*{(b) Colectividad mezcla}
+
+En una colectividad mezclada, el vector de polarización cumple $\abs{[\vect{S}]} \leq \frac{\hbar}{2}$ y se necesitan tres parámetros reales independientes para especificar por completo el operador densidad $\rho$. Sea la matriz densidad más general $2\times 2$ en la base propia de $S_z$:
+\[
+\rho \doteq \begin{pmatrix} a & b \\ c & d \end{pmatrix}.
+\]
+Imponiendo las propiedades fundamentales del operador densidad:
+\begin{itemize}
+  \item \textbf{Hermiticidad ($\rho^{\dagger} = \rho$):} $a, d \in \mathbb{R}$ y $c = b^*$.
+  \item \textbf{Normalización ($\operatorname{Tr}(\rho) = 1$):} $a + d = 1 \implies d = 1 - a$.
+\end{itemize}
+Así, la matriz densidad adopta la forma:
+\[
+\rho \doteq \begin{pmatrix} a & b \\ b^* & 1 - a \end{pmatrix}.
+\]
+
+Evaluamos ahora los promedios de conjunto de las tres componentes de espín mediante $[S_k] = \operatorname{Tr}(\rho S_k) = \frac{\hbar}{2}\operatorname{Tr}(\rho\sigma_k)$:
+\begin{align*}
+[S_x] &= \frac{\hbar}{2}\operatorname{Tr}\left[\begin{pmatrix} a & b \\ b^* & 1 - a \end{pmatrix}\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}\right]
+= \frac{\hbar}{2}(b + b^*) = \hbar\operatorname{Re}(b), \\[1ex]
+[S_y] &= \frac{\hbar}{2}\operatorname{Tr}\left[\begin{pmatrix} a & b \\ b^* & 1 - a \end{pmatrix}\begin{pmatrix} 0 & -\ii \\ \ii & 0 \end{pmatrix}\right]
+= \frac{\ii\hbar}{2}(b - b^*) = -\hbar\operatorname{Im}(b), \\[1ex]
+[S_z] &= \frac{\hbar}{2}\operatorname{Tr}\left[\begin{pmatrix} a & b \\ b^* & 1 - a \end{pmatrix}\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}\right]
+= \frac{\hbar}{2}(2a - 1),
+\end{align*}
+donde hemos utilizado $b + b^* = 2\operatorname{Re}(b)$ y $b - b^* = 2\ii\operatorname{Im}(b)$ (nótese el signo negativo en $-\hbar\operatorname{Im}(b)$ al multiplicar $\frac{\ii\hbar}{2}\cdot 2\ii\operatorname{Im}(b)$).
+
+Despejando $a$, $d = 1 - a$ y $b = \operatorname{Re}(b) + \ii\operatorname{Im}(b)$ en función de los promedios observados $[S_x]$, $[S_y]$ y $[S_z]$:
+\[
+a = \frac{1}{2}\left(1 + \frac{2}{\hbar}[S_z]\right), \qquad
+b = \frac{1}{\hbar}\bigl([S_x] - \ii[S_y]\bigr),
+\]
+de donde podemos calcular fácilmente los otros dos parámetros de la matriz:
+\[
+c = \frac{1}{\hbar}\bigl([S_x] + \ii[S_y]\bigr),\qquad
+d = 1 - a = \frac{1}{2}\left(1 - \frac{2}{\hbar}[S_z]\right).
+\]
+Sustituyendo en $\rho$, queda completamente reconstruida la matriz densidad en términos de los promedios de conjunto:
+\[
+\rho \doteq \begin{pmatrix}
+\dfrac{1}{2}\left(1 + \dfrac{2}{\hbar}[S_z]\right) & \dfrac{1}{\hbar}\bigl([S_x] - \ii[S_y]\bigr) \\[2ex]
+\dfrac{1}{\hbar}\bigl([S_x] + \ii[S_y]\bigr) & \dfrac{1}{2}\left(1 - \dfrac{2}{\hbar}[S_z]\right)
+\end{pmatrix}
+= \frac{1}{2}\left(I + \frac{2}{\hbar}[\vect{S}]\cdot\vect{\sigma}\right).
+\]
+\end{resolucion}
+
+% ------------------------------------------------------------
+%  Problema 3.14
+% ------------------------------------------------------------
+\begin{enunciado}
+Considere un oscilador armónico simple unidimensional de frecuencia $\omega$ y autoestados $\ket{0}, \ket{1}, \ket{2}, \dots$. Se forma un conjunto mixto a partes iguales con cada uno de los tres estados
+\[
+\ket{\alpha} \equiv \frac{1}{\sqrt{2}}\bigl[\ket{0} + \ket{1}\bigr], \qquad
+\ket{\beta} \equiv \frac{1}{\sqrt{2}}\bigl[\ket{1} + \ket{2}\bigr], \qquad \text{y} \qquad \ket{2}.
+\]
+Halle el operador densidad $\rho$ y calcule el promedio de conjunto de la energía.
+\end{enunciado}
+
+% ------------------------------------------------------------
+%  Problema 3.15
+% ------------------------------------------------------------
+\begin{enunciado}
+\begin{enumerate}
+  \item Demuestre que la evolución temporal del operador densidad $\rho$ (en la imagen de Schrödinger) viene dada por
+  \[
+  \rho(t) = \mathcal{U}(t, t_0)\rho(t_0)\mathcal{U}^{\dagger}(t, t_0).
+  \]
+  \item Suponga que tenemos un conjunto puro en $t = 0$. Demuestre que no puede evolucionar hacia un conjunto mixto mientras la evolución temporal esté gobernada por la ecuación de Schrödinger.
+\end{enumerate}
+\end{enunciado}
+
+% ------------------------------------------------------------
+%  Problema 3.16
+% ------------------------------------------------------------
+\begin{enunciado}
+Considere un conjunto de sistemas de espín $1$. La matriz densidad es ahora una matriz $3\times 3$. ¿Cuántos parámetros (reales) independientes se necesitan para caracterizar la matriz densidad? ¿Qué debemos conocer además de $[S_x]$, $[S_y]$ y $[S_z]$ para caracterizar completamente el conjunto?
+\end{enunciado}
+
+% ------------------------------------------------------------
+%  Problema 3.17
+% ------------------------------------------------------------
+\begin{enunciado}
+Un autoestado de momento angular $\ket{j, m = m_{\text{máx}} = j}$ se rota un ángulo infinitesimal $\varepsilon$ alrededor del eje $y$. Sin utilizar la forma explícita de la función $d_{m'm}^{(j)}$, obtenga una expresión para la probabilidad de encontrar el nuevo estado rotado en el estado original hasta términos de orden $\varepsilon^2$.
+\end{enunciado}
+
+% ------------------------------------------------------------
+%  Problema 3.18
+% ------------------------------------------------------------
+\begin{enunciado}
+Demuestre que las matrices $3\times 3$ $G_i$ ($i = 1, 2, 3$) cuyos elementos vienen dados por
+\[
+(G_i)_{jk} = -\ii\hbar\,\epsilon_{ijk},
+\]
+donde $j$ y $k$ son los índices de fila y columna, satisfacen las relaciones de conmutación del momento angular. ¿Cuál es el significado físico (o geométrico) de la matriz de transformación que conecta $G_i$ con las representaciones $3\times 3$ más habituales del operador de momento angular $J_i$ en las que $J_3$ se toma diagonal? Relacione su resultado con
+\[
+\vect{V} \longrightarrow \vect{V} + \hat{\vect{n}}\,\delta\phi \times \vect{V}
+\]
+bajo rotaciones infinitesimales. (Nota: Este problema puede ser útil para comprender el espín del fotón.)
+\end{enunciado}
+
+% ------------------------------------------------------------
+%  Problema 3.19
+% ------------------------------------------------------------
+\begin{enunciado}
+\begin{enumerate}
+  \item Utilizando el hecho de que $J_x$, $J_y$, $J_z$ y $J_{\pm} \equiv J_x \pm \ii J_y$ satisfacen las relaciones de conmutación habituales del momento angular, demuestre que
+  \[
+  \vect{J}^2 = J_z^2 + J_+ J_- - \hbar J_z.
+  \]
+  \item Utilizando este resultado, o de otro modo, deduzca el coeficiente $c_-$ que aparece en
+  \[
+  J_-\ket{j m} = c_-\ket{j, m - 1}.
+  \]
+\end{enumerate}
+\end{enunciado}
+
+% ------------------------------------------------------------
+%  Problema 3.20
+% ------------------------------------------------------------
+\begin{enunciado}
+Construya las representaciones matriciales de los operadores $J_x$ y $J_y$ para un sistema de espín $1$ en la base de $J_z$, generada por los kets $\ket{+} \equiv \ket{1, 1}$, $\ket{0} \equiv \ket{1, 0}$ y $\ket{-} \equiv \ket{1, -1}$. Utilice estas matrices para hallar los tres autoestados análogos de cada uno de los dos operadores $J_x$ y $J_y$ en términos de $\ket{+}$, $\ket{0}$ y $\ket{-}$.
+\end{enunciado}
+
+% ------------------------------------------------------------
+%  Problema 3.21
+% ------------------------------------------------------------
+\begin{enunciado}
+Demuestre que el operador de momento angular orbital $\vect{L}$ conmuta tanto con el operador $\vect{p}^2$ como con $\vect{x}^2$; es decir, demuestre (3.264).
+\end{enunciado}
+
+% ------------------------------------------------------------
+%  Problema 3.22
+% ------------------------------------------------------------
+\begin{enunciado}
+Para el operador de momento angular orbital $\vect{L} = \vect{x}\times\vect{p}$, deduzca (3.218), es decir,
+\[
+\mel{\vect{r}'}{L_z}{\alpha} = -\ii\hbar\frac{\partial}{\partial\phi}\braket{\vect{r}'}{\alpha},
+\]
+utilizando la transformación estándar a coordenadas esféricas
+\begin{align*}
+x' &= r\cos\phi\sin\theta, \\
+y' &= r\sin\phi\sin\theta, \\
+z' &= r\cos\theta.
+\end{align*}
+\end{enunciado}
+
+% ------------------------------------------------------------
+%  Problema 3.23
+% ------------------------------------------------------------
+\begin{enunciado}
+La función de onda de una partícula sometida a un potencial con simetría esférica $V(r)$ viene dada por
+\[
+\psi(\vect{x}) = (x + y + 3z)f(r).
+\]
+\begin{enumerate}
+  \item ¿Es $\psi(\vect{x})$ una autofunción de $\vect{L}^2$? Si lo es, ¿cuál es el valor de $l$? Si no lo es, ¿cuáles son los posibles valores de $l$ que podemos obtener al medir $\vect{L}^2$?
+  \item ¿Cuáles son las probabilidades de encontrar la partícula en los distintos estados $m_l$?
+  \item Suponga que se sabe de algún modo que $\psi(\vect{x})$ es una autofunción de energía con autovalor $E$. Indique cómo podemos hallar $V(r)$.
+\end{enumerate}
+\end{enunciado}
+
+% ------------------------------------------------------------
+%  Problema 3.24
+% ------------------------------------------------------------
+\begin{enunciado}
+Se sabe que una partícula en un potencial con simetría esférica se encuentra en un autoestado de $\vect{L}^2$ y $L_z$ con autovalores $\hbar^2 l(l + 1)$ y $m\hbar$, respectivamente. Demuestre que los valores esperado entre estados $\ket{l m}$ satisfacen
+\[
+\ev{L_x} = \ev{L_y} = 0, \qquad \ev{L_x^2} = \ev{L_y^2} = \frac{\bigl[l(l + 1)\hbar^2 - m^2\hbar^2\bigr]}{2}.
+\]
+Interprete este resultado semiclásicamente.
+\end{enunciado}
+
+% ------------------------------------------------------------
+%  Problema 3.25
+% ------------------------------------------------------------
+\begin{enunciado}
+Suponga que se permitiera un valor semientero de $l$, digamos $l = \frac{1}{2}$, para el momento angular orbital. A partir de
+\[
+L_+ Y_{1/2}^{1/2}(\theta, \phi) = 0,
+\]
+podemos deducir, como de costumbre,
+\[
+Y_{1/2}^{1/2}(\theta, \phi) \propto e^{\ii\phi/2}\sqrt{\sin\theta}.
+\]
+Intente ahora construir $Y_{1/2}^{-1/2}(\theta, \phi)$ (a) aplicando $L_-$ sobre $Y_{1/2}^{1/2}(\theta, \phi)$ y (b) utilizando $L_- Y_{1/2}^{-1/2}(\theta, \phi) = 0$. Demuestre que ambos procedimientos conducen a resultados contradictorios. (Esto proporciona un argumento en contra de los valores semienteros de $l$ para el momento angular orbital.)
+\end{enunciado}
+
+% ------------------------------------------------------------
+%  Problema 3.26
+% ------------------------------------------------------------
+\begin{enunciado}
+Considere un autoestado de momento angular orbital $\ket{l = 2, m = 0}$. Suponga que este estado se rota un ángulo $\beta$ alrededor del eje $y$. Halle la probabilidad de encontrar el nuevo estado en $m = 0$, $\pm 1$ y $\pm 2$. (Los armónicos esféricos para $l = 0, 1$ y $2$ dados en la Sección B.5 del Apéndice B pueden resultar útiles.)
+\end{enunciado}
+
+% ------------------------------------------------------------
+%  Problema 3.27
+% ------------------------------------------------------------
+\begin{enunciado}
+Demuestre que al conservar ambos términos en (3.275), el origen se convierte en una fuente de probabilidad, siempre que exista una fase relativa entre las constantes $A$ y $B$.
+\end{enunciado}
+
+% ------------------------------------------------------------
+%  Problema 3.28
+% ------------------------------------------------------------
+\begin{enunciado}
+Considere los autovalores de energía para una «caja» con simetría esférica de radio $a$.
+\begin{enumerate}
+  \item Para la caja con paredes infinitas, compruebe los autovalores para los estados $l = 0$, $l = 1$ y $l = 2$, dados en (3.287), (3.288) y (3.289).
+  \item Halle los autovalores de energía más bajos con $l = 0$ para una caja esférica finita con altura de pared de potencial $V_0 = \frac{\hbar^2 \beta^2}{2m a^2}$, donde $\beta = 4, 10, 25$ y $100$, y demuestre que sus resultados numéricos se aproximan al valor apropiado dado en (a).
+\end{enumerate}
+\end{enunciado}
+
+% ------------------------------------------------------------
+%  Problema 3.29
+% ------------------------------------------------------------
+\begin{enunciado}
+El objetivo de este problema es determinar los autoestados degenerados del oscilador armónico isótropo tridimensional escritos como autoestados de $\vect{L}^2$ y $L_z$, en términos de los autoestados cartesianos $\ket{n_x n_y n_z}$.
+\begin{enumerate}
+  \item Demuestre que los operadores de momento angular vienen dados por
+  \begin{align*}
+  L_i &= \ii\hbar\,\epsilon_{ijk} a_j a_k^{\dagger}, \\
+  \vect{L}^2 &= \hbar^2\bigl[N(N + 1) - a_k^{\dagger} a_k^{\dagger} a_j a_j\bigr],
+  \end{align*}
+  donde se sobreentiende la suma sobre índices repetidos, $\epsilon_{ijk}$ es el símbolo totalmente antisimétrico y $N \equiv a_j^{\dagger} a_j$ cuenta el número total de cuantos.
+  \item Utilice estas relaciones para expresar los estados $\ket{q l m} = \ket{0 1 m}$, con $m = 0, \pm 1$, en términos de los tres autoestados $\ket{n_x n_y n_z}$ que son degenerados en energía. Escriba la representación de su respuesta en el espacio de coordenadas y compruebe que las dependencias angular y radial son correctas.
+  \item Repita el proceso para $\ket{q l m} = \ket{1 0 0}$.
+  \item Repita el proceso para $\ket{q l m} = \ket{0 2 m}$ con $m = 0, 1$ y $2$.
+\end{enumerate}
+\end{enunciado}
+
+% ------------------------------------------------------------
+%  Problema 3.30
+% ------------------------------------------------------------
+\begin{enunciado}
+Considerando los polinomios asociados de Laguerre $L_p^q(x)$, que son también soluciones de la ecuación de Kummer (3.308), podemos deducir la constante de normalización en (3.320).
+\begin{enumerate}
+  \item Considere primero los polinomios de Laguerre $L_p(x)$, definidos según una función generatriz como
+  \[
+  g(x, t) = \frac{e^{-x t/(1 - t)}}{1 - t} = \sum_{p=0}^{\infty} L_p(x)\frac{t^p}{p!},
+  \]
+  donde $0 < t < 1$. Demuestre que $L_n(0) = n!$ y $L_0(x) = 1$. Derive $g(x, t)$ respecto a $x$ para demostrar que
+  \[
+  L_p'(x) - p L_{p-1}'(x) = -p L_{p-1}(x).
+  \]
+  A continuación, derive $g(x, t)$ respecto a $t$ para demostrar que
+  \[
+  L_{p+1}(x) - (2p + 1 - x)L_p(x) + p^2 L_{p-1}(x) = 0.
+  \]
+  Combine estas ecuaciones para deducir la ecuación diferencial de los $L_p(x)$, a saber:
+  \[
+  x L_p''(x) + (1 - x)L_p'(x) + p L_p(x) = 0.
+  \]
+  \item Los polinomios asociados de Laguerre $L_p^q(x)$ se definen a partir de los $L_p(x)$ como
+  \[
+  L_p^q(x) = (-1)^q \frac{\dd^q}{\dd x^q}\bigl[L_{p+q}(x)\bigr].
+  \]
+  Utilice esta definición para demostrar que los $L_p^q(x)$ satisfacen la ecuación diferencial
+  \[
+  x L_p^{q\,\prime\prime}(x) + (q + 1 - x)L_p^{q\,\prime}(x) + p L_p^q(x) = 0,
+  \]
+  que es idéntica a (3.308) con $q = c - 1$ y $p = -a$. Demuestre asimismo que
+  \[
+  h(x, t) = \frac{(-1)^q}{(1 - t)^{q+1}} e^{-x t/(1 - t)} = \sum_{p=0}^{\infty} L_p^q(x)\frac{t^p}{(p + q)!},
+  \]
+  lo cual da $L_p^q(0) = (-1)^q\frac{[(p + q)!]^2}{p!\,q!}$ mediante una función generatriz.
+  \item Halle ahora la constante de normalización en (3.320). Comience con la relación
+  \[
+  \int_0^{\infty} x^{q+1} e^{-x} h(x, t) h(x, s)\,\dd x = \sum_{p=0}^{\infty}\sum_{p'=0}^{\infty} \frac{t^p}{(p + q)!}\frac{s^{p'}}{(p' + q)!} I_{p p'}^q,
+  \]
+  donde $I_{p p'}^q \equiv \int_0^{\infty} x^{q+1} e^{-x} L_p^q(x) L_{p'}^q(x)\,\dd x$, y determine $I_{p p}^q$ aislando los términos con las mismas potencias de $s$ y $t$. Haga uso del desarrollo binomial generalizado
+  \[
+  \frac{1}{(1 - x)^n} = \sum_{p=0}^{\infty}\binom{n + p - 1}{p} x^p = \sum_{p=0}^{\infty}\frac{(n + p - 1)!}{p!\,(n - 1)!} x^p.
+  \]
+\end{enumerate}
+\end{enunciado}
+
+% ------------------------------------------------------------
+%  Problema 3.31
+% ------------------------------------------------------------
+\begin{enunciado}
+Considere el potencial de Coulomb $V(\vect{x}) = -\frac{Z e^2}{r}$ y defina el (análogo operador mecano-cuántico del) vector de Runge-Lenz:
+\[
+\vect{M} = \frac{1}{2m}(\vect{p}\times\vect{L} - \vect{L}\times\vect{p}) - \frac{Z e^2}{r}\vect{x}.
+\]
+Demuestre que $\vect{M}$ es hermítico y que conmuta con el hamiltoniano. Volveremos sobre $\vect{M}$ cuando abordemos la solución algebraica de Pauli para este hamiltoniano en la Sección 4.1.4.
+\end{enunciado}
+
+% ------------------------------------------------------------
+%  Problema 3.32
+% ------------------------------------------------------------
+\begin{enunciado}
+¿Cuál es el significado físico de los operadores
+\[
+K_+ \equiv a_+^{\dagger} a_-^{\dagger} \qquad \text{y} \qquad K_- \equiv a_+ a_-
+\]
+en el esquema de Schwinger para el momento angular? Dé los elementos de matriz no nulos de $K_{\pm}$.
+\end{enunciado}
+
+% ------------------------------------------------------------
+%  Problema 3.33
+% ------------------------------------------------------------
+\begin{enunciado}
+Desarrolle el argumento esbozado en la pág. 208 para la suma de dos partículas de espín $\frac{1}{2}$ diagonalizando la matriz $4\times 4$ correspondiente al operador $\vect{S}^2$ dado en (3.339). Es decir, construya la representación matricial de $\vect{S}^2$ en la base $\ket{\pm\pm}$ y halle los autovalores y autovectores. Su resultado debe concordar con (3.335).
+\end{enunciado}
+
+% ------------------------------------------------------------
+%  Problema 3.34
+% ------------------------------------------------------------
+\begin{enunciado}
+Halle los nueve estados $\ket{j, m}$ para $j = 2, 1$ y $0$ formados al sumar $j_1 = 1$ y $j_2 = 1$. Utilice una notación simplificada en la que $\ket{j, m}$ sea explícito y $+, 0, -$ representen $m_{1,2} = +1, 0, -1$, respectivamente; por ejemplo,
+\[
+\ket{1, 1} = \frac{1}{\sqrt{2}}\ket{+0} - \frac{1}{\sqrt{2}}\ket{0+}.
+\]
+También puede hacer uso de los operadores escalera $J_{\pm}$ o de relaciones de recurrencia, así como de la ortonormalidad. Compruebe sus respuestas consultando una tabla de coeficientes de Clebsch-Gordan; véase el Apéndice E.
+\end{enunciado}
+
+% ------------------------------------------------------------
+%  Problema 3.35
+% ------------------------------------------------------------
+\begin{enunciado}
+Una partícula de espín $\frac{1}{2}$ se encuentra en un estado de momento angular orbital $l = 1$.
+\begin{enumerate}
+  \item Partiendo del estado de momento angular total $\ket{j, m} = \ket{j j}$ para $j = 3/2$, utilice el operador $\vect{J} = \vect{L} + \vect{S}$ para construir todos los estados $\ket{j, m}$ en términos de los autoestados $\ket{l, m_l}$ de $\vect{L}^2$ y $L_z$ y los autoestados $\ket{1/2, \pm 1/2}$ de $\vect{S}^2$ y $S_z$. Compruebe sus respuestas con cualquier tabla disponible de coeficientes de Clebsch-Gordan; véase el Apéndice E.
+  \item Si la partícula se encuentra en un autoestado de momento angular total con componente $z$ igual a $+\hbar/2$, calcule la probabilidad de hallar que la componente $z$ del espín de la partícula tenga el valor $m_s = +1/2$.
+\end{enumerate}
+\end{enunciado}
+
+% ------------------------------------------------------------
+%  Problema 3.36
+% ------------------------------------------------------------
+\begin{enunciado}
+Las «funciones espín-angulares» (también conocidas como «armónicos esféricos espinoriales») se definen como
+\[
+\mathcal{Y}_l^{j = l \pm 1/2,\, m} = \frac{1}{\sqrt{2l + 1}}\begin{pmatrix} \pm\sqrt{l \pm m + \frac{1}{2}}\,Y_l^{m - 1/2}(\theta, \phi) \\[1ex] \sqrt{l \mp m + \frac{1}{2}}\,Y_l^{m + 1/2}(\theta, \phi) \end{pmatrix}.
+\]
+Véase (3.384). Estas se construyeron para ser autofunciones debidamente normalizadas de $\vect{L}^2$, $\vect{S}^2$, $\vect{J}^2$ y $J_z$, donde $\vect{J} \equiv \vect{L} + \vect{S}$. Mediante cálculos explícitos, demuestre lo siguiente:
+\begin{enumerate}
+  \item Las funciones $\mathcal{Y}_l^{j = l \pm 1/2,\, m}$ están normalizadas, es decir,
+  \[
+  \int_0^{2\pi} \dd\phi \int_0^{\pi} \sin\theta\,\dd\theta \left(\mathcal{Y}_l^{j = l \pm 1/2,\, m}\right)^{\dagger} \mathcal{Y}_l^{j = l \pm 1/2,\, m} = 1.
+  \]
+  \item Las funciones $\mathcal{Y}_l^{j = l \pm 1/2,\, m}$ tienen los autovalores correctos para $\vect{J}^2 = \vect{L}^2 + \vect{S}^2 + 2L_z S_z + L_+ S_- + L_- S_+$ —véase (3.349)— y $J_z$.
+\end{enumerate}
+\end{enunciado}
+
+% ------------------------------------------------------------
+%  Problema 3.37
+% ------------------------------------------------------------
+\begin{enunciado}
+\begin{enumerate}
+  \item Evalúe
+  \[
+  \sum_{m=-j}^{j} \abs{d_{m m'}^{(j)}(\beta)}^2 m
+  \]
+  para cualquier $j$ (entero o semientero); compruebe después su respuesta para $j = \frac{1}{2}$.
+  \item Demuestre, para cualquier $j$,
+  \[
+  \sum_{m=-j}^{j} m^2 \abs{d_{m' m}^{(j)}(\beta)}^2 = \frac{1}{2}j(j + 1)\sin^2\beta + m'^2 \frac{1}{2}\bigl(3\cos^2\beta - 1\bigr).
+  \]
+  (Sugerencia: Esto puede demostrarse de muchas maneras. Por ejemplo, puede examinar las propiedades de transformación bajo rotaciones de $J_z^2$ utilizando el lenguaje de tensores esféricos irreducibles.)
+\end{enumerate}
+\end{enunciado}
+
+% ------------------------------------------------------------
+%  Problema 3.38
+% ------------------------------------------------------------
+\begin{enunciado}
+\begin{enumerate}
+  \item Considere un sistema con $j = 1$. Escriba explícitamente $\mel{j = 1, m'}{J_y}{j = 1, m}$ en forma matricial $3\times 3$.
+  \item Demuestre que, únicamente para $j = 1$, es legítimo reemplazar $e^{-\ii J_y \beta/\hbar}$ por
+  \[
+  1 - \ii\left(\frac{J_y}{\hbar}\right)\sin\beta - \left(\frac{J_y}{\hbar}\right)^2 (1 - \cos\beta).
+  \]
+  \item Utilizando (b), demuestre que
+  \[
+  d^{(j=1)}(\beta) = \begin{pmatrix}
+  \dfrac{1}{2}(1 + \cos\beta) & -\dfrac{1}{\sqrt{2}}\sin\beta & \dfrac{1}{2}(1 - \cos\beta) \\[1.5ex]
+  \dfrac{1}{\sqrt{2}}\sin\beta & \cos\beta & -\dfrac{1}{\sqrt{2}}\sin\beta \\[1.5ex]
+  \dfrac{1}{2}(1 - \cos\beta) & \dfrac{1}{\sqrt{2}}\sin\beta & \dfrac{1}{2}(1 + \cos\beta)
+  \end{pmatrix}.
+  \]
+\end{enumerate}
+\end{enunciado}
+
+% ------------------------------------------------------------
+%  Problema 3.39
+% ------------------------------------------------------------
+\begin{enunciado}
+Exprese el elemento de matriz $\mel{\alpha_2 \beta_2 \gamma_2}{J_3^2}{\alpha_1 \beta_1 \gamma_1}$ en términos de una serie en $\mathcal{D}_{m n}^j(\alpha \beta \gamma) = \braket{\alpha \beta \gamma}{j m n}$.
+\end{enunciado}
+
+% ------------------------------------------------------------
+%  Problema 3.40
+% ------------------------------------------------------------
+\begin{enunciado}
+Considere un sistema compuesto por dos partículas de espín $\frac{1}{2}$. El observador $A$ se especializa en medir las componentes del espín de una de las partículas ($S_{1z}$, $S_{1x}$, etc.), mientras que el observador $B$ mide las componentes del espín de la otra partícula. Suponga que se sabe que el sistema se encuentra en un estado singlete de espín, es decir, $S_{\text{total}} = 0$.
+\begin{enumerate}
+  \item ¿Cuál es la probabilidad de que el observador $A$ obtenga $S_{1z} = \hbar/2$ cuando el observador $B$ no realiza ninguna medida? El mismo problema para $S_{1x} = \hbar/2$.
+  \item El observador $B$ determina con certeza que el espín de la partícula $2$ se encuentra en el estado $S_{2z} = \hbar/2$. ¿Qué podemos concluir entonces sobre el resultado de la medida del observador $A$ si (i) $A$ mide $S_{1z}$ y (ii) $A$ mide $S_{1x}$? Justifique su respuesta.
+\end{enumerate}
+\end{enunciado}
+
+% ------------------------------------------------------------
+%  Problema 3.41
+% ------------------------------------------------------------
+\begin{enunciado}
+Utilizando la propiedad definitoria (3.451) para un operador vectorial, demuestre que el operador momento $\vect{p}$ es un vector, basándose en sus relaciones de conmutación con el momento angular $\vect{L}$.
+\end{enunciado}
+
+% ------------------------------------------------------------
+%  Problema 3.42
+% ------------------------------------------------------------
+\begin{enunciado}
+Considere un tensor esférico de rango $1$ (es decir, un vector):
+\[
+V_{\pm 1}^{(1)} = \mp\frac{V_x \pm \ii V_y}{\sqrt{2}}, \qquad V_0^{(1)} = V_z.
+\]
+Utilizando la expresión para $d^{(j=1)}$ dada en el Problema 3.38, evalúe
+\[
+\sum_{q'} d_{q q'}^{(1)}(\beta) V_{q'}^{(1)}
+\]
+y demuestre que sus resultados son precisamente los esperados a partir de las propiedades de transformación de $V_{x, y, z}$ bajo rotaciones alrededor del eje $y$.
+\end{enunciado}
+
+% ------------------------------------------------------------
+%  Problema 3.43
+% ------------------------------------------------------------
+\begin{enunciado}
+\begin{enumerate}
+  \item Construya un tensor esférico de rango $1$ a partir de dos vectores diferentes $\vect{U} = (U_x, U_y, U_z)$ y $\vect{V} = (V_x, V_y, V_z)$. Escriba explícitamente $T_{\pm 1, 0}^{(1)}$ en términos de $U_{x, y, z}$ y $V_{x, y, z}$.
+  \item Construya un tensor esférico de rango $2$ a partir de dos vectores diferentes $\vect{U}$ y $\vect{V}$. Escriba explícitamente $T_{\pm 2, \pm 1, 0}^{(2)}$ en términos de $U_{x, y, z}$ y $V_{x, y, z}$.
+\end{enumerate}
+\end{enunciado}
+
+% ------------------------------------------------------------
+%  Problema 3.44
+% ------------------------------------------------------------
+\begin{enunciado}
+Considere una partícula sin espín ligada a un centro fijo mediante un potencial de fuerza central.
+\begin{enumerate}
+  \item Relacione, tanto como sea posible, los elementos de matriz
+  \[
+  \mel{n', l', m'}{\mp\frac{1}{\sqrt{2}}(x \pm \ii y)}{n, l, m} \qquad \text{y} \qquad \mel{n', l', m'}{z}{n, l, m}
+  \]
+  utilizando únicamente el teorema de Wigner-Eckart. Asegúrese de indicar bajo qué condiciones son no nulos los elementos de matriz.
+  \item Resuelva el mismo problema utilizando las funciones de onda $\psi(\vect{x}) = R_{nl}(r) Y_l^m(\theta, \phi)$.
+\end{enumerate}
+\end{enunciado}
+
+% ------------------------------------------------------------
+%  Problema 3.45
+% ------------------------------------------------------------
+\begin{enunciado}
+\begin{enumerate}
+  \item Escriba $xy$, $xz$ y $(x^2 - y^2)$ como componentes de un tensor esférico (irreducible) de rango $2$.
+  \item El valor esperado
+  \[
+  \mathcal{Q} \equiv e\mel{\alpha, j, m = j}{(3z^2 - r^2)}{\alpha, j, m = j}
+  \]
+  se conoce como el momento cuadrupolar. Evalúe
+  \[
+  e\mel{\alpha, j, m'}{(x^2 - y^2)}{\alpha, j, m = j}
+  \]
+  (donde $m' = j, j - 1, j - 2, \dots$) en términos de $\mathcal{Q}$ y de los coeficientes de Clebsch-Gordan apropiados.
+\end{enumerate}
+\end{enunciado}
+
+% ------------------------------------------------------------
+%  Problema 3.46
+% ------------------------------------------------------------
+\begin{enunciado}
+Un núcleo de espín $\frac{3}{2}$ situado en el origen está sometido a un campo eléctrico externo inhomogéneo. La interacción cuadrupolar eléctrica básica puede tomarse como
+\[
+H_{\text{int}} = \frac{e Q}{2 s(s - 1)\hbar^2}\left[\left(\frac{\partial^2 \phi}{\partial x^2}\right)_0 S_x^2 + \left(\frac{\partial^2 \phi}{\partial y^2}\right)_0 S_y^2 + \left(\frac{\partial^2 \phi}{\partial z^2}\right)_0 S_z^2\right],
+\]
+donde $\phi$ es el potencial electrostático que satisface la ecuación de Laplace y los ejes coordenados se eligen de modo que
+\[
+\left(\frac{\partial^2 \phi}{\partial x \partial y}\right)_0 = \left(\frac{\partial^2 \phi}{\partial y \partial z}\right)_0 = \left(\frac{\partial^2 \phi}{\partial x \partial z}\right)_0 = 0.
+\]
+Demuestre que la energía de interacción puede escribirse como
+\[
+A\bigl(3S_z^2 - \vect{S}^2\bigr) + B\bigl(S_+^2 + S_-^2\bigr),
+\]
+y exprese $A$ y $B$ en términos de $(\partial^2 \phi / \partial x^2)_0$ y análogos. Determine los autokets de energía (en términos de $\ket{m}$, donde $m = \pm\frac{3}{2}, \pm\frac{1}{2}$) y los autovalores de energía correspondientes. ¿Existe alguna degeneración?
+\end{enunciado}

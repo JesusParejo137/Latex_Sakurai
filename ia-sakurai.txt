@@ -6,6 +6,13 @@ Indicaciones de contenido:
 2- Añade al final un código de exportación con el tamaño de imagen que tenga cada diagrama, sino se ven mal
 3- Escribe el código aquí, no generes un archivo a parte
 
+Elabora el código latex de las subsecciones. Te adjunto un pdf con la versión del libro y escribo un esbozo de mi versión. Tú debes completarla y hacer la versión definitiva.
+Indicaciones de contenido:
+1- Quiero argumentaciones concisas, directas y sencillas, pero muy bien explicadas y desarrolladas
+2- Sé riguroso con las matemáticas
+Indicaciones de estilo
+3- No utilices ** (para negrita usa \textbf{}), ni escribas [cite:]
+
 Elabora el código latex de la resolución del problema. Te adjunto una imagen con la solución del libro y escribo un esbozo de mi solución. Tú debes completarla y hacer la versión definitiva.
 Indicaciones de contenido:
 1- Quiero soluciones concisas, directas y sencillas, pero muy bien explicadas y desarrolladas
@@ -13,41 +20,6 @@ Indicaciones de contenido:
 Indicaciones de estilo
 3- No utilices ** (para negrita usa \textbf{}), ni escribas [cite:]
 4- Utiliza los entornos enunciado y resolucion.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

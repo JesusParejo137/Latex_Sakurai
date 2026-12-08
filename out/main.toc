@@ -1,8 +1,16 @@
 \babel@toc {spanish}{}\relax 
-\contentsline {chapter}{Tema 2. Dinámica cuántica}{1}{chapter*.2}%
-\contentsline {section}{\numberline {2.1}Ejemplos}{1}{section.2.1}%
-\contentsline {section}{\numberline {2.2}Ecuación de ondas de Schrödinger}{11}{section.2.2}%
-\contentsline {subsection}{\numberline {2.2.1}Aproximación WKB (Semiclásica)}{20}{subsection.2.2.1}%
-\contentsline {section}{\numberline {2.3}Propagador e integral de camino de Feynman}{26}{section.2.3}%
-\contentsline {subsection}{\numberline {2.3.1}Propagador en mecánica ondulatoria}{26}{subsection.2.3.1}%
-\contentsline {section}{\numberline {2.4}Problemas}{33}{section.2.4}%
+\contentsline {chapter}{Tema 3. Teoría del momento angular}{1}{chapter*.2}%
+\contentsline {section}{\numberline {3.1}Sistemas de espín $\frac {1}{2}$ y rotaciones finitas}{1}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Operador rotación para espín $\frac {1}{2}$}{1}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}Precesión de espín revisitada}{2}{subsection.3.1.2}%
+\contentsline {subsection}{\numberline {3.1.3}Experimento de interferometría de neutrones para estudiar rotaciones de $2\pi $}{3}{subsection.3.1.3}%
+\contentsline {subsection}{\numberline {3.1.4}Formalismo de dos componentes de Pauli}{5}{subsection.3.1.4}%
+\contentsline {subsection}{\numberline {3.1.5}Rotaciones en el formalismo de dos componentes}{6}{subsection.3.1.5}%
+\contentsline {section}{\numberline {3.2}$\mathrm {SO}(3)$, $\mathrm {SU}(2)$ y rotaciones de Euler}{8}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Grupo ortogonal}{8}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Grupo unitario unimodular}{9}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}Rotaciones de Euler}{11}{subsection.3.2.3}%
+\contentsline {section}{\numberline {3.3}Operador densidad y colectividades puras frente a mezcladas}{13}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Haces polarizados frente a no polarizados}{13}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}Media de la colectividad y operador densidad}{15}{subsection.3.3.2}%
+\contentsline {section}{\numberline {3.4}Problemas}{19}{section.3.4}%
