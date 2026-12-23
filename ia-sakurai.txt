@@ -22,6 +22,80 @@ Indicaciones de estilo
 4- Utiliza los entornos enunciado y resolucion.
 
 
+% ------------------------------------------------------------
+%  Problema 4.5
+% ------------------------------------------------------------
+\begin{enunciado}
+Debido a las interacciones débiles (corrientes neutras), existe un potencial que viola la paridad entre el electrón atómico y el núcleo dado por:
+\[
+V = \lambda\bigl[\delta^{(3)}(\vect{x})\,\vect{S}\cdot\vect{p} + \vect{S}\cdot\vect{p}\,\delta^{(3)}(\vect{x})\bigr],
+\]
+donde $\vect{S}$ y $\vect{p}$ son los operadores de espín y momento lineal del electrón, y se supone que el núcleo está situado en el origen. Como consecuencia, el estado fundamental de un átomo alcalino, caracterizado habitualmente por $\ket{n, l, j, m}$, contiene en realidad contribuciones muy pequeñas de otros autoestados en la forma:
+\[
+\ket{n, l, j, m} \longrightarrow \ket{n, l, j, m} + \sum_{n', l', j', m'} C_{n' l' j' m'}\ket{n', l', j', m'}.
+\]
+Basándose únicamente en consideraciones de simetría, ¿qué puede decir sobre los números cuánticos $(n', l', j', m')$ que dan lugar a contribuciones no nulas? Suponga que se conocen todas las funciones de onda radiales y todos los niveles de energía. Indique cómo puede calcular los coeficientes $C_{n' l' j' m'}$. ¿Obtenemos restricciones adicionales sobre $(n', l', j', m')$?
+\end{enunciado}
+
+
+
+\section{Simetría discreta de inversión temporal}
+[desarrolla tú esta sección Gemini]
+
+\subsection{Discusión sobre operación de simetría}
+Consideremos una operación de simetría
+\ket{\alpha}\to\ket{\Tilde{\alpha}}, \ket{\beta}\to\ket{\Tilde{\beta}}
+Parece razonable requerir que el producto interno se convserve, esto es
+\bracket{\Tilde{\beta}{\Tilde{\beta}} = \bracket{\beta}{\alpha}
+Esto se cumple para las operaciones de simetría que ya hemos estudiado: rotaciones ,traslaciones e incluso paridad.
+Formalmente, esto resulta del hecho de que, para las operaciones de simetría consideradas en secciones previas, el operador de simetría correspondiente es unitario:
+\bracket{\beta}{\alpha} \to \mel{\beta}{U^\dagger U}{\alpha} = \bracket{\beta}{\alpha}
+Sin embargo, en el caso de la discusión temporal, encontramos este requisito demasiado restrictivo. En su lugar, imponemos la siguiente condicion más débil:
+|\bracket{\Tilde{\beta}{\Tilde{\beta}}| = |\bracket{\beta}{\alpha}|
+Claramente, las transformaciones que satisfacen la condición (*), también satisfacen esta, pero no son los únicos. Por ejemplo,
+\bracket{\Tilde{\beta}{\Tilde{\beta}} = \bracket{\beta}{\alpha}^\ast = \bracket{\alpha}{\beta}
+también cumple la condición débil.
+En esta sección trabajamos con este caso particular, ya que en nuestra discusión previa basada en la ecuación de Schrödinger inferimos que la inversión temporal está relacionada con la conjugación compleja.
+
+\begin{definition}
+La transformación
+\ket{\alpha} \to \ket{\Tilde{\alpha}} = \theta\ket{\alpha},
+\ket{\beta} \to \ket{\Tilde{\beta}} = \theta\ket{\beta},
+se dice que es antiunitaria si
+\bracket{\Tilde{\beta}}{\Tilde{\alpha}} = \bracket{\beta}{\alpha}^\ast
+theta(c_1\ket{\alpha} + c_2\ket{\beta}) = c_1^\ast theta\ket{\alpha} + c_2^\ast theta\ket{\beta} (b)
+En tal caso el operador theta es el operador antiunitario.
+La relación (b) por sí sola define un operador antilineal.
+\end{definition}
+
+Proponemos la siguiente factorización para un operador antiunitario:
+theta = UK
+donde U es un operador unitario y K el operador complejo conjugado.
+Antes de comprobar nuestra propuesta, examinemos la actuación del operador complejo conjugado sobre un vector escalado por un número complejo c:
+K c\ket{alpha} = c^\ast K\ket{\alpha}
+Consideramos la descomposición del estado en una base de autokets de cierto operador A, \{\ket{a'}\} y aplicamos el operador complejo conjugado:
+\ket{\alpha} = \sum_{a'} \ket{a'} \bracket{a'}{\alpha} \mapsto^{K} \ket{\Tilde{\alpha}} = K\ket{\alpha} = \sum_{a'} \bracket{a'}{\alpha}^\ast K\ket{a'} 
+Los autokets expresados en su propia base adquieren la forma canónica
+\ket{a'} = \begin{pmatrix}
+0 \\ \vdots \\ 0 \\ 1 \\ 0 \\ \vdots \\ 0
+\end{pmatrix}
+Así que la aplicación del complejo conjugado los deja igual:
+\ket{a'} = 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

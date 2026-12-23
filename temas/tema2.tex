@@ -388,7 +388,7 @@ donde $u_E(\vect{x}) = \braket{\vect{x}}{E}$ es una autofunción del hamiltonian
 En esta sección no interviene explícitamente el operador posición, por lo que denotaremos las coordenadas espaciales $\vect{x}' = (x', y', z')$ simplemente como $\vect{x} = (x, y, z)$.
 \end{nota}
 
-\begin{ejemplo} Consideramos la ecuación de ondas de Schrödinger independiente del tiempo \eqref{eq:schrodinger_indep_tiempo} para una \textbf{partícula libre en tres dimensiones} ($V(\vect{x}) = 0$).
+\begin{ejemplo}\label{ej:particula_libre_3d} Consideramos la ecuación de ondas de Schrödinger independiente del tiempo \eqref{eq:schrodinger_indep_tiempo} para una \textbf{partícula libre en tres dimensiones} ($V(\vect{x}) = 0$).
 
 \subsubsection*{1. Separación de variables en coordenadas cartesianas}
 
@@ -444,10 +444,11 @@ Imponiendo ahora la condición de normalización dentro del volumen $V = L^3$ de
 1 = \int_0^L \dd x \int_0^L \dd y \int_0^L \dd z\,\abs{u_E(\vect{x})}^2 = \abs{C}^2 L^3 \implies C = \frac{1}{L^{3/2}} \quad (\text{eligiendo fase nula}),
 \]
 obtenemos las autofunciones normalizadas y los autovalores discretizados de energía:
-\[
-u_E(\vect{x}) = \frac{1}{L^{3/2}}e^{\ii\vect{k}\cdot\vect{x}}, \qquad
-E = \frac{p^2}{2m} = \frac{\hbar^2 k^2}{2m} = \frac{\hbar^2}{2m}\left(\frac{2\pi}{L}\right)^2\bigl(n_x^2 + n_y^2 + n_z^2\bigr).
-\]
+\begin{equation}\label{eq:autofunciones_particula_libre}
+  u_E(\vect{x}) = \frac{1}{L^{3/2}}e^{\ii\vect{k}\cdot\vect{x}}, \qquad
+  E = \frac{p^2}{2m} = \frac{\hbar^2 k^2}{2m} = \frac{\hbar^2}{2m}\left(\frac{2\pi}{L}\right)^2\bigl(n_x^2 + n_y^2 + n_z^2\bigr).
+\end{equation}
+
 Puesto que invertir el signo de cada número cuántico ($\pm n_x, \pm n_y, \pm n_z$) deja invariante la suma $n_x^2 + n_y^2 + n_z^2$, cada terna con componentes no nulas presenta una degeneración de $2^3 = 8$ estados (además de degeneraciones accidentales adicionales cuando distintas ternas de enteros suman el mismo valor de $n^2$).
 
 \subsubsection*{3. Densidad de estados $\frac{\dd N}{\dd E}$ y límite macroscópico ($L \to \infty$)}

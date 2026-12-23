@@ -1,0 +1,1300 @@
+\chapter*{Tema 4. Simetrías en Mecánica Cuántica}
+\markboth{Tema 4. Simetrías en Mecánica Cuántica}{Tema 4. Simetrías en Mecánica Cuántica}
+\setcounter{chapter}{4}
+\setcounter{section}{0}
+\setcounter{problema}{0}
+\setcounter{ejemplo}{0}
+\addcontentsline{toc}{chapter}{Tema 4. Simetrías en Mecánica Cuántica}
+
+\section{Simetrías, leyes de conservación y degeneraciones}
+
+\subsection{Simetrías en Física Clásica}
+
+En la formulación lagrangiana de la mecánica clásica, partimos del lagrangiano $L(q_i, \dot{q}_i)$, función de las coordenadas generalizadas $q_i$ y sus velocidades generalizadas $\dot{q}_i$. Si $L$ permanece invariante bajo un desplazamiento infinitesimal de una coordenada particular,
+\begin{equation}\label{eq:sim_clas_desp}
+q_i \longrightarrow q_i + \delta q_i,
+\end{equation}
+entonces $L$ no depende explícitamente de $q_i$ (se dice que $q_i$ es una coordenada cíclica o ignorable):
+\begin{equation}\label{eq:sim_clas_dL}
+\pdv{L}{q_i} = 0.
+\end{equation}
+En virtud de las ecuaciones de Euler-Lagrange,
+\[
+\dv{}{t}\left(\pdv{L}{\dot{q}_i}\right) - \pdv{L}{q_i} = 0,
+\]
+se deduce inmediatamente que
+\begin{equation}\label{eq:sim_clas_cons_p}
+\dv{p_i}{t} = 0,
+\end{equation}
+donde $p_i \equiv \pdv{L}{\dot{q}_i}$ es el momento canónico conjugado a la coordenada $q_i$. Por consiguiente, la simetría bajo traslaciones en la coordenada $q_i$ equivale a la conservación del momento canónico $p_i$.
+
+De forma análoga, en la formulación hamiltoniana, considerando el hamiltoniano $H(q_i, p_i)$ como función de las coordenadas y momentos canónicos, las ecuaciones de Hamilton $\dot{p}_i = -\pdv{H}{q_i}$ implican directamente:
+\begin{equation}\label{eq:sim_clas_H}
+\pdv{H}{q_i} = 0 \iff \dv{p_i}{t} = 0.
+\end{equation}
+Es decir, un sistema cuyo hamiltoniano es invariante bajo el desplazamiento~\eqref{eq:sim_clas_desp} conserva el momento canónico conjugado $p_i$.
+
+\subsection{Simetría en Mecánica Cuántica}
+
+En mecánica cuántica asociamos un operador unitario $\mathcal{S}$ a cada transformación de simetría (como traslaciones o rotaciones). Para transformaciones continuas que difieren infinitesimalmente de la identidad, podemos escribir:
+\begin{equation}\label{eq:sim_cuant_inf}
+\mathcal{S} = 1 - \frac{\ii\epsilon}{\hbar}G,
+\end{equation}
+donde $G = G^{\dagger}$ es el generador hermítico de la transformación y $\epsilon$ es un parámetro real infinitesimal.
+
+Decimos que $\mathcal{S}$ es un \textbf{operador de simetría} del sistema físico si deja invariante su hamiltoniano $H$:
+\begin{equation}\label{eq:sim_cuant_invar}
+\mathcal{S}^{\dagger} H \mathcal{S} = H.
+\end{equation}
+Sustituyendo~\eqref{eq:sim_cuant_inf} en~\eqref{eq:sim_cuant_invar} y reteniendo términos hasta primer orden en $\epsilon$, se obtiene $\left(1 + \frac{\ii\epsilon}{\hbar}G\right)H\left(1 - \frac{\ii\epsilon}{\hbar}G\right) = H + \frac{\ii\epsilon}{\hbar}\comm{G}{H} + \mathcal{O}(\epsilon^2) = H$. Por tanto, la condición de invariancia equivale a la anulación del conmutador entre el generador y el hamiltoniano:
+\begin{equation}\label{eq:sim_cuant_conm}
+\comm{G}{H} = 0.
+\end{equation}
+En virtud de la ecuación de movimiento de Heisenberg (suponiendo que $G$ no depende explícitamente del tiempo),
+\begin{equation}\label{eq:sim_cuant_heis}
+\dv{G}{t} = \frac{1}{\ii\hbar}\comm{G}{H} = 0,
+\end{equation}
+de modo que $G$ es una \textbf{constante del movimiento}. Así, por ejemplo, la invariancia de $H$ bajo traslaciones espaciales implica la conservación del momento lineal $\vect{p}$, mientras que la invariancia bajo rotaciones implica la conservación del momento angular $\vect{J}$.
+
+Desde la perspectiva de la imagen de Schrödinger, si en el instante inicial $t_0$ el sistema se encuentra en un autoestado $\ket{g'}$ de $G$ con autovalor $g'$, su estado en un instante posterior $t > t_0$ viene dado por $\ket{g', t_0; t} = U(t, t_0)\ket{g'}$. Como el operador de evolución temporal $U(t, t_0)$ es función del hamiltoniano $H$, también conmuta con $G$ ($\comm{G}{U(t, t_0)} = 0$), por lo que:
+\begin{equation}\label{eq:sim_cuant_evol}
+G\bigl[U(t, t_0)\ket{g'}\bigr] = U(t, t_0)\bigl[G\ket{g'}\bigr] = g'\bigl[U(t, t_0)\ket{g'}\bigr].
+\end{equation}
+En consecuencia, si un estado es inicialmente autoestado de $G$ con autovalor $g'$, permanecerá siendo autoestado de $G$ con el mismo autovalor en cualquier instante posterior.
+
+\subsection{Degeneraciones}
+
+Supongamos que un operador de simetría $\mathcal{S}$ conmuta con el hamiltoniano:
+\begin{equation}\label{eq:deg_conm}
+\comm{H}{\mathcal{S}} = 0.
+\end{equation}
+Sea $\ket{n}$ un autoket de energía con autovalor $E_n$. Aplicando $\mathcal{S}$ y empleando~\eqref{eq:deg_conm}, resulta:
+\begin{equation}\label{eq:deg_autoestado}
+H\bigl(\mathcal{S}\ket{n}\bigr) = \mathcal{S}\bigl(H\ket{n}\bigr) = E_n\bigl(\mathcal{S}\ket{n}\bigr).
+\end{equation}
+Por tanto, $\mathcal{S}\ket{n}$ es también un autoestado de $H$ con la misma energía $E_n$. Si $\ket{n}$ y $\mathcal{S}\ket{n}$ representan estados físicamente distintos (linealmente independientes), decimos que son \textbf{degenerados}. Frecuentemente la simetría depende de parámetros continuos $\lambda$, en cuyo caso toda la familia de estados $\mathcal{S}(\lambda)\ket{n}$ comparte el mismo autovalor de energía.
+
+\begin{ejemplo}
+\textbf{Simetría rotacional y degeneración $(2j + 1)$.}
+Consideremos un hamiltoniano invariante bajo rotaciones espaciales:
+\[
+\comm{\mathcal{D}(R)}{H} = 0.
+\]
+En términos del generador de rotaciones $\vect{J}$, esto exige $\comm{\vect{J}}{H} = \vect{0}$, lo que implica $\comm{J_z}{H} = 0$ y $\comm{\vect{J}^2}{H} = 0$. Podemos construir entonces autoestados simultáneos $\ket{n; j, m}$ de $H$, $\vect{J}^2$ y $J_z$.
+
+Por~\eqref{eq:deg_autoestado}, todos los estados rotados $\mathcal{D}(R)\ket{n; j, m}$ tienen la misma energía $E_n$. Como vimos en el Capítulo~3, una rotación arbitraria mezcla los estados con distinto número cuántico magnético $m$ dentro del mismo subespacio de $j$ fijo:
+\begin{equation}\label{eq:deg_rot_mezcla}
+\mathcal{D}(R)\ket{n; j, m} = \sum_{m' = -j}^{j} \ket{n; j, m'}\mathcal{D}_{m'm}^{(j)}(R).
+\end{equation}
+Al variar continuamente los parámetros de rotación $R$, se generan distintas combinaciones lineales de los $2j + 1$ estados independientes $\ket{n; j, m'}$. Para que todas ellas tengan la misma energía $E_n$, cada estado $\ket{n; j, m'}$ debe poseer dicha energía; en consecuencia, la degeneración del nivel es $(2j + 1)$. Este mismo resultado se deduce inmediatamente del hecho de que los operadores escalera $J_{\pm}$ conmutan con $H$ y conectan sucesivamente todos los estados con $m \in \{-j, \dots, j\}$.
+
+Como aplicación práctica, en un electrón atómico con potencial $V(r) + V_{LS}(r)\,\vect{L}\cdot\vect{S}$, tanto $r$ como $\vect{L}\cdot\vect{S}$ son invariantes bajo rotaciones, por lo que cada nivel con momento angular total $j$ presenta una degeneración $(2j + 1)$. Si, por el contrario, se aplica un campo eléctrico o magnético externo (por ejemplo, en la dirección $z$), la simetría rotacional se rompe explícitamente y la degeneración $(2j + 1)$ se levanta, desdoblándose los niveles asociados a distintos valores de $m$ (efecto Stark y efecto Zeeman, que se estudiarán en el Capítulo~5).
+\end{ejemplo}
+
+\subsection{Simetría $SO(4)$ en el potencial coulombiano}
+
+En la Sección~3.7 resolvimos el problema de estados ligados en el potencial de Coulomb y obtuvimos los autovalores de energía~\eqref{eq:coul_energias} junto con su elevada degeneración total~\eqref{eq:coul_degeneracion}. Dicha degeneración (más allá de la degeneración rotacional $(2l + 1)$ propia de todo potencial central) no es accidental, sino la manifestación de una simetría continua adicional exclusiva del potencial $1/r$.
+
+En mecánica clásica, el problema de Kepler en un potencial $1/r$ produce órbitas elípticas cerradas (sin precesión), lo que implica la existencia de una magnitud vectorial conservada que mantiene fija la orientación del eje mayor de la elipse. Cualquier pequeña desviación respecto a la ley $1/r$ provoca la precesión de dicho eje. Esta constante del movimiento clásica es el \textbf{vector de Runge-Lenz}:
+\begin{equation}\label{eq:so4_M_clasico}
+\vect{M} = \frac{\vect{p}\times\vect{L}}{m} - \frac{Z e^2}{r}\vect{x}.
+\end{equation}
+La simetría continua responsable de su conservación es el grupo $SO(4)$, análogo en cuatro dimensiones espaciales al grupo $SO(3)$ de la Sección~3.3, es decir, el grupo de matrices reales ortogonales $4 \times 4$ con determinante unidad.
+
+\subsubsection*{De la cantidad conservada al grupo de simetría}
+
+Para trasladar~\eqref{eq:so4_M_clasico} a la mecánica cuántica debemos construir un operador hermítico. Dados dos operadores vectoriales hermíticos $\vect{A}$ y $\vect{B}$, el adjunto de su producto vectorial satisface $(\vect{A}\times\vect{B})^{\dagger} = -\vect{B}\times\vect{A}$. Mientras que el término potencial $-\frac{Z e^2}{r}\vect{x}$ es trivialmente hermítico, el término cinético debe simetrizarse, obteniéndose:
+\begin{equation}\label{eq:so4_M_cuantico}
+\vect{M} = \frac{1}{2m}(\vect{p}\times\vect{L} - \vect{L}\times\vect{p}) - \frac{Z e^2}{r}\vect{x}.
+\end{equation}
+Tal como se demuestra en el Problema~3.31, $\vect{M}$ es hermítico y conmuta con el hamiltoniano coulombiano $H = \frac{\vect{p}^2}{2m} - \frac{Z e^2}{r}$:
+\begin{equation}\label{eq:so4_MH}
+\comm{\vect{M}}{H} = \vect{0},
+\end{equation}
+por lo que $\vect{M}$ es una constante del movimiento cuántica. Además, satisface las dos identidades operacionales fundamentales:
+\begin{align}
+\vect{L}\cdot\vect{M} &= 0 = \vect{M}\cdot\vect{L}, \label{eq:so4_LM_cero} \\
+\vect{M}^2 &= \frac{2}{m}H\bigl(\vect{L}^2 + \hbar^2\bigr) + Z^2 e^4. \label{eq:so4_M2}
+\end{align}
+
+Para identificar el grupo de simetría asociado, examinamos el álgebra de conmutación de los seis generadores candidatos, las componentes de $\vect{L}$ y $\vect{M}$:
+\begin{align}
+\comm{L_i}{L_j} &= \ii\hbar\,\epsilon_{ijk} L_k, \label{eq:so4_alg_LL} \\
+\comm{M_i}{L_j} &= \ii\hbar\,\epsilon_{ijk} M_k, \label{eq:so4_alg_ML} \\
+\comm{M_i}{M_j} &= -\ii\hbar\,\epsilon_{ijk}\frac{2}{m}H L_k. \label{eq:so4_alg_MM}
+\end{align}
+La primera relación~\eqref{eq:so4_alg_LL} es el álgebra de rotaciones $SO(3)$; la segunda~\eqref{eq:so4_alg_ML} expresa que $\vect{M}$ es un operador vectorial. Sin embargo, debido a la presencia del operador $H$ en~\eqref{eq:so4_alg_MM}, estas relaciones no forman un álgebra de Lie cerrada en todo el espacio de Hilbert.
+
+Si nos restringimos al subespacio de estados ligados con una energía fija $E < 0$, podemos sustituir el operador $H$ por su autovalor $E$ y definir el operador vectorial reescalado (hermítico):
+\begin{equation}\label{eq:so4_N_def}
+\vect{N} \equiv \left(-\frac{m}{2E}\right)^{1/2}\vect{M}.
+\end{equation}
+Con esta definición, las relaciones~\eqref{eq:so4_alg_LL}--\eqref{eq:so4_alg_MM} se cierran y adoptan la forma canónica del álgebra de Lie de $SO(4)$:
+\begin{align}
+\comm{L_i}{L_j} &= \ii\hbar\,\epsilon_{ijk} L_k, \label{eq:so4_LN_1} \\
+\comm{N_i}{L_j} &= \ii\hbar\,\epsilon_{ijk} N_k, \label{eq:so4_LN_2} \\
+\comm{N_i}{N_j} &= \ii\hbar\,\epsilon_{ijk} L_k. \label{eq:so4_LN_3}
+\end{align}
+
+\subsubsection*{Interpretación geométrica como rotaciones en cuatro dimensiones}
+
+Un primer indicio de que~\eqref{eq:so4_LN_1}--\eqref{eq:so4_LN_3} corresponde a rotaciones en cuatro dimensiones espaciales proviene del número de generadores: una rotación mezcla dos ejes ortogonales, por lo que en $n$ dimensiones existen $\binom{n}{2} = \frac{n(n-1)}{2}$ generadores independientes ($1$ en 2D, $3$ en 3D y $6$ en 4D).
+
+Para hacerlo explícito, etiquetamos las coordenadas y momentos tridimensionales como $(x_1, x_2, x_3)$ y $(p_1, p_2, p_3)$, reescribiendo las componentes del momento angular orbital como operadores que mezclan pares de ejes:
+\[
+L_1 = x_2 p_3 - x_3 p_2 \equiv \tilde{L}_{23}, \qquad
+L_2 = x_3 p_1 - x_1 p_3 \equiv \tilde{L}_{31}, \qquad
+L_3 = x_1 p_2 - x_2 p_1 \equiv \tilde{L}_{12}.
+\]
+Si introducimos ahora una cuarta coordenada espacial ficticia $x_4$ y su momento conjugado $p_4$ (satisfaciendo $\comm{x_\mu}{p_\nu} = \ii\hbar\,\delta_{\mu\nu}$ para $\mu, \nu \in \{1, 2, 3, 4\}$), aparecen tres nuevos generadores:
+\begin{equation}\label{eq:so4_Ltilde_4D}
+\tilde{L}_{14} = x_1 p_4 - x_4 p_1 \equiv N_1, \qquad
+\tilde{L}_{24} = x_2 p_4 - x_4 p_2 \equiv N_2, \qquad
+\tilde{L}_{34} = x_3 p_4 - x_4 p_3 \equiv N_3.
+\end{equation}
+Es inmediato comprobar que estos operadores reproducen exactamente el álgebra~\eqref{eq:so4_LN_1}--\eqref{eq:so4_LN_3}; por ejemplo:
+\[
+\comm{N_1}{L_2} = \comm{x_1 p_4 - x_4 p_1}{x_3 p_1 - x_1 p_3}
+= p_4\comm{x_1}{p_1}x_3 + x_4\comm{p_1}{x_1}p_3
+= \ii\hbar(x_3 p_4 - x_4 p_3) = \ii\hbar\,N_3.
+\]
+Queda así confirmado que $(\vect{L}, \vect{N})$ generan el grupo de rotaciones cuatro-dimensionales $SO(4)$.
+
+\subsubsection*{Desacoplamiento del álgebra y espectro de Pauli}
+
+La estructura de $SO(4)$ se revela con total claridad introduciendo las combinaciones simétrica y antisimétrica:
+\begin{equation}\label{eq:so4_IK_def}
+\vect{I} \equiv \frac{1}{2}(\vect{L} + \vect{N}), \qquad
+\vect{K} \equiv \frac{1}{2}(\vect{L} - \vect{N}).
+\end{equation}
+A partir de~\eqref{eq:so4_LN_1}--\eqref{eq:so4_LN_3} se verifica directamente que $\vect{I}$ y $\vect{K}$ obedecen dos álgebras de momento angular independientes y mutuamente conmutativas:
+\begin{align}
+\comm{I_i}{I_j} &= \ii\hbar\,\epsilon_{ijk} I_k, \label{eq:so4_IK_1} \\
+\comm{K_i}{K_j} &= \ii\hbar\,\epsilon_{ijk} K_k, \label{eq:so4_IK_2} \\
+\comm{I_i}{K_j} &= 0. \label{eq:so4_IK_3}
+\end{align}
+Esto pone de manifiesto el isomorfismo local de álgebras $\mathfrak{so}(4) \simeq \mathfrak{su}(2) \oplus \mathfrak{su}(2)$ (es decir, $SO(4)$ actúa localmente como dos copias independientes de $SU(2)$). Además, al ser combinaciones lineales de $\vect{L}$ y $\vect{M}$, ambos operadores se conservan:
+\[
+\comm{\vect{I}}{H} = \vect{0}, \qquad \comm{\vect{K}}{H} = \vect{0}.
+\]
+Sus respectivos operadores cuadráticos $\vect{I}^2$ y $\vect{K}^2$ tienen autovalores $i(i + 1)\hbar^2$ y $k(k + 1)\hbar^2$, con $i, k \in \bigl\{0, \frac{1}{2}, 1, \frac{3}{2}, \dots\bigr\}$.
+
+De la ortogonalidad~\eqref{eq:so4_LM_cero} se sigue que $\vect{L}\cdot\vect{N} = 0$, lo cual impone la ligadura:
+\begin{equation}\label{eq:so4_i_igual_k}
+\vect{I}^2 - \vect{K}^2 = \vect{L}\cdot\vect{N} = 0 \implies i = k.
+\end{equation}
+Por otra parte, sumando $\vect{I}^2$ y $\vect{K}^2$ y empleando~\eqref{eq:so4_M2} y~\eqref{eq:so4_N_def}, obtenemos:
+\[
+\vect{I}^2 + \vect{K}^2 = \frac{1}{2}(\vect{L}^2 + \vect{N}^2) = \frac{1}{2}\left(\vect{L}^2 - \frac{m}{2E}\vect{M}^2\right) = \frac{1}{2}\left(-\hbar^2 - \frac{m Z^2 e^4}{2E}\right).
+\]
+Evaluando esta identidad sobre un autoestado común de $H$, $\vect{I}^2$ y $\vect{K}^2$ con $i = k$, resulta la ecuación algebraica:
+\begin{equation}\label{eq:so4_rel_num}
+2k(k + 1)\hbar^2 = \frac{1}{2}\left(-\hbar^2 - \frac{m Z^2 e^4}{2E}\right)
+\implies (2k + 1)^2\hbar^2 = -\frac{m Z^2 e^4}{2E}.
+\end{equation}
+Despejando la energía $E$, recuperamos de forma puramente algebraica (método de Pauli) el espectro exacto del átomo de hidrógeno:
+\begin{equation}\label{eq:so4_energia_pauli}
+E = -\frac{m Z^2 e^4}{2\hbar^2}\frac{1}{(2k + 1)^2},
+\end{equation}
+que coincide plenamente con~\eqref{eq:coul_energias} identificando el número cuántico principal como $n = 2k + 1 \in \{1, 2, 3, \dots\}$. Asimismo, dado que los estados de un mismo nivel $E_n$ están etiquetados por las proyecciones independientes $m_I \in \{-i, \dots, i\}$ y $m_K \in \{-k, \dots, k\}$ con $i = k$, la degeneración total del nivel $n$-ésimo es:
+\begin{equation}\label{eq:so4_deg_pauli}
+(2i + 1)(2k + 1) = (2k + 1)^2 = n^2,
+\end{equation}
+reproduciendo exactamente el resultado~\eqref{eq:coul_degeneracion} sin necesidad de resolver la ecuación diferencial de Schrödinger.
+
+\subsubsection*{Generalización al grupo de rotaciones $SO(n)$}
+
+De manera general, las rotaciones en $n$ dimensiones espaciales forman el grupo $SO(n)$ de matrices reales ortogonales $R$ de dimensión $n \times n$ con determinante unidad. Generalizando la parametrización de $SO(3)$ vista en la Sección~3.3, cualquier elemento de $SO(n)$ puede escribirse en forma exponencial como:
+\begin{equation}\label{eq:so_n_param}
+R = \exp\!\left(\ii\sum_{q=1}^{n(n-1)/2} \phi^q \tau^q\right),
+\end{equation}
+donde los $\phi^q$ son ángulos de rotación generalizados reales y las $\frac{n(n-1)}{2}$ matrices $\tau^q$ ($n \times n$) son puramente imaginarias y antisimétricas ($(\tau^q)^{\mathsf{T}} = -\tau^q$). La condición de antisimetría garantiza que $R$ sea ortogonal ($R^{\mathsf{T}} R = I$), mientras que el carácter imaginario puro asegura que las matrices $\tau^q$ sean hermíticas ($(\tau^q)^{\dagger} = \tau^q$), actuando así como generadores del grupo.
+
+Para hallar el álgebra de Lie de estos generadores, comparamos dos rotaciones infinitesimales sucesivas en órdenes opuestos:
+\begin{align}
+(1 + \ii\phi^p \tau^p)(1 + \ii\phi^q \tau^q) - (1 + \ii\phi^q \tau^q)(1 + \ii\phi^p \tau^p)
+&= -\phi^p \phi^q \comm{\tau^p}{\tau^q} \nonumber \\
+&= 1 - \left(1 + \ii\phi^p \phi^q \sum_{r} f_r^{pq}\tau^r\right), \label{eq:so_n_conm_der}
+\end{align}
+donde el segundo miembro expresa que la diferencia de segundo orden debe pertenecer nuevamente al grupo y ser, por tanto, una combinación lineal de los generadores $\tau^r$. Los coeficientes reales $f_r^{pq}$ reciben el nombre de \textbf{constantes de estructura} del grupo. De~\eqref{eq:so_n_conm_der} se obtienen las relaciones de conmutación generales de $SO(n)$:
+\begin{equation}\label{eq:so_n_algebra}
+\comm{\tau^p}{\tau^q} = \ii\sum_{r} f_r^{pq}\tau^r.
+\end{equation}
+En el caso particular tridimensional ($n = 3$), se comprueba fácilmente que las constantes de estructura coinciden con el símbolo totalmente antisimétrico de Levi-Civita, $f_r^{pq} = \epsilon_{pqr}$.
+
+\section{Simetrías discretas: Paridad}
+
+Hasta ahora hemos estudiado operadores de simetría continuos, es decir, transformaciones que pueden construirse aplicando sucesivamente transformaciones infinitesimales próximas a la identidad. Sin embargo, no todas las simetrías relevantes en mecánica cuántica son de este tipo. En este capítulo analizaremos tres simetrías \textbf{discretas}: la paridad (o inversión espacial), la traslación discreta en una red periódica y la inversión temporal.
+
+La primera de ellas es la \textbf{paridad}. Como transformación pasiva sobre el sistema de coordenadas, la paridad invierte los tres ejes espaciales y convierte un sistema dextrógiro (diestro, RH) en uno levógiro (zurdo, LH), tal como ilustra la Figura~\ref{fig:tema4_1}.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\textwidth]{tema4/T4_1.png}
+  \caption{Transformación de un sistema de coordenadas dextrógiro (RH) en uno levógiro (LH) bajo inversión espacial (paridad).}
+  \label{fig:tema4_1}
+\end{figure}
+Adoptaremos el punto de vista activo, haciendo actuar la transformación sobre los kets de estado en lugar de sobre el sistema de referencia. Dado un estado $\ket{\alpha}$, definimos el estado espacialmente invertido mediante un operador unitario $\pi$, denominado \textbf{operador paridad}:
+\begin{equation}\label{eq:par_def}
+\ket{\alpha} \longrightarrow \pi\ket{\alpha}.
+\end{equation}
+
+\subsubsection{Posición bajo paridad}
+
+Exigimos físicamente que el valor esperado del operador posición en el estado invertido coincida con el del estado original pero con signo opuesto:
+\begin{equation}\label{eq:par_ve_x}
+\mel{\alpha}{\pi^{\dagger}\vect{x}\pi}{\alpha} = -\mel{\alpha}{\vect{x}}{\alpha}.
+\end{equation}
+Como esta relación debe cumplirse para todo estado $\ket{\alpha}$, el operador posición se transforma según:
+\begin{equation}\label{eq:par_x_transf}
+\pi^{\dagger}\vect{x}\pi = -\vect{x}.
+\end{equation}
+Multiplicando por $\pi$ por la izquierda y utilizando la unitariedad ($\pi\pi^{\dagger} = 1$), obtenemos que $\vect{x}$ y $\pi$ anticonmutan:
+\begin{equation}\label{eq:par_x_anticonm}
+\vect{x}\pi = -\pi\vect{x} \iff \acomm{\pi}{\vect{x}} = 0.
+\end{equation}
+
+A partir de~\eqref{eq:par_x_anticonm}, evaluamos la acción de $\vect{x}$ sobre $\pi\ket{\vect{x}'}$:
+\[
+\vect{x}\bigl(\pi\ket{\vect{x}'}\bigr) = -\pi\bigl(\vect{x}\ket{\vect{x}'}\bigr) = (-\vect{x}')\bigl(\pi\ket{\vect{x}'}\bigr).
+\]
+Esto demuestra que $\pi\ket{\vect{x}'}$ es un autoket de posición con autovalor $-\vect{x}'$, por lo que debe coincidir con $\ket{-\vect{x}'}$ salvo un factor de fase:
+\begin{equation}\label{eq:par_ket_x}
+\pi\ket{\vect{x}'} = e^{\ii\delta}\ket{-\vect{x}'}, \qquad \delta \in \mathbb{R}.
+\end{equation}
+Por convención estándar fijamos $e^{\ii\delta} = 1$, de modo que $\pi\ket{\vect{x}'} = \ket{-\vect{x}'}$. Aplicando dos veces el operador paridad recuperamos el estado inicial, $\pi^2\ket{\vect{x}'} = \ket{\vect{x}'}$, lo que implica:
+\begin{equation}\label{eq:par_cuadrado}
+\pi^2 = 1.
+\end{equation}
+En consecuencia, $\pi$ es simultáneamente unitario y hermítico ($\pi^{-1} = \pi^{\dagger} = \pi$), por lo que sus únicos autovalores posibles son $+1$ (paridad par) y $-1$ (paridad impar).
+
+\subsubsection{Momento lineal bajo paridad}
+
+Desde un punto de vista clásico, el momento lineal $\vect{p} = m\dv{\vect{x}}{t}$ cambia de signo bajo inversión espacial, al igual que $\vect{x}$. De forma más rigurosa en mecánica cuántica, utilizamos el hecho de que $\vect{p}$ es el generador de las traslaciones espaciales. Realizar una traslación infinitesimal $\dd\vect{x}'$ seguida de una inversión espacial equivale a invertir primero el espacio y trasladar después en la dirección opuesta $-\dd\vect{x}'$ (Figura~\ref{fig:tema4_2}).
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.65\textwidth]{tema4/T4_2.png}
+  \caption{Equivalencia entre una traslación infinitesimal $\dd\vect{x}'$ seguida de paridad y la inversión espacial seguida de la traslación $-\dd\vect{x}'$.}
+  \label{fig:tema4_2}
+\end{figure}
+En términos del operador unitario de traslación $\mathcal{T}(\dd\vect{x}') = 1 - \frac{\ii\vect{p}\cdot\dd\vect{x}'}{\hbar}$, esta equivalencia se escribe:
+\begin{equation}\label{eq:par_traslacion}
+\pi\,\mathcal{T}(\dd\vect{x}') = \mathcal{T}(-\dd\vect{x}')\,\pi \iff \pi\left(1 - \frac{\ii\vect{p}\cdot\dd\vect{x}'}{\hbar}\right)\pi^{\dagger} = 1 + \frac{\ii\vect{p}\cdot\dd\vect{x}'}{\hbar}.
+\end{equation}
+Igualando los coeficientes de $\dd\vect{x}'$ en ambos miembros, concluimos que el momento lineal es impar bajo paridad (anticonmuta con $\pi$):
+\begin{equation}\label{eq:par_p_transf}
+\pi^{\dagger}\vect{p}\pi = -\vect{p} \iff \acomm{\pi}{\vect{p}} = 0.
+\end{equation}
+
+\subsection{Momento angular bajo paridad}
+
+Puesto que tanto $\vect{x}$ como $\vect{p}$ cambian de signo bajo paridad, el momento angular orbital $\vect{L} = \vect{x}\times\vect{p}$ permanece invariante:
+\begin{equation}\label{eq:par_L_conm}
+\pi^{\dagger}\vect{L}\pi = (-\vect{x})\times(-\vect{p}) = \vect{L} \iff \comm{\pi}{\vect{L}} = 0.
+\end{equation}
+
+Para extender este resultado al momento angular de espín $\vect{S}$ (que no posee expresión en términos de $\vect{x}$ y $\vect{p}$), empleamos el momento angular total $\vect{J}$ como generador de rotaciones. En tres dimensiones, la matriz ortogonal asociada a la paridad es:
+\begin{equation}\label{eq:par_matriz_R}
+R^{(\text{paridad})} = \begin{pmatrix} -1 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & -1 \end{pmatrix} = -I,
+\end{equation}
+la cual conmuta trivialmente con cualquier matriz de rotación $R^{(\text{rotación})} \in SO(3)$:
+\[
+R^{(\text{paridad})} R^{(\text{rotación})} = R^{(\text{rotación})} R^{(\text{paridad})}.
+\]
+En mecánica cuántica postulamos la relación análoga para los operadores unitarios correspondientes:
+\begin{equation}\label{eq:par_DR_conm}
+\pi\,\mathcal{D}(R) = \mathcal{D}(R)\,\pi.
+\end{equation}
+Sustituyendo una rotación infinitesimal $\mathcal{D}(R) = 1 - \frac{\ii\vect{J}\cdot\hat{\vect{n}}\,\epsilon}{\hbar}$ en~\eqref{eq:par_DR_conm}, se deduce directamente que el momento angular total conmuta con la paridad:
+\begin{equation}\label{eq:par_J_conm}
+\comm{\pi}{\vect{J}} = 0 \iff \pi^{\dagger}\vect{J}\pi = \vect{J}.
+\end{equation}
+Combinando~\eqref{eq:par_L_conm} y~\eqref{eq:par_J_conm} en $\vect{J} = \vect{L} + \vect{S}$, queda demostrado que el operador de espín también es invariante bajo paridad ($\comm{\pi}{\vect{S}} = 0$).
+
+Bajo rotaciones, los operadores $\vect{x}$, $\vect{p}$, $\vect{L}$, $\vect{S}$ y $\vect{J}$ se transforman todos como vectores (tensores esféricos de rango $1$). Sin embargo, atendiendo a su comportamiento bajo paridad, se clasifican en dos categorías:
+\begin{itemize}
+  \item \textbf{Vectores polares:} cambian de signo (impares) bajo paridad, como $\vect{x}$ y $\vect{p}$.
+  \item \textbf{Vectores axiales o pseudovectores:} permanecen invariantes (pares) bajo paridad, como $\vect{L}$, $\vect{S}$ y $\vect{J}$.
+\end{itemize}
+
+De manera análoga, los operadores invariantes bajo rotaciones se distinguen según su paridad. Así, productos escalares como $\vect{L}\cdot\vect{S}$ o $\vect{x}\cdot\vect{p}$ son \textbf{escalares ordinarios} (pares bajo paridad):
+\begin{equation}\label{eq:par_escalar}
+\pi^{-1}(\vect{L}\cdot\vect{S})\pi = \vect{L}\cdot\vect{S},
+\end{equation}
+mientras que el producto de un vector axial por un vector polar, como $\vect{S}\cdot\vect{x}$ (o $\vect{S}\cdot\vect{p}$), cambia de signo bajo inversión espacial y se denomina \textbf{pseudoescalar}:
+\begin{equation}\label{eq:par_pseudoescalar}
+\pi^{-1}(\vect{S}\cdot\vect{x})\pi = -\vect{S}\cdot\vect{x}.
+\end{equation}
+
+\subsection{Función de onda bajo paridad}
+
+Consideremos una partícula sin espín en un estado $\ket{\alpha}$, cuya función de onda en la representación de posiciones es $\psi(\vect{x}') \equiv \braket{\vect{x}'}{\alpha}$. La función de onda correspondiente al estado espacialmente invertido $\pi\ket{\alpha}$ viene dada por:
+\begin{equation}\label{eq:par_wf_inv}
+\mel{\vect{x}'}{\pi}{\alpha} = \braket{-\vect{x}'}{\alpha} = \psi(-\vect{x}'),
+\end{equation}
+donde hemos utilizado que $\pi$ es hermítico ($\pi^{\dagger} = \pi$) y que $\pi\ket{\vect{x}'} = \ket{-\vect{x}'}$.
+
+Supongamos que $\ket{\alpha}$ es un autoket de paridad, esto es, $\pi\ket{\alpha} = \pm\ket{\alpha}$. Proyectando sobre $\bra{\vect{x}'}$, obtenemos $\mel{\vect{x}'}{\pi}{\alpha} = \pm\braket{\vect{x}'}{\alpha} = \pm\psi(\vect{x}')$. Comparando con~\eqref{eq:par_wf_inv}, concluimos que la función de onda hereda la misma paridad que su ket de estado:
+\begin{equation}\label{eq:par_wf_def}
+\psi(-\vect{x}') = \begin{cases}
++\psi(\vect{x}'), & \text{paridad par } (+1), \\
+-\psi(\vect{x}'), & \text{paridad impar } (-1).
+\end{cases}
+\end{equation}
+Conviene notar que no todos los estados físicos de interés poseen paridad definida. Por ejemplo, puesto que el operador momento lineal anticonmuta con $\pi$, un autoket de momento $\ket{\vect{p}'}$ no es autoestado de paridad; en lenguaje de funciones de onda, la onda plana $e^{\ii\vect{p}'\cdot\vect{x}'/\hbar}$ no satisface ninguna de las dos condiciones en~\eqref{eq:par_wf_def}.
+
+\subsubsection*{Paridad de los autoestados de momento angular orbital}
+
+Dado que $\comm{\pi}{\vect{L}} = 0$, los operadores $\pi$, $\vect{L}^2$ y $L_z$ admiten autoestados simultáneos. Sea $\ket{\alpha, l, m}$ uno de estos autokets (donde $\alpha$ agrupa los números cuánticos adicionales, como el número cuántico principal $n$ en un potencial central), cuya función de onda factoriza en parte radial y angular:
+\[
+\braket{\vect{x}'}{\alpha, l, m} = R_{\alpha, l}(r)\,Y_l^m(\theta, \phi).
+\]
+En coordenadas esféricas, la inversión espacial $\vect{x}' \to -\vect{x}'$ actúa como:
+\begin{equation}\label{eq:par_esfericas}
+  \begin{aligned}
+  r & \longrightarrow r, \\
+  \theta & \longrightarrow \pi - \theta \quad (\cos\theta \to -\cos\theta,\; \sin\theta \to \sin\theta), \\
+  \phi & \longrightarrow \phi + \pi \quad (e^{\ii m\phi} \to (-1)^m e^{\ii m\phi}).
+  \end{aligned}
+\end{equation}
+
+La parte radial $R_{\alpha, l}(r)$ permanece invariante. Para la parte angular, sustituimos~\eqref{eq:par_esfericas} en la expresión explícita del armónico esférico para $m \geq 0$~\eqref{eq:arm_Ylm_pos}:
+\begin{align}
+Y_l^m(\pi - \theta, \phi + \pi)
+&= \frac{(-1)^l}{2^l l!}\sqrt{\frac{2l + 1}{4\pi}\frac{(l + m)!}{(l - m)!}}\,(-1)^m e^{\ii m\phi}\frac{1}{\sin^m\theta}\,\frac{\dd^{\,l-m}}{\dd(-\cos\theta)^{l-m}}\bigl(\sin^{2l}\theta\bigr) \nonumber \\
+&= (-1)^l Y_l^m(\theta, \phi), \label{eq:par_Ylm_pos}
+\end{align}
+pues la derivada $(l - m)$-ésima aporta un factor $(-1)^{l-m}$ que, multiplicado por $(-1)^m$, produce $(-1)^l$. Para valores negativos ($-m$ con $m > 0$), aplicamos la relación de conjugación~\eqref{eq:arm_Ylm_neg} junto con~\eqref{eq:par_Ylm_pos}:
+\begin{align}\label{eq:par_Ylm_neg}
+Y_l^{-m}(\pi - \theta, \phi + \pi) & = (-1)^m\bigl[Y_l^m(\pi - \theta, \phi + \pi)\bigr]^* = (-1)^m (-1)^l\bigl[Y_l^m(\theta, \phi)\bigr]^*\\
+ & = (-1)^l Y_l^{-m}(\theta, \phi).
+\end{align}
+En consecuencia, todos los armónicos esféricos de orden $l$ tienen paridad $(-1)^l$, lo que implica:
+\begin{equation}\label{eq:par_ket_alm}
+\pi\ket{\alpha, l, m} = (-1)^l\ket{\alpha, l, m}.
+\end{equation}
+Una vía alternativa y más directa para deducir~\eqref{eq:par_ket_alm} consiste en evaluar la paridad únicamente para $m = 0$ (donde $Y_l^0(\theta) \propto P_l(\cos\theta)$ cumple $P_l(-\cos\theta) = (-1)^l P_l(\cos\theta)$) y observar que todos los estados $(L_{\pm})^r\ket{\alpha, l, m = 0}$ ($r = 0, 1, \dots, l$) deben compartir la misma paridad, ya que $\pi$ conmuta con $L_{\pm}$.
+
+\subsubsection*{Paridad de los autoestados de energía}
+
+\begin{teorema}
+Sea un sistema cuyo hamiltoniano es invariante bajo inversión espacial, $\comm{H}{\pi} = 0$. Si $\ket{n}$ es un autoket \textbf{no degenerado} de $H$ con energía $E_n$, entonces $\ket{n}$ es también un autoket de paridad.
+\end{teorema}
+
+\begin{proof}
+Construimos el estado proyectado:
+\begin{equation}\label{eq:par_teo_proj}
+\ket{\alpha} \equiv \frac{1}{2}(1 \pm \pi)\ket{n}.
+\end{equation}
+Por un lado, dado que $\pi^2 = 1$, el estado $\ket{\alpha}$ tiene paridad definida $\pm 1$:
+\[
+\pi\ket{\alpha} = \frac{1}{2}(\pi \pm \pi^2)\ket{n} = \frac{1}{2}(\pi \pm 1)\ket{n} = \pm\frac{1}{2}(1 \pm \pi)\ket{n} = \pm\ket{\alpha}.
+\]
+Por otro lado, como $\comm{H}{\pi} = 0$, también es autoestado de la energía con autovalor $E_n$:
+\[
+H\ket{\alpha} = \frac{1}{2}(1 \pm \pi)H\ket{n} = E_n\frac{1}{2}(1 \pm \pi)\ket{n} = E_n\ket{\alpha}.
+\]
+Al ser el nivel $E_n$ no degenerado por hipótesis, $\ket{\alpha}$ y $\ket{n}$ deben ser proporcionales (uno de los dos signos en~\eqref{eq:par_teo_proj} reproduce $\ket{n}$ y el signo contrario anula el ket). En términos de funciones de onda, $\frac{1}{2}[\psi_n(\vect{x}') \pm \psi_n(-\vect{x}')]$ extrae las partes par e impar de $\psi_n(\vect{x}')$; al no haber degeneración, una de ellas se anula idénticamente. Por tanto, $\ket{n}$ posee paridad definida $\pi\ket{n} = \pm\ket{n}$.
+\end{proof}
+
+\begin{ejemplo}
+\textbf{Oscilador armónico simple.}
+El hamiltoniano del oscilador armónico 1D es invariante bajo $x \to -x$ y todos sus niveles de energía son no degenerados. El estado fundamental $\ket{0}$ es par, pues su función de onda $\braket{x'}{0}$ es una gaussiana centrada en el origen. El $n$-ésimo estado excitado $\ket{n} = \frac{(a^{\dagger})^n}{\sqrt{n!}}\ket{0}$ se obtiene aplicando $n$ veces el operador creación $a^{\dagger}$, que es una combinación lineal de $x$ y $p$ (ambos impares bajo paridad). Por consiguiente, la paridad del nivel $n$ es $(-1)^n$.
+\end{ejemplo}
+
+\begin{ejemplo}
+\textbf{Átomo de hidrógeno (papel de la degeneración).}
+Para ilustrar que la hipótesis de no degeneración es esencial, consideremos el potencial de Coulomb, claramente invariante bajo inversión espacial. En mecánica cuántica no relativista, los niveles energéticos dependen solo del número cuántico principal $n$ y presentan degeneración en $l$. Por ejemplo, $\ket{2s}$ ($n = 2, l = 0$, par) y $\ket{2p}$ ($n = 2, l = 1$, impar) comparten la misma energía $E_2$. En consecuencia, una superposición arbitraria como
+\[
+c_p\ket{2p} + c_s\ket{2s}
+\]
+sigue siendo un autoestado de energía $E_2$, pero carece de paridad definida.
+\end{ejemplo}
+
+\begin{ejemplo}
+\textbf{Partícula libre.}
+El hamiltoniano de la partícula libre $H = \frac{\vect{p}^2}{2m}$ conmuta con $\pi$, pero los autokets de momento $\ket{\vect{p}'}$ no son autokets de paridad porque $\acomm{\pi}{\vect{p}} = 0$. El teorema no se vulnera porque los estados $\ket{\vect{p}'}$ y $\ket{-\vect{p}'}$ están degenerados (ambos tienen energía $\frac{\vect{p}'^2}{2m}$). A partir de ellos sí podemos formar las combinaciones lineales $\frac{1}{\sqrt{2}}(\ket{\vect{p}'} \pm \ket{-\vect{p}'})$, que son autoestados de paridad con autovalores $\pm 1$; en el espacio de posiciones, esto equivale a descomponer $e^{\ii\vect{p}'\cdot\vect{x}'/\hbar}$ en sus partes par $\cos(\vect{p}'\cdot\vect{x}'/\hbar)$ e impar $\sin(\vect{p}'\cdot\vect{x}'/\hbar)$.
+\end{ejemplo}
+
+\subsection{Pozo doble simétrico}
+
+Como ejemplo elemental pero muy instructivo de la relación entre paridad, degeneración y evolución temporal, consideremos de forma cualitativa el potencial de \textbf{pozo doble simétrico}. El hamiltoniano del sistema es claramente invariante bajo inversión espacial ($\comm{H}{\pi} = 0$). Las autofunciones se construyen combinando funciones trigonométricas ($\sin, \cos$) en las regiones clásicamente permitidas y funciones hiperbólicas ($\sinh, \cosh$) en la barrera central clásicamente prohibida, imponiendo la continuidad de la función de onda y su primera derivada en las discontinuidades finitas del potencial.
+
+Los dos autoestados simultáneos de $H$ y $\pi$ de menor energía son el estado simétrico $\ket{S}$ (par) y el estado antisimétrico $\ket{A}$ (impar), representados en la Figura~\ref{fig:tema4_3}.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\textwidth]{tema4/T4_3.png}
+  \caption{Pozo doble simétrico junto con los dos autoestados estacionarios de menor energía: el estado simétrico $\ket{S}$ (par) y el estado antisimétrico $\ket{A}$ (impar).}
+  \label{fig:tema4_3}
+\end{figure}
+Observamos que la función de onda del estado antisimétrico $\ket{A}$ presenta un nodo en el origen y una mayor curvatura que la del estado simétrico $\ket{S}$. Dado que la energía cinética es proporcional a la curvatura negativa, se deduce que:
+\begin{equation}\label{eq:par_pozo_EA_ES}
+E_A > E_S.
+\end{equation}
+Asimismo, la diferencia de energía $\Delta E \equiv E_A - E_S$ resulta muy pequeña cuando la barrera central es alta.
+
+A partir de $\ket{S}$ y $\ket{A}$ podemos formar las combinaciones lineales normalizadas:
+\begin{equation}\label{eq:par_pozo_RL}
+\ket{R} = \frac{1}{\sqrt{2}}\bigl(\ket{S} + \ket{A}\bigr), \qquad
+\ket{L} = \frac{1}{\sqrt{2}}\bigl(\ket{S} - \ket{A}\bigr),
+\end{equation}
+cuyas funciones de onda se encuentran concentradas principalmente en el pozo derecho ($\ket{R}$) y en el pozo izquierdo ($\ket{L}$), respectivamente. Estos estados no son autokets de paridad (de hecho, la inversión espacial los intercambia: $\pi\ket{R} = \ket{L}$ y $\pi\ket{L} = \ket{R}$) ni son autoestados de la energía: constituyen ejemplos típicos de \textbf{estados no estacionarios}.
+
+Supongamos que en el instante inicial $t_0 = 0$ el sistema se encuentra en el estado $\ket{R}$. Aplicando el operador de evolución temporal, cada componente estacionaria adquiere su propia fase:
+\begin{equation}\label{eq:par_pozo_evol}
+\ket{R, t_0 = 0; t}
+= \frac{1}{\sqrt{2}}\left(e^{-\ii E_S t/\hbar}\ket{S} + e^{-\ii E_A t/\hbar}\ket{A}\right)
+= \frac{e^{-\ii E_S t/\hbar}}{\sqrt{2}}\left(\ket{S} + e^{-\ii(E_A - E_S)t/\hbar}\ket{A}\right).
+\end{equation}
+Definiendo el periodo $T \equiv \frac{2\pi\hbar}{E_A - E_S}$, vemos que en $t = T/2$ la fase relativa vale $e^{-\ii\pi} = -1$ y el sistema se encuentra en el estado puro $\ket{L}$ (salvo una fase global); en $t = T$ la fase relativa vuelve a ser $+1$ y el sistema regresa al estado puro $\ket{R}$. En general, el sistema oscila periódicamente entre $\ket{R}$ y $\ket{L}$ con frecuencia angular:
+\begin{equation}\label{eq:par_pozo_omega}
+\omega = \frac{2\pi}{T} = \frac{E_A - E_S}{\hbar}.
+\end{equation}
+Este comportamiento oscilatorio se interpreta directamente como un fenómeno de \textbf{efecto túnel}: una partícula inicialmente confinada en el pozo derecho atraviesa la barrera central clásicamente prohibida hacia el pozo izquierdo, luego regresa al derecho, y así sucesivamente.
+
+\subsubsection*{Límite de barrera infinita y ruptura espontánea de la simetría}
+
+Consideremos ahora el límite en el que la barrera intermedia se hace infinitamente alta (Figura~\ref{fig:tema4_4}).
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.65\textwidth]{tema4/T4_4.png}
+  \caption{Pozo doble simétrico con una barrera central infinitamente alta.}
+  \label{fig:tema4_4}
+\end{figure}
+En este límite la diferencia energética $E_A - E_S$ se anula, de modo que $\ket{S}$ y $\ket{A}$ se vuelven degenerados ($E_S = E_A$). En consecuencia, las superposiciones $\ket{R}$ y $\ket{L}$ de~\eqref{eq:par_pozo_RL} pasan a ser también autoestados de la energía, aunque no lo sean de la paridad. De~\eqref{eq:par_pozo_evol} y~\eqref{eq:par_pozo_omega} se sigue inmediatamente que:
+\[
+E_S = E_A \implies \omega = 0 \implies \ket{R, t_0 = 0; t} = e^{-\ii E_S t/\hbar}\ket{R} \quad \forall t > 0.
+\]
+El periodo de oscilación se hace infinito y la partícula, una vez localizada en uno de los pozos, permanece allí para siempre: la barrera infinita impide por completo el efecto túnel.
+
+Este sencillo sistema ilustra cómo la \textbf{degeneración} permite que los estados fundamentales físicamente realizables no compartan la simetría del hamiltoniano (ruptura espontánea de simetría). La naturaleza ofrece numerosos ejemplos análogos; en un ferroimán, por ejemplo, el hamiltoniano microscópico de los átomos de hierro es completamente invariante bajo rotaciones, pero el material presenta una magnetización en una dirección espacial definida porque todos los espines se alinean colectivamente en uno de los infinitos estados fundamentales degenerados.
+
+\begin{ejemplo}
+\textbf{La molécula de amoníaco ($\text{NH}_3$).}
+Una realización física clásica del pozo doble simétrico es la molécula de amoníaco ($\text{NH}_3$), ilustrada en la Figura~\ref{fig:tema4_5}.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.65\textwidth]{tema4/T4_5.png}
+  \caption{Las dos configuraciones clásicas de la molécula de amoníaco ($\text{NH}_3$): los tres átomos de hidrógeno forman un triángulo equilátero y el átomo de nitrógeno puede situarse por encima (a) o por debajo (b) de dicho plano.}
+  \label{fig:tema4_5}
+\end{figure}
+Los tres átomos de hidrógeno forman los vértices de un triángulo equilátero y el átomo de nitrógeno puede encontrarse por encima o por debajo de este plano (posiciones análogas a los estados $\ket{R}$ y $\ket{L}$ del pozo doble). Los autoestados simultáneos de energía y paridad son las combinaciones simétrica y antisimétrica de ambas configuraciones en el sentido de~\eqref{eq:par_pozo_RL}. La separación energética $E_A - E_S$ corresponde a una frecuencia de oscilación por efecto túnel de aproximadamente $24\,000\;\text{MHz}$ ($\lambda \approx 1\;\text{cm}$, en la región de las microondas), transición que resulta fundamental en el funcionamiento del máser de amoníaco.
+
+De manera análoga, muchas moléculas orgánicas de origen biológico (como azúcares o aminoácidos) existen únicamente en una de sus dos formas quirales (isómeros ópticos tipo $R$ o $L$). En estos sistemas la barrera potencial intermedia es tan alta que el tiempo de oscilación por efecto túnel es prácticamente infinito (del orden de $10^4$ a $10^6$ años), de modo que la molécula conserva su quiralidad indefinidamente a escalas humanas.
+\end{ejemplo}
+
+\subsection{Regla de selección por paridad}
+
+Consideremos dos autokets de paridad $\ket{\alpha}$ y $\ket{\beta}$ con autovalores $\epsilon_\alpha, \epsilon_\beta \in \{+1, -1\}$:
+\begin{equation}\label{eq:par_sel_autokets}
+\pi\ket{\alpha} = \epsilon_\alpha\ket{\alpha}, \qquad \pi\ket{\beta} = \epsilon_\beta\ket{\beta}.
+\end{equation}
+Evaluemos el elemento de matriz del operador posición $\vect{x}$ entre ambos estados insertando la identidad $1 = \pi^{-1}\pi$ a ambos lados de $\vect{x}$ y utilizando que $\pi^{-1} = \pi^{\dagger} = \pi$ junto con la transformación~\eqref{eq:par_x_transf} ($\pi^{\dagger}\vect{x}\pi = -\vect{x}$):
+\begin{align}
+\mel{\beta}{\vect{x}}{\alpha}
+&= \mel{\beta}{\pi^{-1}\pi\,\vect{x}\,\pi^{-1}\pi}{\alpha}
+= \bigl(\bra{\beta}\pi^{\dagger}\bigr)\bigl(\pi^{\dagger}\vect{x}\pi\bigr)\bigl(\pi\ket{\alpha}\bigr) \nonumber \\
+&= \bigl(\epsilon_\beta\bra{\beta}\bigr)(-\vect{x})\bigl(\epsilon_\alpha\ket{\alpha}\bigr)
+= -\epsilon_\alpha\epsilon_\beta\mel{\beta}{\vect{x}}{\alpha}. \label{eq:par_sel_prueba}
+\end{align}
+Para que $\mel{\beta}{\vect{x}}{\alpha}$ pueda ser distinto de cero, se exige necesariamente que $1 = -\epsilon_\alpha\epsilon_\beta$, es decir:
+\begin{equation}\label{eq:par_sel_regla}
+\mel{\beta}{\vect{x}}{\alpha} = 0 \quad \text{salvo que} \quad \epsilon_\alpha = -\epsilon_\beta.
+\end{equation}
+El operador posición (impar bajo paridad) únicamente conecta estados de \textbf{paridad opuesta}: par con impar o viceversa. En lenguaje de funciones de onda, si $\psi_\alpha$ y $\psi_\beta$ poseen la misma paridad, el integrando $\psi_\beta^*\,\vect{x}\,\psi_\alpha$ es una función impar y su integral en todo el espacio se anula idénticamente:
+\[
+\int \psi_\beta^*(\vect{x}')\,\vect{x}'\,\psi_\alpha(\vect{x}')\,\dd^3 x' = 0 \qquad (\epsilon_\alpha = \epsilon_\beta).
+\]
+
+Este argumento se generaliza de forma inmediata a cualquier operador con paridad definida:
+\begin{itemize}
+  \item Los operadores \textbf{impares} bajo paridad (como $\vect{p}$ o el pseudoescalar $\vect{S}\cdot\vect{x}$) solo tienen elementos de matriz no nulos entre estados de paridad opuesta ($\epsilon_\alpha = -\epsilon_\beta$).
+  \item Los operadores \textbf{pares} bajo paridad (como $\vect{L}$, $\vect{S}$ o $\vect{L}\cdot\vect{S}$) solo conectan estados de la misma paridad ($\epsilon_\alpha = \epsilon_\beta$).
+\end{itemize}
+Esta regla de selección —demostrada por Wigner— explica teóricamente la conocida \textbf{regla de Laporte} de la espectroscopía atómica, según la cual las transiciones radiativas dipolares eléctricas solo tienen lugar entre estados de paridad opuesta.
+
+\begin{corolario}
+Si el hamiltoniano $H$ de un sistema es invariante bajo paridad ($\comm{H}{\pi} = 0$), ninguno de sus autoestados \textbf{no degenerados} puede poseer un momento dipolar eléctrico permanente:
+\begin{equation}\label{eq:par_cor_dipolo}
+\mel{n}{\vect{x}}{n} = 0.
+\end{equation}
+\end{corolario}
+En efecto, la no degeneración garantiza que $\ket{n}$ es autoestado de paridad; aplicando~\eqref{eq:par_sel_regla} con $\ket{\alpha} = \ket{\beta} = \ket{n}$ (donde $\epsilon_\alpha = \epsilon_\beta$), resulta $\mel{n}{\vect{x}}{n} = 0$. Por el contrario, los estados degenerados sí pueden exhibir un momento dipolar eléctrico permanente, como ocurre en el efecto Stark lineal que se estudiará en el Capítulo~5.
+
+\subsection{No conservación de la paridad}
+
+Hasta 1956 la conservación de la paridad se consideraba una ley fundamental inviolable de la naturaleza. Sin embargo, ese año Lee y Yang propusieron que el hamiltoniano responsable de la \textbf{interacción débil} entre partículas elementales podría no ser invariante bajo inversión espacial, sugiriendo experimentos cruciales para comprobarlo. Si la paridad no se conserva, los procesos de desintegración pueden conducir a estados finales que son superposiciones de paridades opuestas, y los observables físicos (como la distribución angular de los productos) pueden depender de magnitudes \textbf{pseudoescalares} como $\ev{\vect{S}}\cdot\vect{p}$.
+
+La primera confirmación experimental concluyente fue obtenida por Wu \textit{et al.} (1957) estudiando la desintegración beta de núcleos de cobalto-60:
+\[
+{}^{60}\text{Co} \longrightarrow {}^{60}\text{Ni} + e^- + \bar{\nu}_e.
+\]
+En el experimento se prepara una muestra de núcleos radiactivos de ${}^{60}\text{Co}$ con espín nuclear $\vect{S}$ polarizado mediante un campo magnético a temperaturas criogénicas, y se detectan los electrones emitidos con momento $\vect{p}$ en direcciones paralela y antiparalela a $\vect{S}$. Simultáneamente, el grado de polarización nuclear se monitoriza midiendo la anisotropía de los rayos $\gamma$ emitidos en la desexcitación electromagnética posterior del núcleo hijo ${}^{60}\text{Ni}$ (un proceso que sí conserva paridad).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{tema4/T4_6.png}
+  \caption{Demostración experimental de la no conservación de la paridad (Wu \textit{et al.}, 1957). Izquierda: los núcleos de ${}^{60}\text{Co}$ polarizados emiten electrones preferentemente en dirección opuesta a su espín nuclear $\vect{S}$. Derecha: la asimetría en la emisión $\beta$ (panel inferior) desaparece al calentarse y despolarizarse la muestra al mismo ritmo que la anisotropía de los rayos $\gamma$ (paneles superiores).}
+  \label{fig:tema4_6}
+\end{figure}
+
+Como muestra la Figura~\ref{fig:tema4_6}, los electrones se emiten preferentemente en la dirección antiparalela al espín nuclear $\vect{S}$, lo que revela una dependencia directa de la tasa de desintegración con el pseudoescalar $\ev{\vect{S}}\cdot\vect{p}$ y demuestra la violación de la paridad en las interacciones débiles. Al calentarse la muestra con el paso de los minutos, la asimetría en la desintegración $\beta$ desaparece exactamente al mismo ritmo que la anisotropía $\gamma$, confirmando que ambas están ligadas a la polarización nuclear. Como consecuencia de esta violación en la interacción débil, los estados nucleares y atómicos que antes se consideraban de paridad pura son, en realidad, mezclas muy sutiles de estados con paridades opuestas.
+
+\section{Traslación de red como simetría discreta}
+
+Consideremos un potencial periódico unidimensional, $V(x \pm a) = V(x)$, como el representado en la Figura~\ref{fig:tema4_7}. Este sistema modela de forma sencilla el movimiento de un electrón en una cadena infinita de iones positivos uniformemente espaciados a una distancia $a$.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\textwidth]{tema4/T4_7.png}
+  \caption{(a) Potencial periódico unidimensional de periodo $a$. (b) Límite en el que la altura de la barrera entre dos posiciones de red adyacentes tiende a infinito.}
+  \label{fig:tema4_7}
+\end{figure}
+
+En general, el hamiltoniano $H = \frac{p^2}{2m} + V(x)$ no es invariante bajo el operador de traslación $\tau(l)$ para un desplazamiento arbitrario $l$, cuya acción sobre el operador y los autokets de posición viene dada por (véase la Sección~1.6):
+\begin{equation}\label{eq:red_tau_x}
+\tau^{\dagger}(l)\,x\,\tau(l) = x + l, \qquad \tau(l)\ket{x'} = \ket{x' + l}.
+\end{equation}
+Sin embargo, cuando el desplazamiento coincide con el periodo de la red ($l = a$), el potencial permanece invariante:
+\begin{equation}\label{eq:red_tau_V}
+\tau^{\dagger}(a)\,V(x)\,\tau(a) = V(x + a) = V(x).
+\end{equation}
+Dado que la energía cinética $\frac{p^2}{2m}$ es invariante bajo cualquier traslación espacial, el hamiltoniano completo satisface:
+\begin{equation}\label{eq:red_tau_H}
+\tau^{\dagger}(a)\,H\,\tau(a) = H \iff \comm{H}{\tau(a)} = 0,
+\end{equation}
+donde hemos utilizado la unitariedad de $\tau(a)$. En consecuencia, $H$ y $\tau(a)$ pueden diagonalizarse simultáneamente. A diferencia de la paridad $\pi$, el operador unitario $\tau(a)$ no es hermítico ($\tau^{\dagger}(a) = \tau(-a) \neq \tau(a)$), por lo que sus autovalores serán números complejos de módulo unidad.
+
+\subsection{Límite de barreras infinitas y estados localizados}
+
+Antes de abordar el caso general, resulta instructivo analizar el límite en el que la altura de las barreras entre dos sitios adyacentes tiende a infinito (Figura~\ref{fig:tema4_7}b). En esta situación, un estado natural de energía mínima es aquel en el que la partícula está completamente localizada en el $n$-ésimo pozo de la red, denotado por $\ket{n}$ ($n \in \mathbb{Z}$), cuya función de onda $\braket{x'}{n}$ es no nula únicamente en dicho sitio. Todos estos estados satisfacen:
+\[
+H\ket{n} = E_0\ket{n},
+\]
+con la misma energía fundamental $E_0$, de modo que el estado fundamental presenta una \textbf{degeneración infinita numerable}.
+
+Es evidente que los estados localizados $\ket{n}$ no son autokets del operador de traslación de red, ya que este desplaza la partícula al pozo contiguo:
+\begin{equation}\label{eq:red_tau_n}
+\tau(a)\ket{n} = \ket{n + 1}.
+\end{equation}
+Este hecho no contradice el teorema demostrado en la sección de paridad, puesto que falla la hipótesis de no degeneración: al existir degeneración infinita, los autoestados de $H$ no tienen por qué heredar la simetría traslacional, aunque sí podemos construir combinaciones lineales de ellos que lo hagan.
+
+De forma análoga a como formamos los estados $\ket{S}$ y $\ket{A}$ a partir de $\ket{R}$ y $\ket{L}$ en el pozo doble simétrico, definimos la superposición:
+\begin{equation}\label{eq:red_ket_theta}
+\ket{\theta} \equiv \sum_{n=-\infty}^{\infty} e^{\ii n\theta}\ket{n}, \qquad -\pi \leq \theta \leq \pi,
+\end{equation}
+donde $\theta$ es un parámetro real continuo. (Nótese que los estados $\ket{\theta}$ no son ortonormales en el sentido habitual: $\braket{\theta'}{\theta}$ diverge cuando $\theta' = \theta$ y no es necesariamente nulo en otro caso.) Comprobamos que $\ket{\theta}$ es un autoket simultáneo de $H$ y $\tau(a)$:
+\begin{itemize}
+  \item \textbf{Energía:} Puesto que todos los $\ket{n}$ comparten el mismo autovalor $E_0$, cualquier combinación lineal en su subespacio sigue siendo autoestado de $H$ con energía $E_0$:
+  \[
+  H\ket{\theta} = \sum_{n=-\infty}^{\infty} e^{\ii n\theta} H\ket{n} = E_0\ket{\theta}.
+  \]
+  \item \textbf{Traslación de red:} Aplicando~\eqref{eq:red_tau_n} y reindexando la suma mediante $k = n + 1$ ($n = k - 1$):
+  \begin{equation}\label{eq:red_tau_theta}
+  \tau(a)\ket{\theta}
+  = \sum_{n=-\infty}^{\infty} e^{\ii n\theta}\ket{n + 1}
+  = \sum_{k=-\infty}^{\infty} e^{\ii(k - 1)\theta}\ket{k}
+  = e^{-\ii\theta}\ket{\theta}.
+  \end{equation}
+\end{itemize}
+Así, el autovalor de $\tau(a)$ es la fase $e^{-\ii\theta}$, parametrizada de forma continua por $\theta \in [-\pi, \pi]$, mientras que la energía $E_0$ es aún independiente de $\theta$.
+
+\subsection{Barreras finitas y aproximación de enlace fuerte}
+
+Consideremos ahora el caso más realista de la Figura~\ref{fig:tema4_7}a, donde las barreras entre sitios vecinos tienen altura finita. Seguimos definiendo los estados localizados $\ket{n}$ con la propiedad $\tau(a)\ket{n} = \ket{n + 1}$, pero debido al \textbf{efecto túnel cuántico} existe una pequeña probabilidad de transición hacia los pozos adyacentes: la función de onda $\braket{x'}{n}$ posee ahora colas evanescentes que penetran en las regiones vecinas.
+
+Por invariancia traslacional, todos los elementos diagonales de $H$ en la base $\{\ket{n}\}$ son iguales:
+\begin{equation}\label{eq:red_diag}
+\mel{n}{H}{n} = E_0 \qquad \forall n \in \mathbb{Z}.
+\end{equation}
+Sin embargo, el hamiltoniano ya no es diagonal debido al acoplamiento entre sitios distintos. Suponiendo que las barreras son suficientemente altas como para despreciar el salto entre sitios no adyacentes, adoptamos la \textbf{aproximación de enlace fuerte} (\textit{tight-binding}):
+\begin{equation}\label{eq:red_tb}
+\mel{n'}{H}{n} \neq 0 \quad \text{únicamente si} \quad n' = n \text{ o } n' = n \pm 1,
+\end{equation}
+y definimos el elemento de matriz entre primeros vecinos (independiente de $n$ por invariancia traslacional):
+\begin{equation}\label{eq:red_Delta}
+\mel{n \pm 1}{H}{n} = -\Delta.
+\end{equation}
+Suponiendo que los estados $\ket{n}$ y $\ket{n'}$ son ortogonales para $n \neq n'$, la acción de $H$ sobre $\ket{n}$ se escribe:
+\begin{equation}\label{eq:red_H_n}
+H\ket{n} = E_0\ket{n} - \Delta\bigl(\ket{n + 1} + \ket{n - 1}\bigr),
+\end{equation}
+lo que evidencia que $\ket{n}$ ya no es un autoestado de la energía.
+
+Construimos nuevamente la combinación lineal $\ket{\theta} = \sum_{n=-\infty}^{\infty} e^{\ii n\theta}\ket{n}$ de~\eqref{eq:red_ket_theta}. El cálculo~\eqref{eq:red_tau_theta} sigue siendo válido, por lo que $\ket{\theta}$ continúa siendo autoket de $\tau(a)$ con autovalor $e^{-\ii\theta}$. Aplicando ahora $H$ mediante~\eqref{eq:red_H_n} y desplazando los índices de suma en los dos últimos términos:
+\begin{align}
+H\ket{\theta}
+&= \sum_{n=-\infty}^{\infty} e^{\ii n\theta}\Bigl[E_0\ket{n} - \Delta\bigl(\ket{n + 1} + \ket{n - 1}\bigr)\Bigr] \nonumber \\
+&= E_0\sum_{n=-\infty}^{\infty} e^{\ii n\theta}\ket{n} - \Delta\sum_{n=-\infty}^{\infty}\bigl(e^{\ii(n - 1)\theta} + e^{\ii(n + 1)\theta}\bigr)\ket{n} \nonumber \\
+&= E_0\ket{\theta} - \Delta\bigl(e^{-\ii\theta} + e^{\ii\theta}\bigr)\ket{\theta} \nonumber \\
+&= \bigl(E_0 - 2\Delta\cos\theta\bigr)\ket{\theta}. \label{eq:red_H_theta}
+\end{align}
+Por tanto, $\ket{\theta}$ es un autoestado simultáneo de $H$ y $\tau(a)$. La diferencia fundamental respecto al límite de barreras infinitas es que el autovalor energético depende ahora de forma continua de $\theta$: al hacerse $\Delta > 0$, la degeneración infinita se rompe completamente y los niveles se ensanchan formando una \textbf{banda continua de energía} comprendida en el intervalo $[E_0 - 2\Delta,\, E_0 + 2\Delta]$ (Figura~\ref{fig:tema4_8}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.65\textwidth]{tema4/T4_8.png}
+  \caption{Ruptura de la degeneración infinita y formación de una banda continua de energía al aumentar el parámetro de acoplamiento $\Delta$ desde cero.}
+  \label{fig:tema4_8}
+\end{figure}
+
+\subsection{Teorema de Bloch y curva de dispersión}
+
+Para comprender el significado físico del parámetro $\theta$, proyectamos el estado $\tau(a)\ket{\theta}$ sobre el bra de posición $\bra{x'}$. Por un lado, haciendo actuar $\tau(a)$ hacia la izquierda:
+\[
+\mel{x'}{\tau(a)}{\theta} = \braket{x' - a}{\theta}.
+\]
+Por otro lado, aplicando~\eqref{eq:red_tau_theta} hacia la derecha:
+\[
+\mel{x'}{\tau(a)}{\theta} = e^{-\ii\theta}\braket{x'}{\theta}.
+\]
+Igualando ambas expresiones se obtiene la condición de cuasiperiodicidad:
+\begin{equation}\label{eq:red_cuasiperiod}
+\braket{x' - a}{\theta} = e^{-\ii\theta}\braket{x'}{\theta}.
+\end{equation}
+Proponemos una solución factorizada en forma de onda plana modulada:
+\begin{equation}\label{eq:red_bloch}
+\braket{x'}{\theta} = e^{\ii k x'} u_k(x'), \qquad \theta \equiv ka.
+\end{equation}
+Sustituyendo~\eqref{eq:red_bloch} en~\eqref{eq:red_cuasiperiod}:
+\[
+e^{\ii k(x' - a)} u_k(x' - a) = e^{\ii k x'} u_k(x') e^{-\ii k a} \implies u_k(x' - a) = u_k(x').
+\]
+Este resultado constituye el \textbf{teorema de Bloch}: la función de onda de cualquier autoestado del operador de traslación de red $\tau(a)$ puede escribirse como el producto de una onda plana $e^{\ii k x'}$ por una función $u_k(x')$ con la misma periodicidad $a$ que el potencial. Es importante recalcar que en la demostración únicamente se ha empleado que $\ket{\theta}$ es autoket de $\tau(a)$ con autovalor $e^{-\ii\theta}$; en consecuencia, el teorema de Bloch es exacto y se cumple incluso cuando la aproximación de enlace fuerte deja de ser válida.
+
+Con la identificación $\theta = ka$, al recorrer $\theta$ el intervalo $[-\pi, \pi]$, el número de onda $k$ queda restringido a la \textbf{primera zona de Brillouin}:
+\[
+-\frac{\pi}{a} \leq k \leq \frac{\pi}{a},
+\]
+y la energía~\eqref{eq:red_H_theta} define la relación de dispersión:
+\begin{equation}\label{eq:red_dispersion}
+E(k) = E_0 - 2\Delta\cos(ka),
+\end{equation}
+representada en la Figura~\ref{fig:tema4_9}. Esta ley de dispersión es universal dentro de la aproximación de enlace fuerte (independiente de la forma detallada del potencial dentro de cada celda), con un corte natural en $\abs{k} = \pi/a$ que delimita la banda continua entre $E_0 - 2\Delta$ y $E_0 + 2\Delta$.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.72\textwidth]{tema4/T4_9.png}
+  \caption{Curva de dispersión $E(k) = E_0 - 2\Delta\cos(ka)$ en la primera zona de Brillouin ($\abs{k} \leq \pi/a$).}
+  \label{fig:tema4_9}
+\end{figure}
+
+En un sólido real con múltiples electrones, estos obedecen el principio de exclusión de Pauli (que se estudiará en el Capítulo~7) y van ocupando sucesivamente los estados disponibles dentro de las bandas. De este modo, las propiedades eléctricas cualitativas que distinguen a metales, aislantes y semiconductores emergen directamente de la combinación de la simetría traslacional discreta de la red y el principio de exclusión.
+
+\textbf{Nota:} Existe una estrecha analogía entre el potencial de pozo doble simétrico de la Sección~4.2 y el potencial periódico estudiado aquí. Comparando las Figuras~\ref{fig:tema4_3} y~\ref{fig:tema4_7}, ambos sistemas pueden entenderse como los casos extremos ($2$ frente a $\infty$ pozos) de una cadena de pozos acoplados por efecto túnel.
+
+
+
+
+
+
+
+
+\newpage
+%==============================================================
+% PROBLEMAS RESUELTOS
+%==============================================================
+\section{Problemas}
+% ------------------------------------------------------------
+%  Problema 4.1
+% ------------------------------------------------------------
+\begin{enunciado}
+Calcule los tres niveles de energía más bajos, junto con sus degeneraciones, para los siguientes sistemas (suponga partículas distinguibles de igual masa):
+\begin{enumerate}
+  \item[(a)] Tres partículas no interactuantes de espín $\frac{1}{2}$ en una caja cúbica de lado $L$.
+  \item[(b)] Cuatro partículas no interactuantes de espín $\frac{1}{2}$ en una caja cúbica de lado $L$.
+\end{enumerate}
+\end{enunciado}
+
+\begin{resolucion}
+Utilizamos el superíndice $(i)$ para etiquetar cada partícula y el subíndice $j \in \{1, 2, 3\}$ (o $\{x, y, z\}$) para cada eje cartesiano.
+
+Recordemos en primer lugar el problema de una única partícula libre confinada en una caja cúbica de lado $L$ y paredes rígidas (Ejemplo~\ref{ej:particula_libre_3d}). Su hamiltoniano espacial es separable en los tres ejes cartesianos:
+\[
+H^{(i)} = -\frac{\hbar^2}{2m}\vect{\nabla}_i^2 = -\frac{\hbar^2}{2m}\left(\pdv[2]{}{(x^{(i)})} + \pdv[2]{}{(y^{(i)})} + \pdv[2]{}{(z^{(i)})}\right).
+\]
+Al imponer la anulación de la función de onda en las paredes ($x_j^{(i)} = 0, L$), las autofunciones unidimensionales son ondas estacionarias:
+\[
+X_j^{(i)}\bigl(x_j^{(i)}\bigr) = \sqrt{\frac{2}{L}}\sin\!\left(\frac{n_j^{(i)}\pi}{L}\,x_j^{(i)}\right), \qquad n_j^{(i)} = 1, 2, 3, \dots
+\]
+Por consiguiente, la autofunción espacial completa de la partícula $i$-ésima es el producto de las tres soluciones unidimensionales,
+\[
+u^{(i)}\bigl(\vect{x}^{(i)}\bigr) = \prod_{j=1}^{3} \sqrt{\frac{2}{L}}\sin\!\left(\frac{n_j^{(i)}\pi}{L}\,x_j^{(i)}\right),
+\]
+con energía asociada
+\begin{equation}\label{eq:prob41_Ei}
+E^{(i)} = E_0 \sum_{j=1}^{3} \bigl(n_j^{(i)}\bigr)^2, \qquad E_0 \equiv \frac{\hbar^2\pi^2}{2mL^2}.
+\end{equation}
+Nótese que cambiar el signo de cualquier índice ($n_j^{(i)} \to -n_j^{(i)}$) no produce un nuevo estado linealmente independiente, sino la misma función de onda salvo un signo global negativo. Por ello, cada terna de enteros positivos $\bigl(n_1^{(i)}, n_2^{(i)}, n_3^{(i)}\bigr)$ define un único estado espacial.
+
+\subsubsection*{(a) Tres partículas de espín $\frac{1}{2}$, distinguibles y de igual masa}
+
+Como las partículas no interactúan entre sí, el hamiltoniano total es la suma de tres hamiltonianos individuales:
+\[
+H = \sum_{i=1}^{3} H^{(i)} = -\frac{\hbar^2}{2m}\left(\vect{\nabla}_1^2 + \vect{\nabla}_2^2 + \vect{\nabla}_3^2\right).
+\]
+La autofunción espacial total se factoriza como el producto
+\[
+\psi\bigl(\vect{x}^{(1)}, \vect{x}^{(2)}, \vect{x}^{(3)}\bigr) = u^{(1)}\bigl(\vect{x}^{(1)}\bigr)\,u^{(2)}\bigl(\vect{x}^{(2)}\bigr)\,u^{(3)}\bigl(\vect{x}^{(3)}\bigr),
+\]
+y la energía total resulta ser la suma de las energías individuales~\eqref{eq:prob41_Ei}:
+\begin{equation}\label{eq:prob41_Etot_3}
+E = E^{(1)} + E^{(2)} + E^{(3)} = E_0 \sum_{i=1}^{3}\sum_{j=1}^{3} \bigl(n_j^{(i)}\bigr)^2, \qquad n_j^{(i)} = 1, 2, 3, \dots
+\end{equation}
+Hay un total de $3 \times 3 = 9$ números cuánticos espaciales independientes. Además, puesto que las partículas son distinguibles y de espín $\frac{1}{2}$, existen $2$ estados de espín ($\ket{\pm}$) por cada partícula, lo que aporta una degeneración de espín $\ket{\pm, \pm, \pm}$ de orden $2^3 = 8$ a cada estado espacial.
+
+Analizamos los tres niveles energéticos más bajos:
+\begin{itemize}
+  \item \textbf{Nivel fundamental ($E_1$):} Se obtiene únicamente cuando los nueve índices toman su valor mínimo, $n_j^{(i)} = 1$ para todo $i, j$:
+  \[
+  E_1 = 9 E_0.
+  \]
+  Solo existe $\binom{9}{0} = 1$ función de onda espacial posible. Incluyendo la degeneración de espín, la degeneración total es:
+  \[
+  g_1 = 1 \times 8 = 8.
+  \]
+
+  \item \textbf{Primer nivel excitado ($E_2$):} Se logra elevando exactamente uno de los nueve índices de $1$ a $2$ (y manteniendo los ocho restantes iguales a $1$). Al estar los índices al cuadrado, sustituir $1^2 = 1$ por $2^2 = 4$ incrementa la energía en $3 E_0$:
+  \[
+  E_2 = (8\cdot 1 + 1\cdot 4) E_0 = 12 E_0.
+  \]
+  Existen $\binom{9}{1} = 9$ formas de elegir qué índice vale $2$ (es decir, $9$ funciones de onda espaciales distintas). Multiplicando por el factor de espín, resulta:
+  \[
+  g_2 = 9 \times 8 = 72.
+  \]
+
+  \item \textbf{Segundo nivel excitado ($E_3$):} Se obtiene elevando dos de los nueve índices de $1$ a $2$ (dejando siete iguales a $1$); obsérvese que elevar un único índice a $3$ daría energía $(8\cdot 1 + 9) E_0 = 17 E_0$, mayor que la de dos índices en $2$:
+  \[
+  E_3 = (7\cdot 1 + 2\cdot 4) E_0 = 15 E_0.
+  \]
+  El número de funciones de onda espaciales distintas coincide con las combinaciones de $9$ índices tomados de $2$ en $2$ (sin repetición, puesto que cada índice corresponde a un grado de libertad distinto):
+  \[
+  \binom{9}{2} = \frac{9!}{7!\,2!} = \frac{9 \cdot 8}{2} = 36.
+  \]
+  Por tanto, la degeneración total es:
+  \[
+  g_3 = 36 \times 8 = 288.
+  \]
+\end{itemize}
+
+\subsubsection*{(b) Cuatro partículas de espín $\frac{1}{2}$, distinguibles y de igual masa}
+
+El hamiltoniano consta ahora de cuatro términos independientes, la función de onda espacial es $\psi\bigl(\vect{x}^{(1)}, \vect{x}^{(2)}, \vect{x}^{(3)}, \vect{x}^{(4)}\bigr) = \prod_{i=1}^{4} u^{(i)}\bigl(\vect{x}^{(i)}\bigr)$ y la energía total es:
+\[
+E = E_0 \sum_{i=1}^{4}\sum_{j=1}^{3} \bigl(n_j^{(i)}\bigr)^2, \qquad n_j^{(i)} = 1, 2, 3, \dots
+\]
+Ahora disponemos de $4 \times 3 = 12$ números cuánticos espaciales independientes y de una degeneración de espín $2^4 = 16$ para cada estado espacial. Repitiendo exactamente el mismo conteo (elevando $k = 0, 1, 2$ índices de $1$ a $2$, lo que produce $\binom{12}{k} = \frac{12!}{k!(12-k)!}$ configuraciones espaciales):
+
+\begin{itemize}
+  \item \textbf{Nivel fundamental ($k = 0$):} los doce índices iguales a $1$,
+  \[
+  E_1 = 12 E_0, \qquad g_1 = \binom{12}{0} \times 16 = 1 \times 16 = 16.
+  \]
+
+  \item \textbf{Primer nivel excitado ($k = 1$):} un índice igual a $2$ y once iguales a $1$,
+  \[
+  E_2 = (11\cdot 1 + 1\cdot 4) E_0 = 15 E_0, \qquad g_2 = \binom{12}{1} \times 16 = 12 \times 16 = 192.
+  \]
+
+  \item \textbf{Segundo nivel excitado ($k = 2$):} dos índices iguales a $2$ y diez iguales a $1$,
+  \[
+  E_3 = (10\cdot 1 + 2\cdot 4) E_0 = 18 E_0, \qquad g_3 = \binom{12}{2} \times 16 = 66 \times 16 = 1056.
+  \]
+\end{itemize}
+\end{resolucion}
+
+% ------------------------------------------------------------
+%  Problema 4.2
+% ------------------------------------------------------------
+\begin{enunciado}
+Sea $\mathcal{T}(\vect{d})$ el operador de traslación (con vector de desplazamiento $\vect{d}$), $\mathcal{D}(\hat{\vect{n}}, \phi)$ el operador de rotación ($\hat{\vect{n}}$ y $\phi$ son el eje y el ángulo de rotación, respectivamente) y $\pi$ el operador paridad. ¿Cuál o cuáles de los siguientes pares conmutan? ¿Por qué?
+\begin{enumerate}
+  \item[(a)] $\mathcal{T}(\vect{d})$ y $\mathcal{T}(\vect{d}')$ ($\vect{d}$ y $\vect{d}'$ en direcciones diferentes).
+  \item[(b)] $\mathcal{D}(\hat{\vect{n}}, \phi)$ y $\mathcal{D}(\hat{\vect{n}}', \phi')$ ($\hat{\vect{n}}$ y $\hat{\vect{n}}'$ en direcciones diferentes).
+  \item[(c)] $\mathcal{T}(\vect{d})$ y $\pi$.
+  \item[(d)] $\mathcal{D}(\hat{\vect{n}}, \phi)$ y $\pi$.
+\end{enumerate}
+\end{enunciado}
+
+\begin{resolucion}
+Dados dos operadores unitarios $U_1$ y $U_2$, queremos determinar si el resultado de aplicarlos sucesivamente sobre un estado arbitrario $\ket{\alpha}$ depende del orden:
+\[
+U_2 U_1 \ket{\alpha} \overset{?}{=} U_1 U_2 \ket{\alpha}.
+\]
+Esta igualdad se cumple para todo $\ket{\alpha}$ si y solo si ambos operadores conmutan ($\comm{U_1}{U_2} = 0$) o, equivalentemente por unitariedad ($U_1^{-1} = U_1^{\dagger}$), si $U_1 U_2 U_1^{\dagger} = U_2$.
+
+Para analizar cada caso disponemos de tres criterios equivalentes:
+\begin{enumerate}[label=(\roman*)]
+  \item \textbf{Acción directa sobre una base completa:} Evaluar $U_1 U_2\ket{\vect{x}'}$ y $U_2 U_1\ket{\vect{x}'}$ sobre un autoket genérico de posición y comprobar si coinciden para todo $\vect{x}'$.
+  \item \textbf{Conjugación del generador:} Si $U_2(\alpha) = \exp\!\left(-\frac{\ii}{\hbar}\alpha G_2\right)$ y $U_1$ es cualquier operador unitario (continuo o discreto), insertando $U_1^{\dagger} U_1 = 1$ en la serie de potencias de la exponencial resulta:
+  \[
+  U_1 U_2(\alpha) U_1^{\dagger} = \exp\!\left(-\frac{\ii}{\hbar}\alpha\, U_1 G_2 U_1^{\dagger}\right).
+  \]
+  Por tanto, $\comm{U_1}{U_2(\alpha)} = 0$ para todo $\alpha$ si y solo si $\comm{U_1}{G_2} = 0$.
+  \item \textbf{Conmutador de generadores:} Si además $U_1(\alpha_1) = \exp\!\left(-\frac{\ii}{\hbar}\alpha_1 G_1\right)$, desarrollando ambas exponenciales hasta segundo orden obtenemos:
+  \[
+  \comm{U_1(\alpha_1)}{U_2(\alpha_2)} = -\frac{\alpha_1 \alpha_2}{\hbar^2}\comm{G_1}{G_2} + \mathcal{O}(\alpha^3).
+  \]
+  En consecuencia, $\comm{U_1(\alpha_1)}{U_2(\alpha_2)} = 0$ para cualesquiera $\alpha_1, \alpha_2$ si y solo si $\comm{G_1}{G_2} = 0$.
+\end{enumerate}
+
+\subsubsection*{(a) $\mathcal{T}(\vect{d})$ y $\mathcal{T}(\vect{d}')$: \textbf{Sí conmutan}}
+
+El operador de traslación finita viene dado por $\mathcal{T}(\vect{d}) = \exp\!\left(-\frac{\ii}{\hbar}\vect{p}\cdot\vect{d}\right)$ (véase la Sección~1.6). Dado que las tres componentes del operador momento lineal conmutan entre sí ($\comm{p_j}{p_k} = 0$), los exponentes $-\frac{\ii}{\hbar}\vect{p}\cdot\vect{d}$ y $-\frac{\ii}{\hbar}\vect{p}\cdot\vect{d}'$ conmutan idénticamente:
+\[
+\mathcal{T}(\vect{d})\,\mathcal{T}(\vect{d}')
+= \exp\!\left(-\frac{\ii}{\hbar}\vect{p}\cdot\vect{d}\right)\exp\!\left(-\frac{\ii}{\hbar}\vect{p}\cdot\vect{d}'\right)
+= \exp\!\left(-\frac{\ii}{\hbar}\vect{p}\cdot(\vect{d} + \vect{d}')\right)
+= \mathcal{T}(\vect{d}')\,\mathcal{T}(\vect{d}).
+\]
+Por tanto, $\comm{\mathcal{T}(\vect{d})}{\mathcal{T}(\vect{d}')} = 0$: las traslaciones espaciales en distintas direcciones conmutan y forman un grupo \textbf{abeliano}.
+
+\subsubsection*{(b) $\mathcal{D}(\hat{\vect{n}}, \phi)$ y $\mathcal{D}(\hat{\vect{n}}', \phi')$: \textbf{No conmutan} (en general)}
+
+El operador de rotación finita se expresa en términos del momento angular total $\vect{J}$ como $\mathcal{D}(\hat{\vect{n}}, \phi) = \exp\!\left(-\frac{\ii}{\hbar}\vect{J}\cdot\hat{\vect{n}}\,\phi\right)$ (véase la Sección~3.1). Las componentes del generador $\vect{J}$ no conmutan entre sí:
+\[
+\comm{J_j}{J_k} = \ii\hbar\,\epsilon_{jkl} J_l \neq 0 \qquad (j \neq k).
+\]
+Por el tercer criterio, el conmutador de dos rotaciones respecto a ejes distintos $\hat{\vect{n}} \nparallel \hat{\vect{n}}'$ es no nulo en general:
+\[
+\comm{\mathcal{D}(\hat{\vect{n}}, \phi)}{\mathcal{D}(\hat{\vect{n}}', \phi')} \neq 0.
+\]
+Ya no es válida la factorización simple $e^A e^B = e^{A+B}$ (la composición sigue la fórmula de Baker-Campbell-Hausdorff), lo que refleja el carácter \textbf{no abeliano} del grupo de rotaciones tridimensionales $SO(3)$.
+
+\subsubsection*{(c) $\mathcal{T}(\vect{d})$ y $\pi$: \textbf{No conmutan} (para $\vect{d} \neq \vect{0}$)}
+
+Aplicando la acción directa sobre un autoket de posición $\ket{\vect{x}'}$, obtenemos:
+\begin{align*}
+\pi\,\mathcal{T}(\vect{d})\ket{\vect{x}'} &= \pi\ket{\vect{x}' + \vect{d}} = \ket{-\vect{x}' - \vect{d}}, \\
+\mathcal{T}(\vect{d})\,\pi\ket{\vect{x}'} &= \mathcal{T}(\vect{d})\ket{-\vect{x}'} = \ket{-\vect{x}' + \vect{d}}.
+\end{align*}
+Como $-\vect{x}' - \vect{d} \neq -\vect{x}' + \vect{d}$ para todo desplazamiento no nulo $\vect{d} \neq \vect{0}$, concluimos que $\comm{\mathcal{T}(\vect{d})}{\pi} \neq 0$.
+
+El mismo resultado se deduce conjugando el generador $\vect{p}$: al ser un vector polar ($\pi\vect{p}\pi^{\dagger} = -\vect{p}$), se cumple:
+\[
+\pi\,\mathcal{T}(\vect{d})\,\pi^{\dagger}
+= \exp\!\left(-\frac{\ii}{\hbar}\bigl(\pi\vect{p}\pi^{\dagger}\bigr)\cdot\vect{d}\right)
+= \exp\!\left(+\frac{\ii}{\hbar}\vect{p}\cdot\vect{d}\right)
+= \mathcal{T}(-\vect{d}) \neq \mathcal{T}(\vect{d}).
+\]
+
+\subsubsection*{(d) $\mathcal{D}(\hat{\vect{n}}, \phi)$ y $\pi$: \textbf{Sí conmutan}}
+
+El generador de las rotaciones es el momento angular total $\vect{J} = \vect{L} + \vect{S}$. Tanto el momento angular orbital $\vect{L} = \vect{x}\times\vect{p}$ (producto vectorial de dos vectores polares) como el espín $\vect{S}$ son vectores axiales o pseudovectores, es decir, permanecen invariantes bajo paridad:
+\[
+\pi\vect{J}\pi^{\dagger} = \vect{J} \iff \comm{\pi}{\vect{J}} = 0.
+\]
+Por el segundo criterio, la rotación permanece invariante bajo conjugación por paridad:
+\[
+\pi\,\mathcal{D}(\hat{\vect{n}}, \phi)\,\pi^{\dagger}
+= \exp\!\left(-\frac{\ii}{\hbar}\bigl(\pi\vect{J}\pi^{\dagger}\bigr)\cdot\hat{\vect{n}}\,\phi\right)
+= \exp\!\left(-\frac{\ii}{\hbar}\vect{J}\cdot\hat{\vect{n}}\,\phi\right)
+= \mathcal{D}(\hat{\vect{n}}, \phi).
+\]
+En el espacio de posiciones se verifica igualmente esta conmutación: si la rotación $R$ asociada a $\mathcal{D}(\hat{\vect{n}}, \phi)$ lleva $\vect{x}' \to \vect{x}'' = R\vect{x}'$, por linealidad también lleva $-\vect{x}' \to R(-\vect{x}') = -\vect{x}''$. Así:
+\begin{align*}
+\pi\,\mathcal{D}(R)\ket{\vect{x}'} &= \pi\ket{\vect{x}''} = \ket{-\vect{x}''}, \\
+\mathcal{D}(R)\,\pi\ket{\vect{x}'} &= \mathcal{D}(R)\ket{-\vect{x}'} = \ket{-\vect{x}''}.
+\end{align*}
+Por consiguiente, $\comm{\mathcal{D}(\hat{\vect{n}}, \phi)}{\pi} = 0$ para todo eje $\hat{\vect{n}}$ y todo ángulo $\phi$.
+\end{resolucion}
+
+% ------------------------------------------------------------
+%  Problema 4.3
+% ------------------------------------------------------------
+\begin{enunciado}
+Se sabe que un estado mecano-cuántico $\ket{\Psi}$ es un autoestado simultáneo de dos operadores hermíticos $A$ y $B$ que anticonmutan:
+\[
+AB + BA = 0.
+\]
+¿Qué puede decir sobre los autovalores de $A$ y $B$ para el estado $\ket{\Psi}$? Ilustre su argumento utilizando el operador paridad (que puede elegirse de modo que satisfaga $\pi = \pi^{-1} = \pi^{\dagger}$) y el operador momento lineal.
+\end{enunciado}
+
+\begin{resolucion}
+Denotamos el autoestado simultáneo no nulo como $\ket{\Psi} = \ket{a, b}$, donde $a, b \in \mathbb{R}$ son los autovalores correspondientes a los operadores hermíticos $A$ y $B$, respectivamente:
+\[
+A\ket{a, b} = a\ket{a, b}, \qquad B\ket{a, b} = b\ket{a, b}.
+\]
+Aplicando el anticonmutador $\acomm{A}{B} = AB + BA = 0$ sobre $\ket{a, b}$ obtenemos:
+\[
+(AB + BA)\ket{a, b} = (ab + ba)\ket{a, b} = 2ab\ket{a, b} = 0.
+\]
+Dado que $\ket{a, b} \neq 0$, se deduce necesariamente que:
+\[
+2ab = 0 \iff a = 0 \quad \text{o} \quad b = 0.
+\]
+En consecuencia, dos operadores hermíticos que anticonmutan solo pueden compartir un autoestado común si \textbf{al menos uno de los dos autovalores es nulo}.
+
+\textbf{Ilustración con paridad y momento lineal:}
+Tomamos $A = \pi$ y $B = \vect{p}$ (o cualquiera de sus componentes $p_i$). Tal como demostramos en~\eqref{eq:par_p_transf}, el operador paridad y el momento lineal anticonmutan:
+\[
+\pi\vect{p} + \vect{p}\pi = 0.
+\]
+Puesto que $\pi$ es unitario y hermítico ($\pi^2 = 1$), sus únicos autovalores posibles son $\pm 1$, por lo que nunca puede anularse ($a \neq 0$). Aplicando el resultado general anterior, un estado físico solo puede ser simultáneamente autoestado de paridad y de momento lineal si su autovalor de momento es exactamente nulo:
+\[
+\vect{p}' = \vect{0}.
+\]
+En términos de funciones de onda, la única onda plana $e^{\ii\vect{p}'\cdot\vect{x}'/\hbar}$ con paridad definida es la constante ($\vect{p}' = \vect{0}$), que tiene paridad par ($+1$).
+\end{resolucion}
+
+% ------------------------------------------------------------
+%  Problema 4.4
+% ------------------------------------------------------------
+\begin{enunciado}
+Una partícula de espín $\frac{1}{2}$ está ligada a un centro fijo mediante un potencial con simetría esférica.
+\begin{enumerate}
+  \item[(a)] Escriba la función angular de espín $\mathcal{Y}_{l=0}^{j=1/2, m=1/2}$.
+  \item[(b)] Exprese $(\vect{\sigma}\cdot\vect{x})\,\mathcal{Y}_{l=0}^{j=1/2, m=1/2}$ en términos de otra función angular de espín $\mathcal{Y}_{l}^{j, m}$.
+  \item[(c)] Demuestre que su resultado en (b) es comprensible a la vista de las propiedades de transformación del operador $\vect{S}\cdot\vect{x}$ bajo rotaciones y bajo inversión espacial (paridad).
+\end{enumerate}
+\end{enunciado}
+
+\begin{resolucion}
+\subsubsection*{(a) Forma explícita de $\mathcal{Y}_{l=0}^{j=1/2, m=1/2}$}
+
+Partimos de la definición general de los armónicos esféricos espinoriales~\eqref{eq:cg_armonicos_espinoriales}:
+\[
+\mathcal{Y}_{l}^{j=l\pm 1/2, m}(\theta, \phi) = \frac{1}{\sqrt{2l + 1}}
+\begin{pmatrix}
+\pm\sqrt{l \pm m + \frac{1}{2}}\,Y_l^{m - 1/2}(\theta, \phi) \\[1ex]
+\sqrt{l \mp m + \frac{1}{2}}\,Y_l^{m + 1/2}(\theta, \phi)
+\end{pmatrix}.
+\]
+Para $l = 0$, $j = \frac{1}{2}$ (signo superior) y $m = +\frac{1}{2}$, obtenemos:
+\begin{equation}\label{eq:prob44_a}
+\mathcal{Y}_{0}^{1/2, 1/2}(\theta, \phi) =
+\begin{pmatrix}
+Y_0^0(\theta, \phi) \\[0.5ex]
+0
+\end{pmatrix}
+= \frac{1}{\sqrt{4\pi}}
+\begin{pmatrix}
+1 \\ 0
+\end{pmatrix},
+\end{equation}
+donde hemos sustituido $Y_0^0(\theta, \phi) = \frac{1}{\sqrt{4\pi}}$.
+
+\subsubsection*{(b) Acción de $\vect{\sigma}\cdot\vect{x}$ sobre $\mathcal{Y}_{0}^{1/2, 1/2}$}
+
+En la representación estándar de las matrices de Pauli, el operador $\vect{\sigma}\cdot\vect{x}$ adopta la forma matricial:
+\[
+\vect{\sigma}\cdot\vect{x} = \sigma_x x + \sigma_y y + \sigma_z z =
+\begin{pmatrix}
+z & x - \ii y \\
+x + \ii y & -z
+\end{pmatrix}.
+\]
+Aplicándolo sobre el espinor~\eqref{eq:prob44_a} y pasando a coordenadas esféricas ($z = r\cos\theta$, $x + \ii y = r\sin\theta\,e^{\ii\phi}$):
+\[
+(\vect{\sigma}\cdot\vect{x})\,\mathcal{Y}_{0}^{1/2, 1/2}(\theta, \phi)
+= \frac{1}{\sqrt{4\pi}}
+\begin{pmatrix}
+z & x - \ii y \\
+x + \ii y & -z
+\end{pmatrix}
+\begin{pmatrix}
+1 \\ 0
+\end{pmatrix}
+= \frac{1}{\sqrt{4\pi}}
+\begin{pmatrix}
+z \\ x + \ii y
+\end{pmatrix}
+= \frac{r}{\sqrt{4\pi}}
+\begin{pmatrix}
+\cos\theta \\ e^{\ii\phi}\sin\theta
+\end{pmatrix}.
+\]
+Recordamos las expresiones explícitas de los armónicos esféricos para $l = 1$:
+\[
+Y_1^0(\theta, \phi) = \sqrt{\frac{3}{4\pi}}\cos\theta, \qquad
+Y_1^1(\theta, \phi) = -\sqrt{\frac{3}{8\pi}}\,e^{\ii\phi}\sin\theta,
+\]
+de modo que $\frac{1}{\sqrt{4\pi}}\cos\theta = \frac{1}{\sqrt{3}}Y_1^0$ y $\frac{1}{\sqrt{4\pi}}e^{\ii\phi}\sin\theta = -\sqrt{\frac{2}{3}}Y_1^1$. Sustituyendo:
+\[
+(\vect{\sigma}\cdot\vect{x})\,\mathcal{Y}_{0}^{1/2, 1/2}(\theta, \phi)
+= \frac{r}{\sqrt{3}}
+\begin{pmatrix}
+Y_1^0(\theta, \phi) \\[0.5ex]
+-\sqrt{2}\,Y_1^1(\theta, \phi)
+\end{pmatrix}
+= -r\left[\frac{1}{\sqrt{3}}
+\begin{pmatrix}
+-Y_1^0(\theta, \phi) \\[0.5ex]
+\sqrt{2}\,Y_1^1(\theta, \phi)
+\end{pmatrix}\right].
+\]
+Comparando el corchete con la definición~\eqref{eq:cg_armonicos_espinoriales} evaluada en $l = 1$, $j = l - \frac{1}{2} = \frac{1}{2}$ (signo inferior) y $m = +\frac{1}{2}$,
+\[
+\mathcal{Y}_{1}^{1/2, 1/2}(\theta, \phi)
+= \frac{1}{\sqrt{3}}
+\begin{pmatrix}
+-\sqrt{1}\,Y_1^0(\theta, \phi) \\[0.5ex]
+\sqrt{2}\,Y_1^1(\theta, \phi)
+\end{pmatrix},
+\]
+identificamos inmediatamente:
+\begin{equation}\label{eq:prob44_b}
+(\vect{\sigma}\cdot\vect{x})\,\mathcal{Y}_{0}^{1/2, 1/2}(\theta, \phi) = -r\,\mathcal{Y}_{1}^{1/2, 1/2}(\theta, \phi).
+\end{equation}
+Así, el operador $\vect{\sigma}\cdot\vect{x}$ conserva los números cuánticos de momento angular total $j = \frac{1}{2}$ y proyección $m = \frac{1}{2}$, pero transforma $l = 0 \to l = 1$.
+
+\subsubsection*{(c) Interpretación mediante simetrías de rotación y paridad}
+
+Dado que $\vect{S} = \frac{\hbar}{2}\vect{\sigma}$, el operador $\vect{\sigma}\cdot\vect{x}$ tiene exactamente las mismas propiedades de transformación que el operador $\vect{S}\cdot\vect{x}$:
+\begin{itemize}
+  \item \textbf{Bajo rotaciones:} $\vect{S}\cdot\vect{x}$ es un escalar rotacional (tensor esférico de rango $k = 0$, $T_0^{(0)} \equiv \vect{S}\cdot\vect{x}$), por lo que conmuta con el generador de rotaciones $\vect{J}$ (y con $\vect{J}^2$ y $J_z$). Por el \textbf{teorema de Wigner-Eckart} (o directamente por la conservación de los autovalores de $\vect{J}^2$ y $J_z$), solo puede conectar estados con el mismo momento angular total y la misma proyección:
+  \[
+  j' = j = \frac{1}{2}, \qquad m' = m = \frac{1}{2}.
+  \]
+
+  \item \textbf{Bajo inversión espacial (paridad):} $\vect{S}\cdot\vect{x}$ es un \textbf{pseudoescalar}~\eqref{eq:par_pseudoescalar}, pues es el producto escalar de un vector axial ($\vect{S}$) y un vector polar ($\vect{x}$):
+  \[
+  \pi^{\dagger}(\vect{S}\cdot\vect{x})\pi = -\vect{S}\cdot\vect{x}.
+  \]
+  Por la regla de selección de paridad, un operador impar únicamente conecta estados de \textbf{paridad opuesta}. Dado que la paridad de un armónico esférico espinorial $\mathcal{Y}_l^{j, m}$ es $(-1)^l$, el estado resultante debe tener paridad opuesta a $l = 0$ (par), es decir, $l'$ debe ser impar. Puesto que $j' = \frac{1}{2}$ se obtiene únicamente combinando $s = \frac{1}{2}$ con $l' = 0$ o $l' = 1$, la única opción compatible tanto con la simetría rotacional como con la paridad es $l' = 1$.
+\end{itemize}
+\end{resolucion}
+
+% ------------------------------------------------------------
+%  Problema 4.5
+% ------------------------------------------------------------
+\begin{enunciado}
+Debido a las interacciones débiles (corrientes neutras), existe un potencial que viola la paridad entre el electrón atómico y el núcleo dado por:
+\[
+V = \lambda\bigl[\delta^{(3)}(\vect{x})\,\vect{S}\cdot\vect{p} + \vect{S}\cdot\vect{p}\,\delta^{(3)}(\vect{x})\bigr],
+\]
+donde $\vect{S}$ y $\vect{p}$ son los operadores de espín y momento lineal del electrón, y se supone que el núcleo está situado en el origen. Como consecuencia, el estado fundamental de un átomo alcalino, caracterizado habitualmente por $\ket{n, l, j, m}$, contiene en realidad contribuciones muy pequeñas de otros autoestados en la forma:
+\[
+\ket{n, l, j, m} \longrightarrow \ket{n, l, j, m} + \sum_{n', l', j', m'} C_{n' l' j' m'}\ket{n', l', j', m'}.
+\]
+Basándose únicamente en consideraciones de simetría, ¿qué puede decir sobre los números cuánticos $(n', l', j', m')$ que dan lugar a contribuciones no nulas? Suponga que se conocen todas las funciones de onda radiales y todos los niveles de energía. Indique cómo puede calcular los coeficientes $C_{n' l' j' m'}$. ¿Obtenemos restricciones adicionales sobre $(n', l', j', m')$?
+\end{enunciado}
+
+\newpage
+% ------------------------------------------------------------
+%  Problema 4.6
+% ------------------------------------------------------------
+\begin{enunciado}
+Considere un potencial rectangular de pozo doble simétrico:
+\[
+V(x) = \begin{cases}
+\infty, & \text{para } \abs{x} > a + b, \\
+0, & \text{para } a < \abs{x} < a + b, \\
+V_0 > 0, & \text{para } \abs{x} < a.
+\end{cases}
+\]
+Suponiendo que $V_0$ es muy grande en comparación con las energías cuantizadas de los estados más bajos, obtenga una expresión aproximada para el desdoblamiento energético entre los dos estados de menor energía.
+\end{enunciado}
+
+\begin{resolucion}
+(Véase el Problema~2.33 para un tratamiento detallado de los estados ligados en pozos rectangulares.)
+
+Dado que el potencial es simétrico ($V(-x) = V(x)$), el hamiltoniano conmuta con el operador paridad ($\comm{H}{\pi} = 0$). En una dimensión, los estados ligados son no degenerados, por lo que los autoestados de energía tienen paridad definida. En particular, los dos estados de menor energía corresponden al estado fundamental simétrico (par), $\psi_S(-x) = \psi_S(x)$, y al primer estado excitado antisimétrico (impar), $\psi_A(-x) = -\psi_A(x)$, ambos con energías $0 < E_S < E_A < V_0$.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{tema4/P4_6_pozo_y_autofunciones.png}
+  \caption{Esquema del potencial rectangular de pozo doble simétrico $V(x)$ y de sus dos autofunciones de menor energía.}
+  \label{fig:prob46_pozo}
+\end{figure}
+
+\subsubsection*{1. Ecuación de autovalores y condiciones de contorno}
+
+Definimos los números de onda reales y positivos:
+\begin{equation}\label{eq:prob46_k_kappa}
+k \equiv \frac{\sqrt{2mE}}{\hbar}, \qquad
+\kappa \equiv \frac{\sqrt{2m(V_0 - E)}}{\hbar}, \qquad
+\kappa_0 \equiv \frac{\sqrt{2mV_0}}{\hbar},
+\end{equation}
+los cuales satisfacen $k^2 + \kappa^2 = \kappa_0^2$.
+
+Por simetría de paridad, basta resolver la ecuación de Schrödinger independiente del tiempo en la semirrecta $x \geq 0$, imponiendo las condiciones de paridad en el origen ($\psi'_S(0) = 0$ para el estado par y $\psi_A(0) = 0$ para el estado impar) junto con la condición de pared rígida en $x = a + b$ ($\psi(a + b) = 0$):
+\begin{itemize}
+  \item \textbf{Región I ($0 \leq x < a$, interior de la barrera):} La ecuación $\psi'' = \kappa^2\psi$ admite como soluciones con la paridad requerida:
+  \[
+  \psi_S(x) = B_S\cosh(\kappa x) \quad (\text{par}), \qquad
+  \psi_A(x) = B_A\sinh(\kappa x) \quad (\text{impar}).
+  \]
+  \item \textbf{Región II ($a < x < a + b$, interior del pozo derecho):} La ecuación $\psi'' = -k^2\psi$ con la condición $\psi(a + b) = 0$ tiene como solución general (válida para ambos estados):
+  \[
+  \psi(x) = A\sin\bigl[k(a + b - x)\bigr].
+  \]
+\end{itemize}
+
+Imponemos la continuidad de $\psi(x)$ y de su primera derivada $\psi'(x)$ en la frontera $x = a$:
+\begin{align*}
+\text{Estado par:}\quad & \begin{cases}
+A_S\sin(k_S b) = B_S\cosh(\kappa_S a), \\
+-k_S A_S\cos(k_S b) = \kappa_S B_S\sinh(\kappa_S a),
+\end{cases} \\[1ex]
+\text{Estado impar:}\quad & \begin{cases}
+A_A\sin(k_A b) = B_A\sinh(\kappa_A a), \\
+-k_A A_A\cos(k_A b) = \kappa_A B_A\cosh(\kappa_A a).
+\end{cases}
+\end{align*}
+Dividiendo la segunda ecuación por la primera en cada caso (esto es, igualando la derivada logarítmica $\psi'/\psi$ en $x = a$), obtenemos las dos condiciones trascendentes exactas de cuantización:
+\begin{equation}\label{eq:prob46_trascendentes}
+\tan(k_S b) = -\frac{k_S}{\kappa_S}\coth(\kappa_S a) \quad (\text{par}), \qquad
+\tan(k_A b) = -\frac{k_A}{\kappa_A}\tanh(\kappa_A a) \quad (\text{impar}).
+\end{equation}
+
+\subsubsection*{2. Límite de barrera impenetrable y desdoblamiento cualitativo}
+
+En el límite $V_0 \to \infty$ ($\kappa_{S,A} \to \infty$), los miembros derechos de~\eqref{eq:prob46_trascendentes} tienden a cero y ambas ecuaciones se reducen a $\tan(kb) = 0$. La primera raíz no trivial es $k_0 b = \pi$, correspondiente a la energía fundamental de un pozo infinito de anchura $b$:
+\[
+k_0 = \frac{\pi}{b} \implies E_0 = \frac{\hbar^2\pi^2}{2mb^2}.
+\]
+En este límite la barrera central es impenetrable y la partícula puede residir en cualquiera de los dos pozos independientes con igual energía, de modo que los dos niveles más bajos son degenerados ($E_S = E_A = E_0$).
+
+Cuando la barrera es muy alta pero finita ($V_0 \gg E_0$), la función de onda penetra ligeramente en la región prohibida mediante efecto túnel y el producto $kb$ disminuye ligeramente respecto a $\pi$. Escribiendo $kb = \pi - \delta$ (con $0 < \delta \ll \pi$) y usando $\tan(\pi - \delta) = -\tan\delta$, las ecuaciones~\eqref{eq:prob46_trascendentes} toman la forma:
+\begin{equation}\label{eq:prob46_delta}
+\tan\delta_S = \frac{k_S}{\kappa_S}\coth(\kappa_S a) \quad (\text{par}), \qquad
+\tan\delta_A = \frac{k_A}{\kappa_A}\tanh(\kappa_A a) \quad (\text{impar}).
+\end{equation}
+Dado que para todo argumento real positivo $x > 0$ se cumple $\coth(x) > 1 > \tanh(x) > 0$, la primera intersección con $\tan\delta$ verifica necesariamente $\delta_S > \delta_A$, lo cual implica $k_S < k_A$ y confirma que $E_S < E_A$.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.65\textwidth]{tema4/P4_6_solucion_grafica.png}
+  \caption{Representación gráfica de las ecuaciones trascendentes~\eqref{eq:prob46_delta} en función de $\delta = \pi - kb \in (0, \pi/2)$.}
+  \label{fig:prob46_grafica}
+\end{figure}
+
+\subsubsection*{3. Aproximación para barrera alta y linealización}
+
+Puesto que $E_{S,A} \ll V_0$, aproximamos ambos números de onda de atenuación por su valor estático $\kappa_0$:
+\[
+\kappa_{S,A} = \frac{\sqrt{2mV_0}}{\hbar}\sqrt{1 - \frac{E_{S,A}}{V_0}} \approx \frac{\sqrt{2mV_0}}{\hbar} \equiv \kappa.
+\]
+Con esta sustitución, las condiciones~\eqref{eq:prob46_trascendentes} quedan:
+\begin{equation}\label{eq:prob46_aprox_kappa}
+\frac{1}{k_S}\tan(k_S b) = -\frac{1}{\kappa}\coth(\kappa a), \qquad
+\frac{1}{k_A}\tan(k_A b) = -\frac{1}{\kappa}\tanh(\kappa a).
+\end{equation}
+
+Físicamente, la penetración en la barrera equivale a un pequeño estiramiento de la longitud de onda respecto a $\lambda_0 = 2b$: si $\lambda = (1 + \epsilon)2b$ con $0 < \epsilon \ll 1$, entonces
+\[
+kb = \frac{2\pi b}{\lambda} = \frac{\pi}{1 + \epsilon} \approx \pi(1 - \epsilon),
+\]
+por lo que $kb$ se halla muy próximo a $\pi$. Desarrollando $\tan(kb)$ en serie de Taylor en torno a $kb = \pi$ a primer orden ($\tan x \approx x - \pi$):
+\[
+\tan(kb) \approx kb - \pi.
+\]
+Sustituyendo esta linealización en~\eqref{eq:prob46_aprox_kappa}, las ecuaciones trascendentes se transforman en ecuaciones algebraicas elementales:
+\[
+\frac{k_S b - \pi}{k_S} = -\frac{1}{\kappa}\coth(\kappa a), \qquad
+\frac{k_A b - \pi}{k_A} = -\frac{1}{\kappa}\tanh(\kappa a).
+\]
+Despejando $k_S$ y $k_A$ respectivamente:
+\begin{align*}
+k_S\left(b + \frac{1}{\kappa}\coth(\kappa a)\right) = \pi &\implies k_S = \frac{\pi\kappa}{\kappa b + \coth(\kappa a)}, \\
+k_A\left(b + \frac{1}{\kappa}\tanh(\kappa a)\right) = \pi &\implies k_A = \frac{\pi\kappa}{\kappa b + \tanh(\kappa a)}.
+\end{align*}
+Las energías aproximadas $E = \frac{\hbar^2 k^2}{2m}$ resultan:
+\[
+E_S \approx \frac{\hbar^2\pi^2\kappa^2}{2m}\,\frac{1}{\bigl[\kappa b + \coth(\kappa a)\bigr]^2}, \qquad
+E_A \approx \frac{\hbar^2\pi^2\kappa^2}{2m}\,\frac{1}{\bigl[\kappa b + \tanh(\kappa a)\bigr]^2}.
+\]
+Restando ambas expresiones, obtenemos el desdoblamiento energético buscado:
+\begin{equation}\label{eq:prob46_deltaE}
+\Delta E \equiv E_A - E_S \approx \frac{\hbar^2\pi^2\kappa^2}{2m}\left[\frac{1}{\bigl(\kappa b + \tanh(\kappa a)\bigr)^2} - \frac{1}{\bigl(\kappa b + \coth(\kappa a)\bigr)^2}\right],
+\end{equation}
+donde $\kappa = \sqrt{2mV_0}/\hbar$.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{tema4/P4_6_extra_desdoblamiento.png}
+  \caption{Arriba, los niveles frente a $a/b$, que se funden al crecer la barrera. Abajo, $\Delta E$ en escala logarítmica, exacto frente a la fórmula del apunte.}
+  \label{fig:prob46_extra_desdoblamiento}
+\end{figure}
+
+\subsubsection*{4. Casos límite}
+
+\begin{itemize}
+  \item \textbf{Barrera ancha ($\kappa a \gg 1$):} Usando los desarrollos asintóticos $\coth(\kappa a) \approx 1 + 2e^{-2\kappa a}$ y $\tanh(\kappa a) \approx 1 - 2e^{-2\kappa a}$, junto con la aproximación de primer orden $(X - \eta)^{-2} - (X + \eta)^{-2} \approx \frac{4\eta}{X^3}$ para $X = \kappa b + 1$ y $\eta = 2e^{-2\kappa a}$, la ecuación~\eqref{eq:prob46_deltaE} se reduce a:
+  \[
+  \Delta E \approx \frac{\hbar^2\pi^2\kappa^2}{2m}\,\frac{8e^{-2\kappa a}}{(\kappa b + 1)^3} = \frac{4\pi^2\hbar^2}{m\kappa\bigl(b + 1/\kappa\bigr)^3}\,e^{-2\kappa a}.
+  \]
+  Si además $\kappa b \gg 1$, obtenemos la expresión clásica de desdoblamiento exponencialmente pequeño por efecto túnel:
+  \[
+  \Delta E \approx \frac{4\pi^2\hbar^2}{m\kappa b^3}\,e^{-2\kappa a}.
+  \]
+
+  \item \textbf{Barrera estrecha ($\kappa a \ll 1$):} Usando $\tanh(\kappa a) \approx \kappa a$ y $\coth(\kappa a) \approx \frac{1}{\kappa a}$, la fórmula~\eqref{eq:prob46_deltaE} adopta la forma:
+  \[
+  \Delta E \approx \frac{\hbar^2\pi^2}{2m}\left[\frac{1}{(b + a)^2} - \frac{1}{\bigl(b + \frac{1}{\kappa^2 a}\bigr)^2}\right].
+  \]
+  Nótese que para que la linealización $\tan(k_S b) \approx k_S b - \pi$ siga siendo válida en este régimen se requiere $\frac{\pi}{\kappa b}\coth(\kappa a) \approx \frac{\pi}{\kappa^2 a b} \ll 1$, esto es, $\kappa^2 a b = \frac{2mV_0 a b}{\hbar^2} \gg \pi$. Físicamente, esto describe una barrera muy estrecha pero extraordinariamente alta (aproximada por una delta de Dirac intensa $2aV_0\,\delta(x)$), en cuyo caso $\frac{a}{b} \ll \frac{1}{\kappa^2 a b} \ll 1$ y el desdoblamiento se simplifica a:
+  \[
+  \Delta E \approx \frac{\pi^2\hbar^2}{m\kappa^2 a b^3} = \frac{\pi^2\hbar^4}{2m^2 V_0 a b^3}.
+  \]
+  Por el contrario, si se mantiene $V_0$ fijo y se toma $a \to 0$, la barrera desaparece y los dos pozos se funden en un único pozo infinito de anchura $2b$ (con $k_S b \to \pi/2$), fuera del rango de validez de la aproximación anterior.
+\end{itemize}
+\end{resolucion}
+
+% ------------------------------------------------------------
+%  Problema 4.7
+% ------------------------------------------------------------
+\begin{enunciado}
+\begin{enumerate}
+  \item[(a)] Sea $\psi(\vect{x}, t)$ la función de onda de una partícula sin espín correspondiente a una onda plana en tres dimensiones. Demuestre que $\psi^*(\vect{x}, -t)$ es la función de onda de la onda plana con la dirección del momento invertida.
+  \item[(b)] Sea $\chi(\hat{\vect{n}})$ el espinor de dos componentes autovector de $\vect{\sigma}\cdot\hat{\vect{n}}$ con autovalor $+1$. Utilizando la forma explícita de $\chi(\hat{\vect{n}})$ (en términos de los ángulos polar $\theta$ y acimutal $\phi$ que caracterizan a $\hat{\vect{n}}$), verifique que $-\ii\sigma_2\chi^*(\hat{\vect{n}})$ es el espinor de dos componentes con la dirección del espín invertida.
+\end{enumerate}
+\end{enunciado}
+
+% ------------------------------------------------------------
+%  Problema 4.8
+% ------------------------------------------------------------
+\begin{enunciado}
+\begin{enumerate}
+  \item[(a)] Suponiendo que el hamiltoniano es invariante bajo inversión temporal, demuestre que la función de onda de un sistema no degenerado sin espín en cualquier instante de tiempo dado puede elegirse siempre real.
+  \item[(b)] La función de onda de un estado de onda plana en $t = 0$ viene dada por la función compleja $e^{\ii\vect{p}\cdot\vect{x}/\hbar}$. ¿Por qué no viola esto la invariancia bajo inversión temporal?
+\end{enumerate}
+\end{enunciado}
+
+% ------------------------------------------------------------
+%  Problema 4.9
+% ------------------------------------------------------------
+\begin{enunciado}
+Sea $\phi(\vect{p}')$ la función de onda en el espacio de momentos para el estado $\ket{\alpha}$, es decir, $\phi(\vect{p}') = \braket{\vect{p}'}{\alpha}$. ¿La función de onda en el espacio de momentos para el estado invertido temporalmente $\Theta\ket{\alpha}$ viene dada por $\phi(\vect{p}')$, $\phi(-\vect{p}')$, $\phi^*(\vect{p}')$ o $\phi^*(-\vect{p}')$? Justifique su respuesta.
+\end{enunciado}
+
+% ------------------------------------------------------------
+%  Problema 4.10
+% ------------------------------------------------------------
+\begin{enunciado}
+\begin{enumerate}
+  \item[(a)] Para el operador de inversión temporal, utilice (4.156) para demostrar que $\Theta\ket{j, m}$ es igual a $\ket{j, -m}$ salvo una fase que incluye el factor $(-1)^m$. En otras palabras, demuestre que $\Theta\ket{j, m} = e^{\ii\delta}(-1)^m\ket{j, -m}$, donde $\delta$ es independiente de $m$.
+  \item[(b)] Utilizando la misma convención de fase, halle el estado invertido temporalmente correspondiente a $\mathcal{D}(R)\ket{j, m}$. Considere el uso de la forma infinitesimal $\mathcal{D}(\hat{\vect{n}}, \dd\phi)$ y luego generalice a rotaciones finitas.
+  \item[(c)] A partir de estos resultados, demuestre que, independientemente de $\delta$, se cumple:
+  \[
+  \mathcal{D}_{m'm}^{(j)*}(R) = (-1)^{m - m'}\mathcal{D}_{-m', -m}^{(j)}(R).
+  \]
+  \item[(d)] Concluya que somos libres de elegir $\delta = 0$, de modo que $\Theta\ket{j, m} = (-1)^m\ket{j, -m} = \ii^{2m}\ket{j, -m}$.
+\end{enumerate}
+\end{enunciado}
+
+% ------------------------------------------------------------
+%  Problema 4.11
+% ------------------------------------------------------------
+\begin{enunciado}
+Suponga que una partícula sin espín está ligada a un centro fijo por un potencial $V(\vect{x})$ tan asimétrico que ningún nivel de energía es degenerado. Utilizando la invariancia bajo inversión temporal, demuestre que
+\[
+\ev{\vect{L}} = 0
+\]
+para cualquier autoestado de energía (este fenómeno se conoce como \textit{extinción} o \textit{quenching} del momento angular orbital). Si la función de onda de dicho autoestado no degenerado se desarrolla como
+\[
+\sum_{l}\sum_{m} F_{lm}(r)\,Y_l^m(\theta, \phi),
+\]
+¿qué tipo de restricciones de fase obtenemos sobre $F_{lm}(r)$? Resulta útil revisar el Teorema~7 en la pág.~279.
+\end{enunciado}
+
+% ------------------------------------------------------------
+%  Problema 4.12
+% ------------------------------------------------------------
+\begin{enunciado}
+El hamiltoniano para un sistema de espín $1$ viene dado por:
+\[
+H = A S_z^2 + B\bigl(S_x^2 - S_y^2\bigr).
+\]
+Resuelva este problema exactamente para hallar los autoestados normalizados y los autovalores de energía (un hamiltoniano dependiente del espín de este tipo aparece efectivamente en física de cristales). ¿Es este hamiltoniano invariante bajo inversión temporal? ¿Cómo se transforman los autoestados normalizados obtenidos bajo inversión temporal?
+\end{enunciado}

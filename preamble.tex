@@ -19,6 +19,7 @@
 \usepackage{cancel}
 \providecommand{\OriginalPictureCmds}{}
 \usepackage{float}
+\usepackage{xcolor}
 
 % Nombres en español: «Tema» en lugar de «Capítulo», «Índice» en lugar de «Índice general»
 \addto\captionsspanish{%
@@ -138,6 +139,21 @@
 
 \theoremstyle{nota}\newtheorem*{nota}{Nota}
 
+% Entorno teorema con numeración global en todo el libro (Teorema 1, 2, 3...)
+\newtheoremstyle{teorema}
+  {1.5ex plus .5ex minus .3ex}{1.5ex plus .5ex minus .3ex}
+  {\normalfont\itshape}{0pt}{\bfseries}{.}{0.6em}{}
+
+\theoremstyle{teorema}
+\newtheorem{teorema}{Teorema}      % sin [chapter]: el contador nunca se reinicia
+
+\newtheorem*{corolario}{Corolario}
+
+% Entorno definición numerado por tema (ej. Definición 1.1, Definición 1.2...)
+\theoremstyle{definition}
+\newtheorem{definicion}{Definición}[chapter]
+
+
 % ------------------------------------------------------------
 %  6. Listas, figuras y enlaces
 % ------------------------------------------------------------
@@ -150,17 +166,21 @@
 \usepackage[font=small,labelfont=bf,labelsep=period]{caption}
 
 \usepackage[hidelinks]{hyperref}   % Enlaces internos sin colores ni recuadros
-
+\usepackage{booktabs}
 
 % ------------------------------------------------------------
 %  7. Macros de notación (Mecánica Cuántica)
 % ------------------------------------------------------------
 \newcommand{\ii}{\mathrm{i}}                 % unidad imaginaria
 \newcommand{\ee}{\mathrm{e}}                 % número e
-\newcommand{\dd}{\mathrm{d}}                 % diferencial
+\NewDocumentCommand{\dd}{o}{\mathrm{d}\IfValueT{#1}{^{#1}}}
 \newcommand{\vect}[1]{\bm{#1}}               % vectores en negrita
-\newcommand{\dv}[2]{\frac{\dd #1}{\dd #2}}   % derivada
-\newcommand{\pdv}[2]{\frac{\partial #1}{\partial #2}}
+% Derivadas: \dv[n]{f}{x} y \pdv[n]{f}{x}  (n = orden, por defecto 1)
+% Con f vacío da el operador: \pdv[2]{}{\theta}  →  ∂²/∂θ²
+\newcommand{\dv}[3][1]{%
+  \frac{\dd\ifnum#1>1 ^{#1}\fi #2}{\dd #3\ifnum#1>1 ^{#1}\fi}}
+\newcommand{\pdv}[3][1]{%
+  \frac{\partial\ifnum#1>1 ^{#1}\fi #2}{\partial #3\ifnum#1>1 ^{#1}\fi}}
 
 \DeclareMathOperator{\Tr}{Tr}
 \DeclareMathOperator{\sgn}{sgn}
